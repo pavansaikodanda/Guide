@@ -57,6 +57,16 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: Cache Gradle's downloads
+        # Keeps the build tools and libraries between runs, so most runs
+        # download nothing from Maven Central.
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/companion/**/*.gradle.kts', 'android/companion/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Test the ride-booking rules (Go)
         run: |
@@ -105,6 +115,31 @@ jobs:
             sleep 30
           done
           ./gradlew --version > /dev/null
+
+      - name: Fetch the build tools and libraries
+        # Maven Central sometimes refuses GitHub's runners with "429 Too
+        # Many Requests". Ask Google's mirror of Maven Central first (an
+        # init script, for this runner only; the app's own Gradle files stay
+        # as they are), and try three times a minute apart.
+        working-directory: android/companion
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { name = 'MavenCentralMirror'; url = mirror }
+              }
+              settings.dependencyResolutionManagement.repositories {
+                  maven { name = 'MavenCentralMirror'; url = mirror }
+              }
+          }
+          EOF
+          for try in 1 2 3; do
+            ./gradlew --no-daemon --quiet help && exit 0
+            [ "$try" = 3 ] && exit 1
+            sleep 60
+          done
 
       - name: Test the app (JVM unit tests)
         working-directory: android/companion
