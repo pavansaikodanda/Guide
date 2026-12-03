@@ -188,7 +188,7 @@ func TestPhoneTraffic(t *testing.T) {
 	})
 	setupAt := "127.0.0.1:" + strconv.Itoa(g.trafficSetupPort())
 	if setup.Proxies[0] != "127.0.0.1:"+strconv.Itoa(g.trafficPort()) || setup.PACURL != "http://"+setupAt+"/proxy.pac" ||
-		setup.CertURL != "http://"+setupAt+"/pinky-ca.crt" || !strings.HasPrefix(setup.CAName, "Pinky Traffic CA ") || setup.CanRoute ||
+		setup.CertURL != "http://"+setupAt+"/pinky-ca.crt" || !strings.HasPrefix(setup.CAName, "Guide Traffic CA ") || setup.CanRoute ||
 		setup.KeyPlace != traffic.KeyInFile || setup.CARenewed || time.Until(setup.CAExpires) < 300*24*time.Hour {
 		t.Fatalf("setup %+v", setup)
 	}
@@ -256,7 +256,7 @@ func TestPhoneTraffic(t *testing.T) {
 		t.Fatalf("detail leaks a secret:\n%s", res.Log)
 	}
 	if res := s.Traffic(ctx, TrafficRequest{ID: "9"}); res.Error != ErrNotFound {
-		t.Fatalf("a request Pinky does not hold: %+v", res)
+		t.Fatalf("a request Guide does not hold: %+v", res)
 	}
 	mustStatus(t, s.Traffic(ctx, TrafficRequest{ID: "2", Bodies: true}), StatusSettled)
 	if len(g.Needs()) != 0 {

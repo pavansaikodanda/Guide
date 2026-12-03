@@ -240,7 +240,7 @@ func localAddr(port int) string { return net.JoinHostPort("127.0.0.1", strconv.I
 var ErrOff = errors.New("wadb: background displays are off")
 
 // ErrUnpaired is a connection asked for before the person paired.
-var ErrUnpaired = errors.New("wadb: pair Pinky in Wireless debugging first")
+var ErrUnpaired = errors.New("wadb: pair Guide in Wireless debugging first")
 
 // ErrNoPort is a connection asked for while Wireless debugging is off, as
 // far as the app can tell.

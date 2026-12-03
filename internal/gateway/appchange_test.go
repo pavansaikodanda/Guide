@@ -322,7 +322,7 @@ func TestPhoneAppRefuses(t *testing.T) {
 	}
 	steps := appSteps(g, s)
 	if steps[0] != "Blocked by “System apps”: stop “Settings” [blocked_by_policy]" ||
-		steps[4] != "Blocked by “Pinky's own apps”: install “Pinky” 9 [blocked_by_policy]" {
+		steps[4] != "Blocked by “Guide's own apps”: install “Pinky” 9 [blocked_by_policy]" {
 		t.Fatalf("steps %q", steps)
 	}
 

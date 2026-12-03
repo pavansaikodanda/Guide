@@ -168,7 +168,7 @@ func TestToolsOrder(t *testing.T) {
 	// Without any adb but Pinky's.
 	e = fakeEnv("darwin", []string{pinky}, map[string]string{"PATH": "/usr/bin:/bin"}, home, pinkyExe, nil)
 	if got := toolList(e.tools()); got != FromPinky+"="+pinky+"\n" {
-		t.Errorf("macOS, Pinky's only: %s", got)
+		t.Errorf("macOS, Guide's only: %s", got)
 	}
 
 	// PINKY_ADB names the only one.
@@ -339,7 +339,7 @@ func TestCheck(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got.Version != "37.0.0p1-pinky" || !strings.HasPrefix(got.Path, filepath.Join(os.Getenv("PINKY_HOME"), "cache", "adb")) {
-		t.Errorf("Pinky's: %+v", got)
+		t.Errorf("Guide's: %+v", got)
 	}
 
 	t.Setenv("PINKY_FAKE_ADB_VERSION", "29.0.6-debian")

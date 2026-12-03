@@ -140,7 +140,7 @@ func TestNotesBudget(t *testing.T) {
 	if c := utf8.RuneCountInString(body); c > MaxNotesChars+20 {
 		t.Fatalf("notes of %d characters", c)
 	}
-	if !strings.Contains(n, "(learned, Meituan)") || !strings.HasPrefix(n, "The person's notes for Pinky") {
+	if !strings.Contains(n, "(learned, Meituan)") || !strings.HasPrefix(n, "The person's notes for Guide") {
 		t.Fatalf("notes:\n%s", n)
 	}
 }
@@ -235,7 +235,7 @@ func TestTaskNotes(t *testing.T) {
 		t.Fatalf("suggested: %+v", st.Suggested)
 	}
 	calc := pinkyText(t, h.api.requests()[1])
-	guide := strings.Index(calc, "Pinky's guide to Calculator")
+	guide := strings.Index(calc, "Guide's guide to Calculator")
 	if notes := strings.Index(calc, "<notes app=\"Calculator\">\n- The equals key is labelled equals\n</notes>"); guide < 0 || notes < guide {
 		t.Fatalf("the note about Calculator does not follow its guide:\n%s", calc)
 	}
@@ -322,7 +322,7 @@ func TestContinueWithNotes(t *testing.T) {
 			return message("tool_use", 1000, use("f1", finishName, map[string]any{"outcome": "done", "summary": "Opened Calculator."}))
 		},
 		func(string, *http.Request) any {
-			if s := lastText(); strings.Contains(s, "<notes>") || strings.Contains(s, "Pinky's guide to") {
+			if s := lastText(); strings.Contains(s, "<notes>") || strings.Contains(s, "Guide's guide to") {
 				t.Errorf("the continued stretch sends notes or the guide again:\n%s", s)
 			}
 			return message("tool_use", 1000,
@@ -579,7 +579,7 @@ func TestExtraNotes(t *testing.T) {
 	h.api.turns = []func(string, *http.Request) any{
 		func(first string, _ *http.Request) any {
 			notes := strings.Index(first, "</notes>")
-			guide := strings.Index(first, "Pinky's guide to Calculator")
+			guide := strings.Index(first, "Guide's guide to Calculator")
 			calc := strings.Index(first, "<notes app=\"Calculator\">\n- The equals key is labelled equals\n</notes>")
 			screen := strings.Index(first, "what their phone shows right now")
 			shared := strings.Index(first, "<shared>\nAlways tips at Luigi's\n</shared>")
@@ -635,7 +635,7 @@ func TestTaskWithoutNotes(t *testing.T) {
 			t.Fatalf("a task without notes:\n%s", r.raw)
 		}
 	}
-	if s := pinkyText(t, reqs[1]); !strings.HasPrefix(s, "Pinky's guide to Calculator") {
+	if s := pinkyText(t, reqs[1]); !strings.HasPrefix(s, "Guide's guide to Calculator") {
 		t.Fatalf("no guide after Calculator's first screen:\n%s", s)
 	}
 }
@@ -669,7 +669,7 @@ func TestGuideOnce(t *testing.T) {
 		b, _ := json.Marshal(msgs[len(msgs)-1])
 		return string(b)
 	}
-	if s := last(reqs[1]); !strings.Contains(s, `"text":"Pinky's guide to Calculator`) || !strings.Contains(s, `app_guide app=\"Calculator\"`) {
+	if s := last(reqs[1]); !strings.Contains(s, `"text":"Guide's guide to Calculator`) || !strings.Contains(s, `app_guide app=\"Calculator\"`) {
 		t.Fatalf("the guide does not follow the first screen of Calculator:\n%s", s)
 	}
 	if strings.Count(reqs[3].raw, g.Body[:40]) != 1 {
@@ -848,7 +848,7 @@ func TestAppNotesBudget(t *testing.T) {
 	if !strings.Contains(body, "\n- 00 ") || !strings.Contains(body, fmt.Sprintf("\n- %02d ", lines-1)) || strings.Contains(body, fmt.Sprintf("\n- %02d ", lines)) {
 		t.Fatalf("not the newest first:\n%s", n)
 	}
-	if !strings.HasPrefix(n, `The person's notes for Pinky about "Meituan"`) || !strings.HasSuffix(n, "\n</notes>") {
+	if !strings.HasPrefix(n, `The person's notes for Guide about "Meituan"`) || !strings.HasSuffix(n, "\n</notes>") {
 		t.Fatalf("notes:\n%s", n)
 	}
 }
@@ -898,11 +898,11 @@ func TestAppNotesOnce(t *testing.T) {
 		}
 	}
 	calc := pinkyText(t, reqs[1])
-	guide := strings.Index(calc, "Pinky's guide to Calculator")
+	guide := strings.Index(calc, "Guide's guide to Calculator")
 	if notes := strings.Index(calc, "<notes app=\"Calculator\">\n- Clear with AC before a new sum\n- The equals key is labelled equals\n</notes>"); guide < 0 || notes < guide {
 		t.Errorf("after Calculator's first screen:\n%s", calc)
 	}
-	if s := pinkyText(t, reqs[2]); !strings.HasPrefix(s, `The person's notes for Pinky about "Dinely"`) ||
+	if s := pinkyText(t, reqs[2]); !strings.HasPrefix(s, `The person's notes for Guide about "Dinely"`) ||
 		!strings.HasSuffix(s, "<notes app=\"Dinely\">\n- Reorder from the Orders tab\n</notes>") {
 		t.Errorf("after Dinely's first screen:\n%s", s)
 	}
@@ -1024,7 +1024,7 @@ func TestCarriedAppNotes(t *testing.T) {
 	}
 	reqs := h.api.requests()
 	s := pinkyText(t, reqs[1])
-	guide := strings.Index(s, "Pinky's guide to Calculator")
+	guide := strings.Index(s, "Guide's guide to Calculator")
 	if notes := strings.Index(s, "<notes app=\"Calculator\">\n- Clear with AC before a new sum\n</notes>"); guide < 0 || notes < guide {
 		t.Fatalf("the continued stretch lacks what followed Calculator's screen:\n%s", s)
 	}
@@ -1089,7 +1089,7 @@ func TestBlockedAppNotes(t *testing.T) {
 	}
 	h.run(t, Config{}, "Look at the phone")
 	raw := h.api.requests()[0].raw
-	if !strings.Contains(raw, "app: blocked app") || strings.Contains(raw, "Clear with AC") || strings.Contains(raw, "Pinky's guide to") {
+	if !strings.Contains(raw, "app: blocked app") || strings.Contains(raw, "Clear with AC") || strings.Contains(raw, "Guide's guide to") {
 		t.Fatalf("first request:\n%s", raw)
 	}
 }

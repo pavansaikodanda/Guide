@@ -158,7 +158,7 @@ func (d *Device) Unlock(ctx context.Context, pin string) error {
 	}
 	switch {
 	case b.kind == bouncerPattern:
-		return fmt.Errorf("android: the phone is locked with a pattern; Pinky enters only a PIN or a password: %w", driver.ErrUnsupported)
+		return fmt.Errorf("android: the phone is locked with a pattern; Guide enters only a PIN or a password: %w", driver.ErrUnsupported)
 	case b.kind == bouncerPIN && !digits:
 		return fmt.Errorf("android: the phone asks for a PIN, and the saved one is not all digits; nothing was entered: %w", driver.ErrPINNotEntered)
 	case !b.enabled:
@@ -200,7 +200,7 @@ func checkPIN(pin string) (digits bool, err error) {
 		return false, errors.New("android: no PIN to enter")
 	}
 	if len(pin) > 64 || !plainASCII(pin) {
-		return false, fmt.Errorf("android: the PIN or password has characters Pinky cannot type on the lock screen: %w", driver.ErrUnsupported)
+		return false, fmt.Errorf("android: the PIN or password has characters Guide cannot type on the lock screen: %w", driver.ErrUnsupported)
 	}
 	digits = true
 	for i := 0; i < len(pin); i++ {
@@ -312,7 +312,7 @@ func (d *Device) showBouncer(ctx context.Context, l *live) (bouncer, error) {
 	return b, nil
 }
 
-var errPadUnsure = fmt.Errorf("android: the lock screen shows digit keys that Pinky cannot read as one PIN pad with confidence; nothing was entered: %w", driver.ErrPINNotEntered)
+var errPadUnsure = fmt.Errorf("android: the lock screen shows digit keys that Guide cannot read as one PIN pad with confidence; nothing was entered: %w", driver.ErrPINNotEntered)
 
 // waitBouncer reads the screen until it shows a PIN pad, a password field
 // or a pattern, or the lock screen is gone, for up to max. A PIN pad read

@@ -71,7 +71,7 @@ func TestCompanionManual(t *testing.T) {
 		t.Errorf("state = %q, %v; want manual", st, err)
 	}
 	ck := d.checkCompanion(ctx)
-	if ck.Status != driver.CheckFail || ck.Fix != driver.FixTurnOnCompanionByHand || !strings.Contains(ck.Detail, "did not keep Pinky's entry") {
+	if ck.Status != driver.CheckFail || ck.Fix != driver.FixTurnOnCompanionByHand || !strings.Contains(ck.Detail, "did not keep Guide's entry") {
 		t.Errorf("checkup item = %+v", ck)
 	}
 
@@ -81,7 +81,7 @@ func TestCompanionManual(t *testing.T) {
 	start = time.Now()
 	_, err := b.Observe(ctx, driver.ObserveOptions{})
 	fast(t, "reading the background display", start)
-	if !errors.Is(err, driver.ErrUnsupported) || !strings.Contains(err.Error(), "does not let Pinky turn on") ||
+	if !errors.Is(err, driver.ErrUnsupported) || !strings.Contains(err.Error(), "does not let Guide turn on") ||
 		!strings.Contains(err.Error(), "accessibility settings by hand") {
 		t.Errorf("background display: %v", err)
 	}
@@ -94,7 +94,7 @@ func TestCompanionManual(t *testing.T) {
 	if !errors.As(err, &se) || se.Reason != driver.CompanionStartSettingIgnored {
 		t.Errorf("SetUpCompanion = %v, want the change the phone did not keep", err)
 	}
-	if n := countLogs(logs(), "did not keep Pinky's change"); n != 1 {
+	if n := countLogs(logs(), "did not keep Guide's change"); n != 1 {
 		t.Errorf("logged the ignored change %d times, want once: %q", n, logs())
 	}
 
@@ -191,7 +191,7 @@ func (c *idleConfig) keptOn() bool {
 // Pinky, and the app's idle backstop is stopped, until a change of Pinky's
 // is kept again; the phone is remembered in the driver's file.
 func TestCompanionManualStaysOn(t *testing.T) {
-	release := []byte("Pinky's release certificate")
+	release := []byte("Guide's release certificate")
 	apk := companiontest.APK(t, companion.Release.Package, "2026.1108.9", 480, release)
 	file := filepath.Join(t.TempDir(), "companion-manual.json")
 	p := newQuietPhone(t)
@@ -322,7 +322,7 @@ func TestCompanionNotManualGoesOff(t *testing.T) {
 	d.AgentWorking(false)
 	waitFor(t, "the service left on is off", func() bool { return !p.listed() })
 	if idle.keptOn() {
-		t.Error("stopped the idle backstop of a phone Pinky can turn the service off on")
+		t.Error("stopped the idle backstop of a phone Guide can turn the service off on")
 	}
 	if st, _ := d.CompanionState(context.Background()); st != driver.CompanionReady {
 		t.Errorf("state = %q, want ready", st)

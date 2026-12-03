@@ -119,7 +119,7 @@ type mountJob struct {
 
 // errServicesMissing means the image mounted but the phone still does not
 // offer the services Pinky checks for.
-var errServicesMissing = errors.New("the developer disk image is mounted, but the iPhone does not offer the developer services Pinky needs")
+var errServicesMissing = errors.New("the developer disk image is mounted, but the iPhone does not offer the developer services Guide needs")
 
 func (pr *preparer) clock() time.Time {
 	if pr.now != nil {
@@ -636,9 +636,9 @@ const (
 	trustDetail       = "Unlock the iPhone and tap Trust on the \"Trust This Computer?\" prompt, then enter its passcode."
 	trustDeniedDetail = "The iPhone was told not to trust this computer. Unplug it and plug it in again, then tap Trust."
 	devModeDetail     = "Turn on Developer Mode: on the iPhone, open Settings > Privacy & Security > Developer Mode, turn it on and tap Restart. After the restart, unlock the iPhone, tap Turn On and enter its passcode."
-	devModeWiFiDetail = devModeDetail + " If Developer Mode is not in Privacy & Security, plug the iPhone in once: Pinky can make the switch appear only over a cable."
-	preparingDetail   = "Pinky is preparing the iPhone: it mounts Apple's developer disk image, which takes a few seconds."
-	unlockDetail      = "Unlock the iPhone so Pinky can finish preparing it."
+	devModeWiFiDetail = devModeDetail + " If Developer Mode is not in Privacy & Security, plug the iPhone in once: Guide can make the switch appear only over a cable."
+	preparingDetail   = "Guide is preparing the iPhone: it mounts Apple's developer disk image, which takes a few seconds."
+	unlockDetail      = "Unlock the iPhone so Guide can finish preparing it."
 )
 
 // trustState fills in a phone that does not let this computer read it yet.
@@ -675,7 +675,7 @@ func diskImageState(info driver.Info, j mountJob, ownDir string) driver.Info {
 		if v := parseVersion(info.OSVersion); j.img.Version != "" && parseVersion(j.img.Version).Major < v.Major {
 			info.Detail = fmt.Sprintf("The developer disk image on this computer (from Xcode %s) is too old for iOS %s. Update Xcode to %d or later and open it once.", j.img.Build, info.OSVersion, v.Major)
 		} else {
-			info.Detail = "The developer disk image is mounted, but the iPhone does not offer the services Pinky needs. Restart the iPhone and connect it again."
+			info.Detail = "The developer disk image is mounted, but the iPhone does not offer the services Guide needs. Restart the iPhone and connect it again."
 		}
 	default:
 		switch classifyMountError(j.err) {
@@ -686,7 +686,7 @@ func diskImageState(info driver.Info, j mountJob, ownDir string) driver.Info {
 		case problemNoImage:
 			info.Setup, info.Detail = driver.SetupNoDiskImage, noImageDetail(ownDir)
 		case problemNetwork:
-			info.Detail = "Pinky could not reach Apple's signing server (gs.apple.com), which signs the developer disk image for each iPhone. Check the internet connection."
+			info.Detail = "Guide could not reach Apple's signing server (gs.apple.com), which signs the developer disk image for each iPhone. Check the internet connection."
 		case problemRefused:
 			info.Setup, info.Detail = driver.SetupDiskImageRefused, refusedDetail(j.img, j.err)
 			info.DiskImage = &driver.DiskImage{Source: j.img.Source, Build: j.img.Build, Version: j.img.Version, Dir: j.img.Dir}
@@ -695,7 +695,7 @@ func diskImageState(info driver.Info, j mountJob, ownDir string) driver.Info {
 		case problemNewer:
 			info.Detail = "The iPhone has a newer developer disk image than this computer, and its developer services are missing. Restart the iPhone and connect it again."
 		default:
-			info.Detail = "Pinky could not mount the developer disk image: " + lastLine(j.err)
+			info.Detail = "Guide could not mount the developer disk image: " + lastLine(j.err)
 		}
 	}
 	return info
@@ -708,12 +708,12 @@ func refusedDetail(img diskImage, err error) string {
 	if img.Version != "" {
 		which += ", version " + img.Version
 	}
-	s := fmt.Sprintf("Apple's signing server would not sign the developer disk image Pinky found for this iPhone (%s, in %s): %s. Apple signs only recent images.", which, img.Dir, appleAnswer(err))
+	s := fmt.Sprintf("Apple's signing server would not sign the developer disk image Guide found for this iPhone (%s, in %s): %s. Apple signs only recent images.", which, img.Dir, appleAnswer(err))
 	switch img.Source {
 	case sourceXcode:
 		return s + " Install or update Xcode from the App Store and open it once: it installs a newer image."
 	case sourceMirror:
-		return s + " Install Xcode from the App Store and open it once, or update Pinky when a version with a newer image is out."
+		return s + " Install Xcode from the App Store and open it once, or update Guide when a version with a newer image is out."
 	}
 	return s + " Replace it with the iOS_DDI folder of a Mac where the latest Xcode from the App Store was opened once."
 }
@@ -731,15 +731,15 @@ func appleAnswer(err error) string {
 
 // noImageDetail says where to get a developer disk image.
 func noImageDetail(ownDir string) string {
-	folder := "Pinky's folder"
+	folder := "Guide's folder"
 	if ownDir != "" {
 		folder = filepath.Join(ownDir, "iOS_DDI")
 	}
 	mirror := " Add phone can also download it from a third-party mirror, " + mirrorName + "."
 	if runtime.GOOS == "darwin" {
-		return "Pinky needs Apple's developer disk image, which comes with Xcode. Install Xcode from the App Store and open it once (it installs the image; you can quit it then), or put an iOS_DDI folder in " + folder + "." + mirror
+		return "Guide needs Apple's developer disk image, which comes with Xcode. Install Xcode from the App Store and open it once (it installs the image; you can quit it then), or put an iOS_DDI folder in " + folder + "." + mirror
 	}
-	return "Pinky needs Apple's developer disk image, which comes with Xcode. Copy /Library/Developer/DeveloperDiskImages/iOS_DDI from a Mac where Xcode was opened once to " + folder + "." + mirror
+	return "Guide needs Apple's developer disk image, which comes with Xcode. Copy /Library/Developer/DeveloperDiskImages/iOS_DDI from a Mac where Xcode was opened once to " + folder + "." + mirror
 }
 
 // lastLine shortens a joined error to its last line, the last way tried.

@@ -221,6 +221,6 @@ func TestWDADeviceTheirsNeverRests(t *testing.T) {
 		t.Fatal(err)
 	}
 	if d.restIfIdle(time.Now().Add(2 * restIdle)) {
-		t.Fatal("ended the session on a runner that is not Pinky's")
+		t.Fatal("ended the session on a runner that is not Guide's")
 	}
 }

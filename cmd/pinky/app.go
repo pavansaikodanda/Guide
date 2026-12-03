@@ -101,7 +101,7 @@ func runApp(args []string) error {
 		// An agent's `pinky daemon`, or another Pinky window.
 		rg, err = takeOver(c, dirs, *background, startGateway)
 		if errors.Is(err, errShownOther) {
-			c.Log.Info("Pinky is already open: showed its window")
+			c.Log.Info("Guide is already open: showed its window")
 			return nil
 		}
 	}
@@ -258,7 +258,7 @@ func runApp(args []string) error {
 		// daemon instead (launchGateway). So the app leaves the daemon
 		// behind, and the restart marker keeps the agent's session, as it
 		// does when the app takes over from a daemon (takeOver).
-		c.Log.Warn("Pinky cannot show itself here; pinky daemon takes its place", "err", err)
+		c.Log.Warn("Guide cannot show itself here; pinky daemon takes its place", "err", err)
 		upd.MarkRestart()
 		daemon = func() {
 			mode := daemonMode
@@ -500,7 +500,7 @@ func (p *pinSource) saved(deviceID string) (string, secret.Store, error) {
 	// Without a saved PIN there is nothing to confirm: say so without a
 	// Touch ID prompt.
 	if !store.Has(secret.PINAccount(deviceID)) {
-		return "", nil, fmt.Errorf("no PIN is saved for %s; save it in the phone's settings in Pinky: %w", name, secret.ErrNotFound)
+		return "", nil, fmt.Errorf("no PIN is saved for %s; save it in the phone's settings in Guide: %w", name, secret.ErrNotFound)
 	}
 	return name, store, nil
 }

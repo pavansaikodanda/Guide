@@ -382,7 +382,7 @@ func (c *Core) start(ctx context.Context, r standalone.StartRequest) reply {
 		return fail(standalone.CodeComputer, standalone.ErrComputer)
 	}
 	if err := c.leave(ctx, d); err != nil {
-		return fail("", fmt.Errorf("leave Pinky: %w", err))
+		return fail("", fmt.Errorf("leave Guide: %w", err))
 	}
 	if err := c.sc.Start(r); err != nil {
 		code := ""
@@ -426,7 +426,7 @@ func (c *Core) continueTask(ctx context.Context, text, key string) reply {
 		return fail(standalone.CodeComputer, standalone.ErrComputer)
 	}
 	if err := c.leave(ctx, d); err != nil {
-		return fail("", fmt.Errorf("leave Pinky: %w", err))
+		return fail("", fmt.Errorf("leave Guide: %w", err))
 	}
 	if err := c.sc.Continue(text, key); err != nil {
 		code := standalone.Code(err)
@@ -503,7 +503,7 @@ func (c *Core) back(ctx context.Context) {
 // when a read names it.
 func (c *Core) leftAfter(ctx context.Context) {
 	if !c.gate.waitUI(ctx, false, leaveWait) && ctx.Err() == nil {
-		c.log.Warn("Pinky's app did not report leaving the screen")
+		c.log.Warn("Guide's app did not report leaving the screen")
 		c.gate.setUI(false)
 	}
 }

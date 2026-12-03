@@ -33,7 +33,7 @@ func buildTestApp(t *testing.T, dir, code, name string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out, err := exec.Command("sh", script, dir, code, name, "Pinky Emulator Test").CombinedOutput(); err != nil {
+	if out, err := exec.Command("sh", script, dir, code, name, "Guide Emulator Test").CombinedOutput(); err != nil {
 		t.Fatalf("build the test app %s: %v\n%s", name, err, out)
 	}
 	return filepath.Join(dir, "pinky-test-"+code+".apk")
@@ -147,7 +147,7 @@ func TestEmulatorApp(t *testing.T) {
 	done := app(AppRequest{Action: "install", Paths: []string{"build/v1.apk"}})
 	n := waitAppNeed(t, g)
 	t.Logf("card: %s | %s", n.Title, n.Detail)
-	if n.Rule != policy.RuleInstall || !strings.HasPrefix(n.Title, "Install “Pinky Emulator Test” 1.0 (1) on ") ||
+	if n.Rule != policy.RuleInstall || !strings.HasPrefix(n.Title, "Install “Guide Emulator Test” 1.0 (1) on ") ||
 		!strings.Contains(n.Detail, "app.pinky.testapp · signed by Pinky Test (") || !n.AlwaysAllow || !n.AllowTask {
 		t.Fatalf("card %+v", n)
 	}
@@ -164,7 +164,7 @@ func TestEmulatorApp(t *testing.T) {
 	// Run it, then update it: Allow for this task covers the same app and
 	// signer, and the split APKs go in one session.
 	time.Sleep(300 * time.Millisecond)
-	mustStatus(t, s.Act(ctx, Call{}, Action{Tool: "launch", App: "Pinky Emulator Test"}), StatusSettled)
+	mustStatus(t, s.Act(ctx, Call{}, Action{Tool: "launch", App: "Guide Emulator Test"}), StatusSettled)
 	time.Sleep(300 * time.Millisecond)
 	res = wait(app(AppRequest{Action: "install", Paths: []string{"build/v2.apk", "build/v2-de.apk"}}))
 	mustStatus(t, res, StatusSettled)
@@ -192,7 +192,7 @@ func TestEmulatorApp(t *testing.T) {
 	done = app(AppRequest{Action: "install", Paths: []string{"other/v3.apk"}})
 	n = waitAppNeed(t, g)
 	t.Logf("card: %s | %s", n.Title, n.Detail)
-	if !strings.HasPrefix(n.Title, "Update “Pinky Emulator Test” to 3.0 (3) on ") || !strings.Contains(n.Detail, "replaces 2.0 (2)") {
+	if !strings.HasPrefix(n.Title, "Update “Guide Emulator Test” to 3.0 (3) on ") || !strings.Contains(n.Detail, "replaces 2.0 (2)") {
 		t.Fatalf("card %+v", n)
 	}
 	if err := g.Decide(n.ID, AllowOnce, ""); err != nil {
@@ -209,12 +209,12 @@ func TestEmulatorApp(t *testing.T) {
 
 	// Stop does not ask.
 	time.Sleep(300 * time.Millisecond)
-	mustStatus(t, s.Act(ctx, Call{}, Action{Tool: "launch", App: "Pinky Emulator Test"}), StatusSettled)
+	mustStatus(t, s.Act(ctx, Call{}, Action{Tool: "launch", App: "Guide Emulator Test"}), StatusSettled)
 	if !emuRunning(id) {
 		t.Fatal("the test app is not running after phone_launch")
 	}
 	time.Sleep(300 * time.Millisecond)
-	res = wait(app(AppRequest{Action: "stop", App: "Pinky Emulator Test"}))
+	res = wait(app(AppRequest{Action: "stop", App: "Guide Emulator Test"}))
 	mustStatus(t, res, StatusSettled)
 	noNeed()
 	t.Log(res.Message)
@@ -235,10 +235,10 @@ func TestEmulatorApp(t *testing.T) {
 
 	// Uninstall asks.
 	time.Sleep(300 * time.Millisecond)
-	done = app(AppRequest{Action: "uninstall", App: "Pinky Emulator Test"})
+	done = app(AppRequest{Action: "uninstall", App: "Guide Emulator Test"})
 	n = waitAppNeed(t, g)
 	t.Logf("card: %s | %s", n.Title, n.Detail)
-	if n.Rule != policy.RuleUninstall || !strings.HasPrefix(n.Title, "Uninstall “Pinky Emulator Test” from ") ||
+	if n.Rule != policy.RuleUninstall || !strings.HasPrefix(n.Title, "Uninstall “Guide Emulator Test” from ") ||
 		!strings.Contains(n.Detail, "its data on the phone is deleted too") {
 		t.Fatalf("card %+v", n)
 	}

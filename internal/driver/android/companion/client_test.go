@@ -76,7 +76,7 @@ func TestDumpSendsOptions(t *testing.T) {
 func TestSetTextTargets(t *testing.T) {
 	p, c := readyClient(t)
 	ctx := context.Background()
-	text := "你好，Pinky \U0001f389"
+	text := "你好，Guide \U0001f389"
 	r, err := c.SetText(ctx, Target{}, text, SetTextOptions{})
 	if err != nil {
 		t.Fatal(err)

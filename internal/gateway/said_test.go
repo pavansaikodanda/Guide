@@ -38,7 +38,7 @@ func TestPersonSaidQuoting(t *testing.T) {
 	}
 	want := []said{
 		{"You said: “Why so low?”", []string{"Battery at 12%."}},
-		{"You quoted Pinky's reply", []string{"Wi-Fi is off.", "Battery at 12%."}},
+		{"You quoted Guide's reply", []string{"Wi-Fi is off.", "Battery at 12%."}},
 		{"You said: “Thanks”", nil},
 	}
 	check := func(where string, steps []StepView) {

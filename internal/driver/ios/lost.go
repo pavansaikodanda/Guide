@@ -457,7 +457,7 @@ const lostDetail = "This Mac's device service (usbmuxd) lost the iPhone on Wi-Fi
 // while this Mac is on the phone's own Personal Hotspot, and that Pinky's
 // own usbmuxd did not reach there either.
 const ownHotspotDetail = "This Mac is on the iPhone's own Personal Hotspot, where macOS's device service (usbmuxd) does not reach the iPhone over the network, " +
-	"and the iPhone does not answer Pinky over the hotspot either. " +
+	"and the iPhone does not answer Guide over the hotspot either. " +
 	"A cable brings it back, or the Mac and the iPhone on the same other Wi-Fi network. Restarting the service does not help."
 
 // readPairInfo reads what matches the phone on the network from this

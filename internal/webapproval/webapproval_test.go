@@ -331,7 +331,7 @@ func TestRefused(t *testing.T) {
 			t.Fatalf("got %d, requests %+v", c, h.s.Requests())
 		}
 	})
-	t.Run("turned down in Pinky's window", func(t *testing.T) {
+	t.Run("turned down in Guide's window", func(t *testing.T) {
 		h := newHarness(t, g)
 		var begun pairBeginResp
 		h.post("pair/begin", pairBeginReq{Link: h.s.NewLink()}, &begun)
@@ -826,7 +826,7 @@ func TestPairingSecrets(t *testing.T) {
 // request waiting.
 func TestRequestText(t *testing.T) {
 	h := newHarness(t, &fakeSource{})
-	h.ua = "Pinky Allow me <b>Agent</b> iPhone"
+	h.ua = "Guide Allow me <b>Agent</b> iPhone"
 	var begun pairBeginResp
 	h.post("pair/begin", pairBeginReq{Link: h.s.NewLink()}, &begun)
 	b, _ := json.Marshal(h.finishReq(begun))
@@ -971,7 +971,7 @@ func TestSignCounter(t *testing.T) {
 func TestPageText(t *testing.T) {
 	h := newHarness(t, &fakeSource{})
 	h.s.opt.Text = func(string) (string, map[string]string) {
-		return "ja", map[string]string{"title": "Pinky の承認"}
+		return "ja", map[string]string{"title": "Guide の承認"}
 	}
 	req, _ := http.NewRequest("GET", h.srv.URL+Path, nil)
 	h.headers(req)
@@ -981,7 +981,7 @@ func TestPageText(t *testing.T) {
 	}
 	body, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
-	if resp.StatusCode != 200 || !strings.Contains(string(body), `<html lang="ja">`) || !strings.Contains(string(body), "Pinky の承認") ||
+	if resp.StatusCode != 200 || !strings.Contains(string(body), `<html lang="ja">`) || !strings.Contains(string(body), "Guide の承認") ||
 		!strings.Contains(resp.Header.Get("Content-Security-Policy"), "frame-ancestors 'none'") {
 		t.Fatalf("page: %d %s", resp.StatusCode, body[:200])
 	}

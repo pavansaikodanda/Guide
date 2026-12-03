@@ -39,7 +39,7 @@ var ruleNames = map[string]func() string{
 
 	"Installing from the computer": locales.RuleInstallFromComputer,
 	"Uninstalling apps":            locales.RuleUninstallApps,
-	"Pinky's own apps":             locales.RulePinkyApps,
+	"Guide's own apps":             locales.RulePinkyApps,
 	"System apps":                  locales.RuleSystemApps,
 }
 

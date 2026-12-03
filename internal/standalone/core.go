@@ -105,7 +105,7 @@ type Core struct {
 
 // Errors of the control commands.
 var (
-	ErrNoDevice = errors.New("standalone: the phone is not ready: turn on Pinky in Accessibility settings")
+	ErrNoDevice = errors.New("standalone: the phone is not ready: turn on Guide in Accessibility settings")
 	ErrNoKey    = errors.New("standalone: type the model's API key")
 )
 

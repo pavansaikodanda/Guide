@@ -48,7 +48,7 @@ func TestEmulatorAppLogs(t *testing.T) {
 	defer adbShell(t, id, "am", "force-stop", pkg)
 	unlockForTest(t, g, id)
 
-	s := g.OpenSession(AgentInfo{Name: "Pinky emulator test"})
+	s := g.OpenSession(AgentInfo{Name: "Guide emulator test"})
 	defer s.Close()
 	call := Call{Device: id}
 	if res := s.Connect(ctx, ConnectRequest{Call: call, Task: "Crash Test logs", Apps: []string{"Crash Test"}}); res.IsError() {

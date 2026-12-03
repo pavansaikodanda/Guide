@@ -48,9 +48,9 @@ func refreshSkills(log *slog.Logger) {
 	defer cancel()
 	files, err := s.RefreshSkills(ctx)
 	for _, f := range files {
-		log.Info("agents: updated Pinky's skill", "file", f)
+		log.Info("agents: updated Guide's skill", "file", f)
 	}
 	if err != nil {
-		log.Warn("agents: update Pinky's skill", "err", err)
+		log.Warn("agents: update Guide's skill", "err", err)
 	}
 }

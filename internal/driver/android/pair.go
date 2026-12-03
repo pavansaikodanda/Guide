@@ -52,7 +52,7 @@ func (p *Provider) StartPairing(ctx context.Context) (driver.Pairing, error) {
 	}
 	own, ownErr := p.browse(adb.ServicePairing, adb.ServiceConnect)
 	if !serverMDNS && own == nil {
-		return nil, fmt.Errorf("android: neither the adb server nor Pinky can look for phones on the network (%v): %w", ownErr, driver.ErrUnsupported)
+		return nil, fmt.Errorf("android: neither the adb server nor Guide can look for phones on the network (%v): %w", ownErr, driver.ErrUnsupported)
 	}
 	name, err := randomText(10)
 	if err != nil {
@@ -285,7 +285,7 @@ func (q *qrPairing) find(ctx context.Context) (string, error) {
 		if q.own != nil {
 			if addr := pairingAddr(q.own.Services(), q.name); addr != "" {
 				if q.serverMDNS {
-					q.p.cfg.logf("android: the adb server's discovery does not list %s; Pinky found it at %s", q.name, addr)
+					q.p.cfg.logf("android: the adb server's discovery does not list %s; Guide found it at %s", q.name, addr)
 				}
 				return addr, nil
 			}
@@ -390,7 +390,7 @@ func (p *Provider) connectPaired(ctx context.Context, guid, host string, own Bro
 					target = guid + connectSuffix
 				}
 				if !byServer {
-					p.cfg.logf("android: the adb server's discovery does not list the paired phone; connecting to %s, which Pinky found", addr)
+					p.cfg.logf("android: the adb server's discovery does not list the paired phone; connecting to %s, which Guide found", addr)
 				}
 				if err := c.Connect(ctx, target); err != nil {
 					p.cfg.logf("android: connecting to %s: %v", target, err)

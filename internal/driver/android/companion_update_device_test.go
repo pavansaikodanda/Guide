@@ -40,7 +40,7 @@ import (
 func TestDeviceCompanionUpdate(t *testing.T) {
 	serial := os.Getenv("PINKY_DEVICE")
 	if !strings.HasPrefix(serial, "emulator-") {
-		t.Skip("emulators only: it installs apps and turns Pinky's service on and off")
+		t.Skip("emulators only: it installs apps and turns Guide's service on and off")
 	}
 	oldAPK, newAPK, restoreAPK := os.Getenv("PINKY_COMPANION_OLD"), os.Getenv("PINKY_COMPANION_APK"), os.Getenv("PINKY_COMPANION_RESTORE")
 	if oldAPK == "" || newAPK == "" {

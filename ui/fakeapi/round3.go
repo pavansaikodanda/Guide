@@ -298,7 +298,7 @@ func (a *API) Connections(_ context.Context, deviceID string) (driver.Connection
 	out := driver.Connections{Chosen: d.way, Ways: []driver.Connection{
 		{ID: driver.ConnectionAuto, Available: true},
 		{ID: "coredevice", Available: true},
-		{ID: "wda", Reason: "not_installed", Detail: "Pinky is not installed on this iPhone."},
+		{ID: "wda", Reason: "not_installed", Detail: "Guide is not installed on this iPhone."},
 	}}
 	if d.info.State == driver.StateOnline {
 		out.Current = d.info.Backend
@@ -322,7 +322,7 @@ func (a *API) SetConnection(deviceID, way string) error {
 	d.way = way
 	if way == "wda" {
 		d.info.State, d.info.Setup = driver.StateNeedsSetup, driver.SetupInstallHelper
-		d.info.Detail = "Pinky is not installed on this iPhone. Install it once on a Mac with Xcode, with Install Pinky on the iPhone in Pinky's window or pinkyctl helper install, or choose another connection in Settings > Phones."
+		d.info.Detail = "Guide is not installed on this iPhone. Install it once on a Mac with Xcode, with Install Guide on the iPhone in Guide's window or pinkyctl helper install, or choose another connection in Settings > Phones."
 	} else {
 		d.info.State, d.info.Setup, d.info.Detail, d.info.Backend = driver.StateOnline, "", "", "coredevice"
 	}
@@ -626,7 +626,7 @@ func (a *API) ExportHistory(ctx context.Context, taskIDs []string, dir string) (
 		return "", err
 	}
 	var b strings.Builder
-	b.WriteString("<!doctype html><meta charset=utf-8><title>Pinky history</title><h1>Pinky history</h1>")
+	b.WriteString("<!doctype html><meta charset=utf-8><title>Guide history</title><h1>Guide history</h1>")
 	for _, t := range tasks {
 		fmt.Fprintf(&b, "<h2>%s</h2><p>%s · %s</p><ol>", html.EscapeString(t.Title), html.EscapeString(t.Agent), html.EscapeString(t.DeviceName))
 		for _, s := range t.Steps {

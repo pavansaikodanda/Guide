@@ -243,7 +243,7 @@ func TestStampConfig(t *testing.T) {
 	if want := strings.Replace(in, "0.1.0", "2026.1107.1", 1); err != nil || got != want {
 		t.Errorf("StampConfig = %q, %v; want %q", got, err, want)
 	}
-	if _, err := StampConfig(`{"name": "Pinky"}`, "2026.1107.1"); err == nil {
+	if _, err := StampConfig(`{"name": "Guide"}`, "2026.1107.1"); err == nil {
 		t.Error("StampConfig without a version: no error")
 	}
 }

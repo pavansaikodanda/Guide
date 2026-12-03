@@ -102,7 +102,7 @@ func TestH264AvailableWithoutFFmpeg(t *testing.T) {
 		err := windows.GetModuleHandleEx(windows.GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
 			windows.StringToUTF16Ptr(name), &h)
 		if err == nil && h != 0 {
-			t.Skipf("%s is loaded already; run this test alone to see what Pinky reports without FFmpeg", name)
+			t.Skipf("%s is loaded already; run this test alone to see what Guide reports without FFmpeg", name)
 		}
 	}
 	empty := t.TempDir()

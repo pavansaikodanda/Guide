@@ -159,7 +159,7 @@ func TestWebApprovalsSettings(t *testing.T) {
 		t.Fatalf("kept %q", got)
 	}
 	if hasText(tt, "This browser says it runs on") {
-		t.Fatal("a warning for a phone connected to Pinky")
+		t.Fatal("a warning for a phone connected to Guide")
 	}
 	if err := tt.Click("Allow"); err != nil {
 		t.Fatal(err)
@@ -196,7 +196,7 @@ func TestWebApprovalsOtherDevice(t *testing.T) {
 	tt.Key(0, mg.KeyEnter)
 	ta.waitFor(t, "the warning", func() bool {
 		tt.Frame()
-		return hasText(tt, "This browser says it runs on an Android phone, and an Android phone is connected to Pinky.")
+		return hasText(tt, "This browser says it runs on an Android phone, and an Android phone is connected to Guide.")
 	})
 	if got := ta.webMirror.approvalPick["req1"]; got != webApprovalsOther {
 		t.Fatalf("kept %q", got)

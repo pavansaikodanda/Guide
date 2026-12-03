@@ -62,7 +62,7 @@ func (c *Client) StopPinkyADB(ctx context.Context) error {
 		}
 	}
 	if err := c.kill(ctx); err != nil {
-		return fmt.Errorf("adb: stopping Pinky's adb server (process %d): %w", pid, err)
+		return fmt.Errorf("adb: stopping Guide's adb server (process %d): %w", pid, err)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
@@ -72,7 +72,7 @@ func (c *Client) StopPinkyADB(ctx context.Context) error {
 		}
 		select {
 		case <-ctx.Done():
-			return fmt.Errorf("adb: Pinky's adb server (process %d) did not stop: %w", pid, ctx.Err())
+			return fmt.Errorf("adb: Guide's adb server (process %d) did not stop: %w", pid, ctx.Err())
 		case <-time.After(50 * time.Millisecond):
 		}
 	}

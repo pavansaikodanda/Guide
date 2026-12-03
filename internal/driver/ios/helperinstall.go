@@ -106,11 +106,11 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 	}
 	progress(driver.HelperPreparing)
 	if runtime.GOOS != "darwin" {
-		return helperErr(driver.HelperFixXcode, errors.New("installing Pinky on the iPhone needs a Mac with Xcode"), "")
+		return helperErr(driver.HelperFixXcode, errors.New("installing Guide on the iPhone needs a Mac with Xcode"), "")
 	}
 	x, err := findXcode()
 	if err != nil {
-		return helperErr(driver.HelperFixXcode, fmt.Errorf("installing Pinky on the iPhone needs Xcode: %w", err), "")
+		return helperErr(driver.HelperFixXcode, fmt.Errorf("installing Guide on the iPhone needs Xcode: %w", err), "")
 	}
 	team := strings.ToUpper(strings.TrimSpace(o.Team))
 	if team != "" && !teamID.MatchString(team) {
@@ -228,11 +228,11 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 	progress(driver.HelperBuilding)
 	tail, err := xr.run(ctx, driver.HelperBuilding, build(false), nil)
 	if err != nil && ctx.Err() == nil && !o.LocalSigning && needsProvisioning(tail) {
-		fmt.Fprintln(out, "No profile on this Mac signs Pinky on the iPhone for this phone; letting Xcode get one from Apple (it may register the phone with your team).")
+		fmt.Fprintln(out, "No profile on this Mac signs Guide on the iPhone for this phone; letting Xcode get one from Apple (it may register the phone with your team).")
 		tail, err = xr.run(ctx, driver.HelperBuilding, build(true), nil)
 	}
 	if err != nil {
-		return xcodeFailed(ctx, "building Pinky on the iPhone", err, tail, logPath, o.LocalSigning)
+		return xcodeFailed(ctx, "building Guide on the iPhone", err, tail, logPath, o.LocalSigning)
 	}
 	products := filepath.Join(dd, "Build", "Products")
 	app := runnerAppIn(products)
@@ -241,10 +241,10 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 	}
 	profile, err := embeddedProfile(app)
 	if err != nil {
-		return fmt.Errorf("reading the profile Xcode signed Pinky on the iPhone with: %w", err)
+		return fmt.Errorf("reading the profile Xcode signed Guide on the iPhone with: %w", err)
 	}
 	if !profile.runsOn(ph.UDID) {
-		e := helperErr(driver.HelperFixSigning, fmt.Errorf("the profile Xcode signed Pinky on the iPhone with, %q, does not include %s", profile.Name, ph.Name), logPath)
+		e := helperErr(driver.HelperFixSigning, fmt.Errorf("the profile Xcode signed Guide on the iPhone with, %q, does not include %s", profile.Name, ph.Name), logPath)
 		if o.LocalSigning {
 			e.Hint = "Run this without --local-signing, or add the phone to your team in Xcode."
 		}
@@ -254,7 +254,7 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 		// Brand the signed build before the legacy packager replaces its
 		// host executable and signs the complete app again.
 		if _, err := brandLegacyRunner(ctx, x, app); err != nil {
-			return fmt.Errorf("giving the iOS 16 app Pinky's name and icon: %w", err)
+			return fmt.Errorf("giving the iOS 16 app Guide's name and icon: %w", err)
 		}
 		if err := resignApp(ctx, x, app); err != nil {
 			return fmt.Errorf("signing the branded iOS 16 app: %w", err)
@@ -270,10 +270,10 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 
 	// Pinky's name and icon, then the signature again.
 	if _, err := brandRunner(ctx, x, app); err != nil {
-		return fmt.Errorf("giving the app Pinky's name and icon: %w", err)
+		return fmt.Errorf("giving the app Guide's name and icon: %w", err)
 	}
 	if err := resignApp(ctx, x, app); err != nil {
-		return fmt.Errorf("signing Pinky on the iPhone again: %w", err)
+		return fmt.Errorf("signing Guide on the iPhone again: %w", err)
 	}
 
 	// Pinky's iPhone app hosting WDA in place of the helper, when this
@@ -293,15 +293,15 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 				progress(s)
 			},
 			testArgs: func(xctestrun string) []string {
-				fmt.Fprintf(out, "Installing Pinky on %s and starting WebDriverAgent in it once. Keep the phone unlocked; if it asks for its passcode to allow automation, enter it there.\n", ph.Name)
+				fmt.Fprintf(out, "Installing Guide on %s and starting WebDriverAgent in it once. Keep the phone unlocked; if it asks for its passcode to allow automation, enter it there.\n", ph.Name)
 				progress(driver.HelperInstalling)
 				return helperTestArgs(xctestrun, ph.UDID, filepath.Join(tmp, "run-app"))
 			},
 			start: start})
 		switch {
 		case err == nil:
-			fmt.Fprintf(out, "Installed Pinky (%s) on %s; WebDriverAgent answered in it and was stopped again.\n", id, ph.Name)
-			fmt.Fprintf(out, "Its signature lasts until %s. Pinky starts WebDriverAgent in it whenever it opens the phone.\n", helperDate(appProfile.Expires))
+			fmt.Fprintf(out, "Installed Guide (%s) on %s; WebDriverAgent answered in it and was stopped again.\n", id, ph.Name)
+			fmt.Fprintf(out, "Its signature lasts until %s. Guide starts WebDriverAgent in it whenever it opens the phone.\n", helperDate(appProfile.Expires))
 			if lite {
 				fmt.Fprint(out, liteNextStep(ph.Name))
 			}
@@ -311,7 +311,7 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 			return ctx.Err()
 		case errors.Is(err, errNoKit):
 		default:
-			fmt.Fprintf(out, "Could not install Pinky's iPhone app to host WebDriverAgent (%v); installing %q instead.\n", err, helperDisplayName)
+			fmt.Fprintf(out, "Could not install Guide's iPhone app to host WebDriverAgent (%v); installing %q instead.\n", err, helperDisplayName)
 		}
 	}
 
@@ -324,7 +324,7 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 	if err != nil {
 		if errors.Is(err, errHelperUp) {
 			fmt.Fprintf(out, "Installed %q on %s; WebDriverAgent answered and was stopped again.\n", helperDisplayName, ph.Name)
-			fmt.Fprintf(out, "Its signature lasts until %s. Pinky starts it whenever it opens the phone.\n", helperDate(profile.Expires))
+			fmt.Fprintf(out, "Its signature lasts until %s. Guide starts it whenever it opens the phone.\n", helperDate(profile.Expires))
 			installs.note(ph.UDID, helperRecord{Team: team, BundleID: bid, Expires: profile.Expires})
 			return nil
 		}
@@ -336,7 +336,7 @@ func InstallHelper(ctx context.Context, o HelperInstall) error {
 			}
 			return helperErr(fix, fmt.Errorf("WebDriverAgent did not answer within %s of starting on %s", helperStartTimeout, ph.Name), logPath)
 		}
-		return xcodeFailed(ctx, "installing and starting Pinky on the iPhone", err, tail, logPath, o.LocalSigning)
+		return xcodeFailed(ctx, "installing and starting Guide on the iPhone", err, tail, logPath, o.LocalSigning)
 	}
 	return helperErr(helperFix(tail), fmt.Errorf("WebDriverAgent's test ended before it answered: %s", xcodeErrors(tail)), logPath)
 }
@@ -866,7 +866,7 @@ func helperHintFor(fix string, local bool) string {
 	case driver.HelperFixDeveloperMode:
 		return "Turn on Developer Mode in Settings › Privacy & Security › Developer Mode (the phone restarts), then run this again."
 	case driver.HelperFixOtherTeam:
-		return "Another team signed Pinky Helper on the phone, and iOS replaces an app only with one of its team. Name that team with --team, or a new --bundle-id to install beside it."
+		return "Another team signed Guide Helper on the phone, and iOS replaces an app only with one of its team. Name that team with --team, or a new --bundle-id to install beside it."
 	case driver.HelperFixTrust:
 		return "On the phone, trust your developer certificate in Settings › General › VPN & Device Management, then run this again."
 	case driver.HelperFixPasscode:
@@ -877,9 +877,9 @@ func helperHintFor(fix string, local bool) string {
 		return "Add your Apple ID in Xcode › Settings › Accounts, or name another team with --team."
 	case driver.HelperFixSigning:
 		if local {
-			return "Xcode found no way to sign Pinky on the iPhone for this phone. Run this without --local-signing to let Xcode get a profile, or check your team in Xcode › Settings › Accounts."
+			return "Xcode found no way to sign Guide on the iPhone for this phone. Run this without --local-signing to let Xcode get a profile, or check your team in Xcode › Settings › Accounts."
 		}
-		return "Xcode found no way to sign Pinky on the iPhone for this phone. Check your team in Xcode › Settings › Accounts, and that the phone is added to it."
+		return "Xcode found no way to sign Guide on the iPhone for this phone. Check your team in Xcode › Settings › Accounts, and that the phone is added to it."
 	case driver.HelperFixDownload:
 		return "Check the internet connection, then run this again."
 	}

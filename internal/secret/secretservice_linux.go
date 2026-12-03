@@ -298,7 +298,7 @@ func (s *secretService) Save(account, secret string) error {
 	}
 	defer closeSession(conn, session)
 	props := map[string]dbus.Variant{
-		ssItem + ".Label":      dbus.MakeVariant("Pinky (" + account + ")"),
+		ssItem + ".Label":      dbus.MakeVariant("Guide (" + account + ")"),
 		ssItem + ".Attributes": dbus.MakeVariant(s.attributes(account)),
 	}
 	value := ssSecret{Session: session, Parameters: []byte{}, Value: []byte(secret), ContentType: "text/plain; charset=utf8"}

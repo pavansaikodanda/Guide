@@ -307,7 +307,7 @@ func (s *Session) writePairing(kind string, data []byte, newSession bool) error 
 }
 
 // hostName is what Pinky calls itself to the phone.
-const hostName = "Pinky standalone"
+const hostName = "Guide standalone"
 
 // readPairing reads the next pairing message. Other events before it (the
 // phone waiting for consent) are skipped; a rejection is an error.

@@ -306,8 +306,8 @@ func TestAgentTaskUnavailable(t *testing.T) {
 	}
 	// Ask Pinky turned off.
 	h.agent(t, "x", Config{}, false)
-	if text, isErr := a.call(t, "phone_task_run", map[string]any{"task": "Look"}); !isErr || !strings.Contains(text, "turned Ask Pinky off") {
-		t.Fatalf("Ask Pinky off:\n%s", text)
+	if text, isErr := a.call(t, "phone_task_run", map[string]any{"task": "Look"}); !isErr || !strings.Contains(text, "turned Ask Guide off") {
+		t.Fatalf("Ask Guide off:\n%s", text)
 	}
 	// No key.
 	h.agent(t, "x", Config{}, true)
@@ -400,7 +400,7 @@ func TestAgentTaskSteerAndContinue(t *testing.T) {
 	id = taskID(t, text)
 	close(release)
 	if text = a.waitEnd(t, id); !strings.HasPrefix(text, "done") || !strings.Contains(text, "your message: “Look at the cart too”") ||
-		!strings.Contains(text, "the person's message in Pinky: “Skip the drinks”") {
+		!strings.Contains(text, "the person's message in Guide: “Skip the drinks”") {
 		t.Fatalf("end:\n%s", text)
 	}
 	gid := h.task(t).ID
@@ -471,8 +471,8 @@ func TestAgentSeesQuotedMessages(t *testing.T) {
 		t.Fatalf("after the second Continue:\n%s", text)
 	}
 	_, steps, _ := strings.Cut(text, "\nSteps:\n")
-	for _, want := range []string{"the person's message in Pinky, quoting Pinky's reply: “Why so low?”",
-		"the person's message in Pinky: a quote of Pinky's reply, with no words of their own"} {
+	for _, want := range []string{"the person's message in Guide, quoting Guide's reply: “Why so low?”",
+		"the person's message in Guide: a quote of Guide's reply, with no words of their own"} {
 		if !strings.Contains(steps, want) {
 			t.Errorf("no %q in the steps:\n%s", want, steps)
 		}

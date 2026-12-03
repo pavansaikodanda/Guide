@@ -234,10 +234,10 @@ func TestRestartDeviceService(t *testing.T) {
 		got = append(got, command, reason)
 		return nil
 	}
-	if err := p.RestartDeviceService(context.Background(), "Pinky restarts the device service."); err != nil {
+	if err := p.RestartDeviceService(context.Background(), "Guide restarts the device service."); err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 2 || got[0] != "/usr/bin/killall usbmuxd" || got[1] != "Pinky restarts the device service." {
+	if len(got) != 2 || got[0] != "/usr/bin/killall usbmuxd" || got[1] != "Guide restarts the device service." {
 		t.Fatalf("ran %q", got)
 	}
 	if s := appleScriptString(`say "hi" \ bye`); s != `"say \"hi\" \\ bye"` {

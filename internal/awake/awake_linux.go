@@ -34,7 +34,7 @@ func hold(reason string) (func(), error) {
 		return nil, fmt.Errorf("awake: %w", err)
 	}
 	defer out.Close()
-	cmd := exec.Command(path, "--what=idle:sleep", "--who=Pinky", "--why="+reason, "--mode=block", "cat")
+	cmd := exec.Command(path, "--what=idle:sleep", "--who=Guide", "--why="+reason, "--mode=block", "cat")
 	cmd.Stdout = outW
 	var stderr lockedBuffer
 	cmd.Stderr = &stderr

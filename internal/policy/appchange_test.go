@@ -60,7 +60,7 @@ func TestAppChangeRefuses(t *testing.T) {
 		{screen.App{ID: "app.pinky.companion.dev"}, RulePinkyApps},
 		{screen.App{ID: "app.pinky.companion@10"}, RulePinkyApps},
 		{screen.App{ID: "com.diygod.WebDriverAgentRunner.xctrunner", Name: "WebDriverAgentRunner-Runner"}, RulePinkyApps},
-		{screen.App{ID: "cc.diygod.iphoneuse.wda.xctrunner", Name: "Pinky Helper"}, RulePinkyApps},
+		{screen.App{ID: "cc.diygod.iphoneuse.wda.xctrunner", Name: "Guide Helper"}, RulePinkyApps},
 		{launcher, RuleSystemApps},
 		{chase, RuleFinance},
 		{screen.App{ID: "com.example.vault", Name: "Vault"}, RulePasswords},

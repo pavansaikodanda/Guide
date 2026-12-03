@@ -320,12 +320,12 @@ func (a agentTasks) Run(req mcp.TaskRequest) (mcp.Task, error) {
 	cfg, on := a.config()
 	if !on {
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "The person turned Ask Pinky off in Pinky's Settings › Agents, so Pinky's own agent takes no tasks. Drive the phone with the phone_* tools instead."}
+			Message: "The person turned Ask Guide off in Guide's Settings › Agents, so Guide's own agent takes no tasks. Drive the phone with the phone_* tools instead."}
 	}
 	cfg = cfg.Normalize()
 	if cfg.Model == "" {
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "Pinky's own agent has no model yet. Ask the person to choose one in Pinky's Settings › Agents › Ask Pinky, or drive the phone with the phone_* tools."}
+			Message: "Guide's own agent has no model yet. Ask the person to choose one in Guide's Settings › Agents › Ask Guide, or drive the phone with the phone_* tools."}
 	}
 	// Without a key the task would end at once: say so now. The key is
 	// read again, and kept, only by the task.
@@ -334,13 +334,13 @@ func (a agentTasks) Run(req mcp.TaskRequest) (mcp.Task, error) {
 	cancel()
 	if !cfg.KeyOptional() && (errors.Is(err, secret.ErrNotFound) || err == nil && strings.TrimSpace(key) == "") {
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "Pinky's own agent has no API key for its model yet. Ask the person to add one in Pinky's Settings › Agents › Ask Pinky, or drive the phone with the phone_* tools."}
+			Message: "Guide's own agent has no API key for its model yet. Ask the person to add one in Guide's Settings › Agents › Ask Guide, or drive the phone with the phone_* tools."}
 	}
 	s, err := a.r.StartFor(cfg, Request{Device: req.Device, Task: req.Task, Agent: req.Agent, Apps: req.Apps, ReadOnly: req.ReadOnly})
 	switch {
 	case errors.Is(err, ErrBusy):
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrDeviceBusy,
-			Message: "Pinky's own agent is already doing a task on this phone. Wait for it to end, or use another phone."}
+			Message: "Guide's own agent is already doing a task on this phone. Wait for it to end, or use another phone."}
 	case errors.Is(err, ErrNoTask):
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrInvalidArgument, Message: "task is required: the whole task, in words."}
 	case err != nil:
@@ -375,26 +375,26 @@ func (a agentTasks) Cancel(agent, id string) (mcp.Task, error) {
 func (a agentTasks) Steer(agent, id, text string) (mcp.Task, error) {
 	if _, on := a.config(); !on {
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "The person turned Ask Pinky off in Pinky's Settings › Agents, so Pinky's own agent takes no messages."}
+			Message: "The person turned Ask Guide off in Guide's Settings › Agents, so Guide's own agent takes no messages."}
 	}
 	s, err := a.r.SteerFor(agent, id, text)
 	switch {
 	case err == nil:
 		return taskOf(s), nil
 	case errors.Is(err, ErrNotFound):
-		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrNotFound, Message: "You handed Pinky no such task. phone_task_list lists yours."}
+		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrNotFound, Message: "You handed Guide no such task. phone_task_list lists yours."}
 	case errors.Is(err, ErrEmpty):
-		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrInvalidArgument, Message: "message is required: what Pinky's agent should do, in words."}
+		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrInvalidArgument, Message: "message is required: what Guide's agent should do, in words."}
 	case errors.Is(err, ErrStoppedByPerson):
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "The person stopped this task in Pinky, so it cannot be carried on. Do not start it again unless they ask you to."}
+			Message: "The person stopped this task in Guide, so it cannot be carried on. Do not start it again unless they ask you to."}
 	case errors.Is(err, ErrCannotContinue):
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported,
-			Message: "This task cannot be carried on: Pinky has done another task on the phone since, or it ended before it reached the phone or the model. Hand Pinky a new task with phone_task_run."}
+			Message: "This task cannot be carried on: Guide has done another task on the phone since, or it ended before it reached the phone or the model. Hand Guide a new task with phone_task_run."}
 	case errors.Is(err, ErrBusy):
 		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrDeviceBusy, Message: "The task is running again already. Follow it with phone_task_wait."}
 	case errors.Is(err, ErrClosed):
-		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported, Message: "Pinky is closing."}
+		return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrUnsupported, Message: "Guide is closing."}
 	}
 	return mcp.Task{}, &mcp.TaskError{Code: gateway.ErrInternal, Message: err.Error()}
 }

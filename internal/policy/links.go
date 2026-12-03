@@ -59,7 +59,7 @@ func init() {
 		"intent", "android-app")
 	refuse("they run code in the page that is open",
 		"javascript", "vbscript")
-	refuse("they run shortcuts, which can do anything without a step Pinky could judge; launch Shortcuts by its name instead",
+	refuse("they run shortcuts, which can do anything without a step Guide could judge; launch Shortcuts by its name instead",
 		"shortcuts", "shortcuts-production", "workflow")
 	refuse("they install apps from outside the App Store",
 		"itms-services")
@@ -73,7 +73,7 @@ func LinkRefused(link string) (reason string, refused bool) {
 	if !ok {
 		return "", false
 	}
-	return fmt.Sprintf("Pinky does not open %s: links: %s.", scheme, why), true
+	return fmt.Sprintf("Guide does not open %s: links: %s.", scheme, why), true
 }
 
 // refusedLinkApps are the apps Pinky never opens a link in, by package or
@@ -81,7 +81,7 @@ func LinkRefused(link string) (reason string, refused bool) {
 // schemes than refusedSchemes can list ("shortcuts-production",
 // "workflow<id>").
 var refusedLinkApps = map[string]string{
-	"com.apple.shortcuts": "they run shortcuts, which can do anything without a step Pinky could judge; launch Shortcuts by its name instead",
+	"com.apple.shortcuts": "they run shortcuts, which can do anything without a step Guide could judge; launch Shortcuts by its name instead",
 }
 
 // linkAppRefused reports whether Pinky refuses a link because of the app
@@ -91,7 +91,7 @@ func linkAppRefused(link string, app screen.App) (reason string, refused bool) {
 	if !ok {
 		return "", false
 	}
-	return fmt.Sprintf("Pinky does not open %s: links in %s: %s.", LinkScheme(link), appName(app), why), true
+	return fmt.Sprintf("Guide does not open %s: links in %s: %s.", LinkScheme(link), appName(app), why), true
 }
 
 // linkSchemeKinds are the schemes that do more than open a page or an

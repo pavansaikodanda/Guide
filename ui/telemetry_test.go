@@ -120,7 +120,7 @@ func TestPrivacySettings(t *testing.T) {
 	if err := tt.Click("Show what's shared"); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"What Pinky shares", `"install_id"`, `"runs.started": 1`, "never include what is on your phones' screens"} {
+	for _, want := range []string{"What Guide shares", `"install_id"`, `"runs.started": 1`, "never include what is on your phones' screens"} {
 		if !hasText(tt, want) {
 			t.Errorf("no %q in %q", want, tt.Texts())
 		}
@@ -128,7 +128,7 @@ func TestPrivacySettings(t *testing.T) {
 	if err := tt.Click("Close"); err != nil {
 		t.Fatal(err)
 	}
-	if hasText(tt, "What Pinky shares") {
+	if hasText(tt, "What Guide shares") {
 		t.Fatal("the dialog stayed open")
 	}
 
@@ -172,7 +172,7 @@ func TestFeedbackOpensAGitHubIssue(t *testing.T) {
 		t.Fatal(err)
 	}
 	ta.eventually(t, tt, "the diagnostics", func() bool { return !ta.t.fb.reading })
-	for _, want := range []string{"What happened, or what would make Pinky better?", "Issues are public."} {
+	for _, want := range []string{"What happened, or what would make Guide better?", "Issues are public."} {
 		if !hasText(tt, want) {
 			t.Fatalf("no %q in %q", want, tt.Texts())
 		}
@@ -182,7 +182,7 @@ func TestFeedbackOpensAGitHubIssue(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !hasText(tt, "Phones (1):") || !hasText(tt, "Pinky 1.2.3") {
+	if !hasText(tt, "Phones (1):") || !hasText(tt, "Guide 1.2.3") {
 		t.Fatalf("diagnostics: %q", tt.Texts())
 	}
 	if err := tt.Click("Open on GitHub"); err != nil {
@@ -191,7 +191,7 @@ func TestFeedbackOpensAGitHubIssue(t *testing.T) {
 	tt.Frame()
 	q := openedIssue(t, tt)
 	if q.Get("template") != telemetry.IssueTemplate || q.Get("title") != "The mirror froze after I unlocked the phone." ||
-		q.Get("message") != "The mirror froze after I unlocked the phone." || !strings.HasPrefix(q.Get("version"), "Pinky 1.2.3 · ") ||
+		q.Get("message") != "The mirror froze after I unlocked the phone." || !strings.HasPrefix(q.Get("version"), "Guide 1.2.3 · ") ||
 		!strings.Contains(q.Get("diagnostics"), "Phones (1):") {
 		t.Fatalf("issue %v", q)
 	}
@@ -218,7 +218,7 @@ func TestFeedbackWithoutDiagnostics(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Type("Please add one.")
-	if err := tt.Click("Attach diagnostics: versions, settings, phone models and Pinky's recent logs"); err != nil {
+	if err := tt.Click("Attach diagnostics: versions, settings, phone models and Guide's recent logs"); err != nil {
 		t.Fatal(err)
 	}
 	if err := tt.Click("Copy feedback"); err != nil {

@@ -32,8 +32,8 @@ func bundledCompanion() (string, int, error) {
 // line the command cannot use ends with.
 const companionUsage = `Usage: pinkyctl companion install [phone id or name]
 
-Installs or updates Pinky on an Android phone, Pinky's app for Android
-phones, which reads the screen much faster than uiautomator. Pinky never
+Installs or updates Guide on an Android phone, Guide's app for Android
+phones, which reads the screen much faster than uiautomator. Guide never
 installs it on its own; with Update automatically on, the app updates an
 installed one while the phone is free.
 `
@@ -105,13 +105,13 @@ func runCompanion(args []string) error {
 	}
 	switch {
 	case !res.Installed:
-		fmt.Printf("%s already has this build of Pinky, and its service comes on.\n", info.Name)
+		fmt.Printf("%s already has this build of Guide, and its service comes on.\n", info.Name)
 	case res.Replaced:
-		fmt.Printf("Replaced Pinky on %s, which was signed with another key, and checked that its service comes on.\n", info.Name)
+		fmt.Printf("Replaced Guide on %s, which was signed with another key, and checked that its service comes on.\n", info.Name)
 	default:
-		fmt.Printf("Installed Pinky on %s and checked that its service comes on.\n", info.Name)
+		fmt.Printf("Installed Guide on %s and checked that its service comes on.\n", info.Name)
 	}
-	fmt.Println("Pinky turns the service on only while an agent works on the phone, and off again afterwards.")
+	fmt.Println("Guide turns the service on only while an agent works on the phone, and off again afterwards.")
 	return nil
 }
 

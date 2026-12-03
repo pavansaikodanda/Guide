@@ -21,8 +21,8 @@ import (
 // Busy lines in the sidebar, the tiles and the menu bar (ui/gwtext.go
 // translates them).
 const (
-	busyLinePhone    = "Busy · Pinky on the phone is running a task"
-	busyLineComputer = "Busy · Pinky on another computer is using it"
+	busyLinePhone    = "Busy · Guide on the phone is running a task"
+	busyLineComputer = "Busy · Guide on another computer is using it"
 )
 
 // onPhoneResult turns the driver's claim errors into the agent's result,
@@ -46,14 +46,14 @@ func (g *Gateway) onPhoneResult(l *lease, err error) *Result {
 }
 
 func stoppedOnPhoneResult(name string) *Result {
-	return statusResult(StatusStopped, "The person stopped this task on %s itself, with Stop in Pinky on the phone; the lease is gone. End the task.", name)
+	return statusResult(StatusStopped, "The person stopped this task on %s itself, with Stop in Guide on the phone; the lease is gone. End the task.", name)
 }
 
 // busyResult is what an agent gets while another Pinky holds the phone.
 func busyResult(name string, be *driver.BusyError) *Result {
-	who := "Pinky on the phone is running a task of its own"
+	who := "Guide on the phone is running a task of its own"
 	if be.By != "phone" {
-		who = "Pinky on another computer is using it"
+		who = "Guide on another computer is using it"
 	}
 	if be.Task != "" {
 		who += fmt.Sprintf(" (“%s”)", be.Task)

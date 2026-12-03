@@ -90,7 +90,7 @@ func TestKeychainKeepsServicesApart(t *testing.T) {
 		t.Fatal(err)
 	}
 	if System().Has(account) {
-		t.Errorf("Pinky's own service sees the test item %s", account)
+		t.Errorf("Guide's own service sees the test item %s", account)
 	}
 }
 
@@ -99,7 +99,7 @@ func TestKeychainRevealMissing(t *testing.T) {
 	// Nothing is saved, so Reveal fails before it asks anyone.
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	if _, err := s.Reveal(ctx, account, "test Pinky's keychain"); !errors.Is(err, ErrNotFound) {
+	if _, err := s.Reveal(ctx, account, "test Guide's keychain"); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("Reveal of a missing item = %v, want ErrNotFound", err)
 	}
 }

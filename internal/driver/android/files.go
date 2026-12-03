@@ -66,7 +66,7 @@ func (d *Device) ListFiles(ctx context.Context) ([]driver.FileInfo, error) {
 				out = append(out, driver.FileInfo{Path: rel, Size: e.Size, ModTime: e.ModTime})
 			}
 			if len(out) > filesMaxEntries {
-				return nil, fmt.Errorf("android: the Pinky folder has more than %d entries", filesMaxEntries)
+				return nil, fmt.Errorf("android: the Guide folder has more than %d entries", filesMaxEntries)
 			}
 		}
 	}
@@ -90,7 +90,7 @@ func (d *Device) Pull(ctx context.Context, p string, w io.Writer) error {
 		return err
 	}
 	if !fi.Exists() || !fi.Mode.IsRegular() {
-		return fmt.Errorf("android: %s is not a file in the Pinky folder: %w", rel, driver.ErrNotFound)
+		return fmt.Errorf("android: %s is not a file in the Guide folder: %w", rel, driver.ErrNotFound)
 	}
 	if _, err := d.client.Pull(ctx, d.info.ID, remotePath(rel), w); err != nil {
 		return wrapErr(err)
@@ -120,7 +120,7 @@ func (d *Device) Push(ctx context.Context, p string, r io.Reader, size int64, mt
 		return err
 	}
 	if fi.Exists() && !fi.Mode.IsRegular() {
-		return fmt.Errorf("android: %s in the Pinky folder is not a file: %w", rel, driver.ErrNotFound)
+		return fmt.Errorf("android: %s in the Guide folder is not a file: %w", rel, driver.ErrNotFound)
 	}
 	if mtime.IsZero() {
 		mtime = time.Now()
@@ -198,7 +198,7 @@ func checkInside(y lstater, rel string) (adb.FileInfo, error) {
 			return adb.FileInfo{}, wrapErr(err)
 		}
 		if fi.Mode&os.ModeSymlink != 0 {
-			return adb.FileInfo{}, fmt.Errorf("android: %s is a link, which Pinky does not follow: %w", path.Join(parts[:i+1]...), driver.ErrNotFound)
+			return adb.FileInfo{}, fmt.Errorf("android: %s is a link, which Guide does not follow: %w", path.Join(parts[:i+1]...), driver.ErrNotFound)
 		}
 		if i == len(parts)-1 {
 			return fi, nil
@@ -220,7 +220,7 @@ type lstater interface {
 
 // errBadPath is wrapped with driver.ErrNotFound for paths that would leave
 // the Pinky folder or are not file paths at all.
-var errBadPath = errors.New("not a path inside the Pinky folder")
+var errBadPath = errors.New("not a path inside the Guide folder")
 
 // cleanFilePath checks a slash-separated path relative to the Pinky folder
 // and returns it cleaned. It refuses absolute paths, any ".." component,

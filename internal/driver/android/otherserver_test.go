@@ -64,7 +64,7 @@ func TestOtherServerHoldsPhone(t *testing.T) {
 		t.Fatal(err)
 	}
 	if c := p.CheckHost(); c.Missing != "" {
-		t.Errorf("the phone is Pinky's again: %+v", c)
+		t.Errorf("the phone is Guide's again: %+v", c)
 	}
 }
 

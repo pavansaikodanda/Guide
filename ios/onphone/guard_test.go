@@ -54,22 +54,22 @@ func TestGateLearnsFromReads(t *testing.T) {
 		t.Fatalf("last app = %q", got)
 	}
 	if !policy.IsPinkyScreen(screen.App{ID: policy.IPhoneApp}) {
-		t.Fatal("the policy does not hide Pinky's app")
+		t.Fatal("the policy does not hide Guide's app")
 	}
 
 	g.setUI(true)
 	if app := read("", time.Now()); app.ID != policy.IPhoneApp {
-		t.Fatalf("Pinky's screen unnamed: %+v", app)
+		t.Fatalf("Guide's screen unnamed: %+v", app)
 	}
 	// Started before Pinky's app came to the front: the app it found is
 	// old news.
 	read("com.apple.Preferences", time.Now().Add(-time.Second))
 	if !g.uiActive() {
-		t.Fatal("an old read cleared Pinky's app")
+		t.Fatal("an old read cleared Guide's app")
 	}
 	read("com.apple.Preferences", time.Now().Add(staleUI+time.Second))
 	if g.uiActive() {
-		t.Fatal("a later read of another app kept Pinky's app in front")
+		t.Fatal("a later read of another app kept Guide's app in front")
 	}
 	if got := g.lastApp(); got != "com.apple.Preferences" {
 		t.Fatalf("last app = %q", got)

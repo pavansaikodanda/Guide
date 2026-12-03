@@ -131,40 +131,40 @@ func TestShimWaitsForPinkyToOpenAgain(t *testing.T) {
 	select {
 	case err := <-waiting:
 		if err != nil {
-			t.Fatalf("a call that waited when Pinky quit: %v", err)
+			t.Fatalf("a call that waited when Guide quit: %v", err)
 		}
 	case <-time.After(10 * time.Second):
-		t.Fatal("a call that waited when Pinky quit got no answer")
+		t.Fatal("a call that waited when Guide quit got no answer")
 	}
 
 	start := time.Now()
 	text, isErr = agent.call(t, "phone_observe", map[string]any{})
-	if !isErr || !strings.Contains(text, "Pinky is not running") || time.Since(start) > 5*time.Second {
-		t.Fatalf("a call while Pinky is closed (%v): %v %s", time.Since(start), isErr, text)
+	if !isErr || !strings.Contains(text, "Guide is not running") || time.Since(start) > 5*time.Second {
+		t.Fatalf("a call while Guide is closed (%v): %v %s", time.Since(start), isErr, text)
 	}
 	if c, err := api.Dial(d); err == nil {
 		c.Close()
-		t.Fatal("the shim started Pinky again")
+		t.Fatal("the shim started Guide again")
 	}
 
 	// The person opens Pinky: the session goes on.
 	startFakeDaemon(t, bin, home)
 	deadline := time.Now().Add(20 * time.Second)
 	for {
-		text, isErr = agent.call(t, "phone_connect", map[string]any{"device": "Pixel 9 (fake)", "task": "After opening Pinky again"})
+		text, isErr = agent.call(t, "phone_connect", map[string]any{"device": "Pixel 9 (fake)", "task": "After opening Guide again"})
 		if !isErr {
 			break
 		}
-		if !strings.Contains(text, "Pinky is not running") || time.Now().After(deadline) {
-			t.Fatalf("connect after opening Pinky again: %s", text)
+		if !strings.Contains(text, "Guide is not running") || time.Now().After(deadline) {
+			t.Fatalf("connect after opening Guide again: %s", text)
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
 	if !strings.Contains(text, "Pixel 9 (fake)") {
-		t.Fatalf("connect after opening Pinky again: %s", text)
+		t.Fatalf("connect after opening Guide again: %s", text)
 	}
 	if tools, err := agent.cs.ListTools(context.Background(), nil); err != nil || len(tools.Tools) == 0 {
-		t.Fatalf("tools after opening Pinky again: %v", err)
+		t.Fatalf("tools after opening Guide again: %v", err)
 	}
 }
 
@@ -190,7 +190,7 @@ func TestNothingStartsPinkyAfterAQuit(t *testing.T) {
 		t.Helper()
 		if c, err := api.Dial(d); err == nil {
 			c.Close()
-			t.Fatalf("%s: Pinky was started again", when)
+			t.Fatalf("%s: Guide was started again", when)
 		}
 	}
 
@@ -210,7 +210,7 @@ func TestNothingStartsPinkyAfterAQuit(t *testing.T) {
 		t.Fatalf("tools after the quit: %v", err)
 	}
 	text, isErr := agent.call(t, "phone_connect", map[string]any{"device": "Pixel 9 (fake)", "task": "After the quit"})
-	if !isErr || !strings.Contains(text, "Pinky is not running") {
+	if !isErr || !strings.Contains(text, "Guide is not running") {
 		t.Fatalf("a call after the quit: %v %s", isErr, text)
 	}
 	time.Sleep(1500 * time.Millisecond) // the shim looks for Pinky meanwhile
@@ -220,16 +220,16 @@ func TestNothingStartsPinkyAfterAQuit(t *testing.T) {
 	startFakeDaemon(t, bin, home)
 	deadline := time.Now().Add(20 * time.Second)
 	for {
-		text, isErr = agent.call(t, "phone_connect", map[string]any{"device": "Pixel 9 (fake)", "task": "After opening Pinky"})
+		text, isErr = agent.call(t, "phone_connect", map[string]any{"device": "Pixel 9 (fake)", "task": "After opening Guide"})
 		if !isErr {
 			break
 		}
-		if !strings.Contains(text, "Pinky is not running") || time.Now().After(deadline) {
-			t.Fatalf("connect after opening Pinky: %s", text)
+		if !strings.Contains(text, "Guide is not running") || time.Now().After(deadline) {
+			t.Fatalf("connect after opening Guide: %s", text)
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
 	if !strings.Contains(text, "Pixel 9 (fake)") {
-		t.Fatalf("connect after opening Pinky: %s", text)
+		t.Fatalf("connect after opening Guide: %s", text)
 	}
 }

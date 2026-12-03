@@ -38,7 +38,7 @@ const (
 const pbRestrictedCode = 26006
 
 // errPBRestricted reports a pasteboard the service refuses to read.
-var errPBRestricted = errors.New("the pasteboard holds an item from another device, a password or other transient content, which the phone does not let Pinky read")
+var errPBRestricted = errors.New("the pasteboard holds an item from another device, a password or other transient content, which the phone does not let Guide read")
 
 // pbData is one representation of a pasteboard item.
 type pbData struct {

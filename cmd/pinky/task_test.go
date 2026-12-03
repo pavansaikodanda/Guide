@@ -204,7 +204,7 @@ func TestTaskRun(t *testing.T) {
 			if got := exitCode(err); got != c.code {
 				t.Fatalf("exit status %d (%v), want %d", got, err, c.code)
 			}
-			if tasks.req.Agent.Name != "Pinky CLI" || tasks.req.Device != "pixel" || !tasks.req.ReadOnly ||
+			if tasks.req.Agent.Name != "Guide CLI" || tasks.req.Device != "pixel" || !tasks.req.ReadOnly ||
 				len(tasks.req.Apps) != 1 || tasks.req.Apps[0] != "Settings" {
 				t.Errorf("handed over %+v", tasks.req)
 			}
@@ -219,7 +219,7 @@ func TestTaskRun(t *testing.T) {
 			if !strings.Contains(l, "1. phone_tap settled — Open Settings") || !strings.Contains(l, "2. phone_tap settled — Turn on Airplane mode") {
 				t.Errorf("steps on stderr:\n%s", l)
 			}
-			if n := strings.Count(l, "Waiting for you in Pinky: approval"); n != 1 {
+			if n := strings.Count(l, "Waiting for you in Guide: approval"); n != 1 {
 				t.Errorf("the wait was told %d times:\n%s", n, l)
 			}
 		})
@@ -270,7 +270,7 @@ func TestTaskInterrupt(t *testing.T) {
 // TestTaskAs: -as names the agent; a client calling itself Pinky shows
 // as "Pinky (external)", never as Pinky's own agent.
 func TestTaskAs(t *testing.T) {
-	for name, want := range map[string]string{"Nightly tests": "Nightly tests", "Pinky": "Pinky (external)"} {
+	for name, want := range map[string]string{"Nightly tests": "Nightly tests", "Guide": "Guide (external)"} {
 		tasks := &fakeTasks{states: taskStates("done", "")}
 		var buf taskBuffer
 		log := &stepLog{w: &buf}
@@ -307,7 +307,7 @@ func TestTaskOnce(t *testing.T) {
 	cs = taskConnect(t, taskHarness(t, nil), taskAgentName, log)
 	err := task(context.Background(), cs, taskOptions{sub: "run", text: "Turn on Airplane mode"}, &bytes.Buffer{}, log)
 	if exitCode(err) != exitTaskError || !strings.Contains(err.Error(), "unsupported") {
-		t.Errorf("without Pinky's window: %v", err)
+		t.Errorf("without Guide's window: %v", err)
 	}
 }
 
@@ -345,7 +345,7 @@ func TestStepLog(t *testing.T) {
 	var buf bytes.Buffer
 	log := &stepLog{w: &buf}
 	log.step(2, "phone_tap settled — Open Wi-Fi")
-	log.steps("running · task_id: t1 · Pixel 9 · steps: 2\nPinky's agent is working on it.\nSteps:\n1. phone_launch settled — Open Settings\n2. phone_tap settled — Open Wi-Fi")
+	log.steps("running · task_id: t1 · Pixel 9 · steps: 2\nGuide's agent is working on it.\nSteps:\n1. phone_launch settled — Open Settings\n2. phone_tap settled — Open Wi-Fi")
 	want := "2. phone_tap settled — Open Wi-Fi\n1. phone_launch settled — Open Settings\n"
 	if buf.String() != want {
 		t.Errorf("wrote %q, want %q", buf.String(), want)
@@ -391,7 +391,7 @@ func TestTaskUsage(t *testing.T) {
 // TestTaskMessage: the message ends at the task's own line, also when the
 // summary holds a "Steps:" heading or task words of its own.
 func TestTaskMessage(t *testing.T) {
-	summary := "Pinky's agent did the task. Its summary: Procedure:\nSteps:\n1. Open Settings\nTask: “a note”\n2. Read Wi-Fi"
+	summary := "Guide's agent did the task. Its summary: Procedure:\nSteps:\n1. Open Settings\nTask: “a note”\n2. Read Wi-Fi"
 	tail := "\nTask: “Read Wi-Fi”. test-model: 2 of 100 steps."
 	for name, text := range map[string]string{
 		"no steps":   "done · task_id: t1 · Pixel 9 · steps: 2\n" + summary + tail,

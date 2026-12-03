@@ -32,7 +32,7 @@ func (p *changedProvider) List(ctx context.Context) ([]driver.Info, error) {
 	for i := range infos {
 		if p.changed[infos[i].ID] && infos[i].Connection == "wifi" {
 			infos[i].State, infos[i].Setup = driver.StateNeedsSetup, driver.SetupPhoneChanged
-			infos[i].Detail = "This is not the phone Pinky set up under this name."
+			infos[i].Detail = "This is not the phone Guide set up under this name."
 		}
 	}
 	return infos, err
@@ -43,7 +43,7 @@ func (p *changedProvider) Open(ctx context.Context, id string) (driver.Device, e
 	changed := p.changed[id]
 	p.cmu.Unlock()
 	if changed {
-		return nil, fmt.Errorf("not the phone Pinky set up: %w", driver.ErrOffline)
+		return nil, fmt.Errorf("not the phone Guide set up: %w", driver.ErrOffline)
 	}
 	return p.airProvider.Open(ctx, id)
 }

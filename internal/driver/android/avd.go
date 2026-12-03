@@ -333,7 +333,7 @@ func (p *Provider) avdList(ctx context.Context) (driver.VirtualPhones, avdTools,
 	switch {
 	case t.SDK == "":
 		vp.Missing = "android_sdk"
-		vp.Detail = "Android emulators need the Android SDK, which Android Studio installs; Pinky found none (ANDROID_HOME, ANDROID_SDK_ROOT, or where Android Studio puts it)."
+		vp.Detail = "Android emulators need the Android SDK, which Android Studio installs; Guide found none (ANDROID_HOME, ANDROID_SDK_ROOT, or where Android Studio puts it)."
 		return vp, t, nil
 	case t.Emulator == "":
 		vp.Missing = "emulator"

@@ -351,7 +351,7 @@ func TestDevicePersonTouchOnEmulator(t *testing.T) {
 		time.Sleep(300 * time.Millisecond)
 	}
 	if n := drain(time.Second); n != 0 {
-		t.Errorf("%d signals for Pinky's own taps", n)
+		t.Errorf("%d signals for Guide's own taps", n)
 	}
 	// A finger, not `event mouse`: that one arrives as a stylus, and Gboard
 	// then covers the next text field with its stylus tutorial.

@@ -213,7 +213,7 @@ func (d *Device) companionOnLocked(ctx context.Context) error {
 		}
 		if settingIgnored(err) {
 			if !k.manual {
-				d.cfg.logf("android: %s: the phone did not keep Pinky's change to its accessibility settings; only the person can turn the companion's service on", d.info.ID)
+				d.cfg.logf("android: %s: the phone did not keep Guide's change to its accessibility settings; only the person can turn the companion's service on", d.info.ID)
 			}
 			d.setManualLocked(true)
 		}
@@ -505,7 +505,7 @@ func (d *Device) quietLocked() {
 		d.cfg.logf("android: %s: turning off the companion's service, which was on with no agent working: %v", d.info.ID, err)
 		return
 	}
-	d.cfg.logf("android: %s: turned off the companion's service, which was on with no agent working; Pinky turns it on only while an agent works", d.info.ID)
+	d.cfg.logf("android: %s: turned off the companion's service, which was on with no agent working; Guide turns it on only while an agent works", d.info.ID)
 }
 
 // closeCompanion turns the companion off for good, when the device closes.
@@ -753,7 +753,7 @@ func companionKept(ctx context.Context, c *companion.Client) string {
 	case err != nil:
 		return ""
 	case info.OnPhone:
-		return "Pinky on the phone keeps the companion on (on-phone mode)"
+		return "Guide on the phone keeps the companion on (on-phone mode)"
 	case companionPeers(ctx, c):
 		return "another client is using the companion"
 	}
@@ -853,8 +853,8 @@ func settingIgnored(err error) bool {
 
 // companionManualWords say, for an agent, why the service is off on a
 // phone where only the person can turn it on.
-const companionManualWords = "this phone does not let Pinky turn on Pinky's accessibility service over USB debugging; " +
-	"the person can turn on Pinky in the phone's accessibility settings by hand"
+const companionManualWords = "this phone does not let Guide turn on Guide's accessibility service over USB debugging; " +
+	"the person can turn on Guide in the phone's accessibility settings by hand"
 
 var _ driver.WorkWatcher = (*Device)(nil)
 

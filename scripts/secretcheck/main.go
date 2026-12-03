@@ -58,7 +58,7 @@ func check(expect string, timeout time.Duration) error {
 	defer cancel()
 	fmt.Printf("Saved a secret under %s. Asking for it (%s)...\n", account, expect)
 	start := time.Now()
-	got, err := s.Reveal(ctx, account, "check that Pinky asks before it reveals a secret")
+	got, err := s.Reveal(ctx, account, "check that Guide asks before it reveals a secret")
 	took := time.Since(start).Round(10 * time.Millisecond)
 
 	switch {

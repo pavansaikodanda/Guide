@@ -503,7 +503,7 @@ func TestDevicePersonQuietWhileInjecting(t *testing.T) {
 		t.Fatal("PersonInput was not closed with the device")
 	}
 	if n != 0 {
-		t.Errorf("%d person signals while only Pinky gave input", n)
+		t.Errorf("%d person signals while only Guide gave input", n)
 	}
 }
 

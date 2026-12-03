@@ -174,7 +174,7 @@ func TestShimToolsAfterAnUpdate(t *testing.T) {
 	send(`{"jsonrpc":"2.0","method":"notifications/initialized"}`)
 	send(`{"jsonrpc":"2.0","id":2,"method":"tools/list"}`)
 	next()
-	if r := call("3", `{"task":"a"}`); strings.Contains(r, "Note from Pinky") {
+	if r := call("3", `{"task":"a"}`); strings.Contains(r, "Note from Guide") {
 		t.Fatalf("a note before any update: %s", r)
 	}
 
@@ -190,7 +190,7 @@ func TestShimToolsAfterAnUpdate(t *testing.T) {
 
 	// A client that ignores it, and drops the connection it does not know.
 	r := call("4", `{"task":"b"}`)
-	for _, want := range []string{"Note from Pinky", "2026.1110.27", "Pinky 2026.1110.20", "`connection`", "Restart Pinky's MCP server"} {
+	for _, want := range []string{"Note from Guide", "2026.1110.27", "Guide 2026.1110.20", "`connection`", "Restart Guide's MCP server"} {
 		if !strings.Contains(r, want) {
 			t.Fatalf("note lacks %q: %s", want, r)
 		}
@@ -205,10 +205,10 @@ func TestShimToolsAfterAnUpdate(t *testing.T) {
 		t.Fatalf("result: %v %s", err, r)
 	}
 	// Once per tool, but always when a call passes what its definitions lack.
-	if r := call("5", `{"task":"c"}`); strings.Contains(r, "Note from Pinky") {
+	if r := call("5", `{"task":"c"}`); strings.Contains(r, "Note from Guide") {
 		t.Fatalf("the note again: %s", r)
 	}
-	if r := call("6", `{"task":"c","connection":"helper"}`); !strings.Contains(r, "Pinky received") {
+	if r := call("6", `{"task":"c","connection":"helper"}`); !strings.Contains(r, "Guide received") {
 		t.Fatalf("no note on an argument the definitions lack: %s", r)
 	}
 
@@ -217,7 +217,7 @@ func TestShimToolsAfterAnUpdate(t *testing.T) {
 	if l := next(); !strings.Contains(l, "connection") {
 		t.Fatalf("tools: %s", l)
 	}
-	if r := call("8", `{"task":"d","connection":"helper"}`); strings.Contains(r, "Note from Pinky") {
+	if r := call("8", `{"task":"d","connection":"helper"}`); strings.Contains(r, "Note from Guide") {
 		t.Fatalf("a note after listing again: %s", r)
 	}
 }

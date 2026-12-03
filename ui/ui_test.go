@@ -353,7 +353,7 @@ func TestFlyout(t *testing.T) {
 	ta := newTestApp(t, fakeapi.ThreePhones)
 	ta.waitFor(t, "an approval", func() bool { _, ok := ta.approval(); return ok })
 	tt := mg.NewTester(ta.flyoutView, 320, ta.flyoutHeight())
-	for _, want := range []string{"Needs you", "Pay $12.80", "Review", "Phones", "Galaxy S25", "Open Pinky", "Stop all"} {
+	for _, want := range []string{"Needs you", "Pay $12.80", "Review", "Phones", "Galaxy S25", "Open Guide", "Stop all"} {
 		if !hasText(tt, want) {
 			t.Errorf("flyout lacks %q: %q", want, tt.Texts())
 		}

@@ -314,8 +314,8 @@ func (k keychain) Save(account, secret string) error {
 	}
 	add := k.query(o, account)
 	o.set(add, s.kSecValueData, value)
-	o.set(add, s.kSecAttrLabel, o.str("Pinky ("+account+")"))
-	o.set(add, s.kSecAttrDescription, o.str("Pinky secret"))
+	o.set(add, s.kSecAttrLabel, o.str("Guide ("+account+")"))
+	o.set(add, s.kSecAttrDescription, o.str("Guide secret"))
 	status = s.SecItemAdd(add, nil)
 	if status == errSecDuplicateItem {
 		// Saved by another thread or process since the update.

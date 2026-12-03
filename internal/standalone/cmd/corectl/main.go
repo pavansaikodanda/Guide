@@ -141,7 +141,7 @@ func main() {
 		}
 	case "stop":
 		fs := flag.NewFlagSet("stop", flag.ExitOnError)
-		computer := fs.Bool("computer", false, "end Pinky on a computer's claim instead of the task")
+		computer := fs.Bool("computer", false, "end Guide on a computer's claim instead of the task")
 		_ = fs.Parse(args)
 		_, err = call(map[string]any{"cmd": "stop", "computer": *computer})
 	case "dismiss":

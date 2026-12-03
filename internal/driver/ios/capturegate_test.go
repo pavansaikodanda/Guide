@@ -43,7 +43,7 @@ func TestCaptureGate(t *testing.T) {
 		// the home screen just after the bank. The read tells.
 		{"Face ID over the bank: never", mayCapture, []*screen.Screen{homeScreen, bankScreen}, bankScreen, false, "", false},
 		{"home screen after the bank: after the read", mayCapture, []*screen.Screen{homeScreen, bankScreen}, homeScreen, true, "after the read", true},
-		{"a process Pinky cannot name: after the read", mayCapture, nil, settingsScreen, true, "after the read", true},
+		{"a process Guide cannot name: after the read", mayCapture, nil, settingsScreen, true, "after the read", true},
 		{"unnamed app: never", mayCapture, nil, &screen.Screen{}, false, "", false},
 		// The bank came in front while the read went on: the picture was
 		// taken, but its text is not used.

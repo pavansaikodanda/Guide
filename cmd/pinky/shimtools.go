@@ -194,17 +194,17 @@ func (s *shimSession) staleNoteLocked(tool string, args []string) string {
 // date.
 func staleNote(tool, old, cur string, missing, extra []string, known map[string]bool) string {
 	var b strings.Builder
-	from := "an older Pinky"
+	from := "an older Guide"
 	if old != "" {
-		from = "Pinky " + old
+		from = "Guide " + old
 	}
 	to := "a newer version"
 	if cur != "" {
 		to = cur
 	}
-	fmt.Fprintf(&b, "Note from Pinky: Pinky was updated to %s while this MCP connection stayed open, but your tool definitions come from %s and are out of date.", to, from)
+	fmt.Fprintf(&b, "Note from Guide: Guide was updated to %s while this MCP connection stayed open, but your tool definitions come from %s and are out of date.", to, from)
 	if len(missing) > 0 {
-		fmt.Fprintf(&b, " %s now takes %s, which your definitions lack: your client may have dropped such arguments before they reached Pinky.", tool, quoteList(missing))
+		fmt.Fprintf(&b, " %s now takes %s, which your definitions lack: your client may have dropped such arguments before they reached Guide.", tool, quoteList(missing))
 	}
 	var used, unknown []string
 	for _, a := range extra {
@@ -215,12 +215,12 @@ func staleNote(tool, old, cur string, missing, extra []string, known map[string]
 		}
 	}
 	if len(used) > 0 {
-		fmt.Fprintf(&b, " This call passed %s, which Pinky received although your definitions lack it.", quoteList(used))
+		fmt.Fprintf(&b, " This call passed %s, which Guide received although your definitions lack it.", quoteList(used))
 	}
 	if len(unknown) > 0 {
 		fmt.Fprintf(&b, " This call passed %s, which %s does not know.", quoteList(unknown), tool)
 	}
-	b.WriteString(" Restart Pinky's MCP server (reconnect it in your agent, or start a new session) to use the current tools; until then, ask the person to do it if a call needs them.")
+	b.WriteString(" Restart Guide's MCP server (reconnect it in your agent, or start a new session) to use the current tools; until then, ask the person to do it if a call needs them.")
 	return b.String()
 }
 

@@ -84,7 +84,7 @@ func checkPipeOwner(c net.Conn) error {
 		return err
 	}
 	if !owner.Equals(me) {
-		return fmt.Errorf("the Pinky pipe %s belongs to another user (%s)", c.RemoteAddr(), owner)
+		return fmt.Errorf("the Guide pipe %s belongs to another user (%s)", c.RemoteAddr(), owner)
 	}
 	return nil
 }

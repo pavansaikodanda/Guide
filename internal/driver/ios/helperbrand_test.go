@@ -34,7 +34,7 @@ func TestBrandInfo(t *testing.T) {
 	icons := map[string]any{"CFBundlePrimaryIcon": map[string]any{
 		"CFBundleIconFiles": []any{"AppIcon60x60"}, "CFBundleIconName": "AppIcon"}}
 	brandInfo(info, map[string]any{"CFBundleIcons": icons, "CFBundleIcons~ipad": icons})
-	if got := info["CFBundleDisplayName"]; got != "Pinky Helper" {
+	if got := info["CFBundleDisplayName"]; got != "Guide Helper" {
 		t.Errorf("CFBundleDisplayName = %v", got)
 	}
 	if !reflect.DeepEqual(info["CFBundleIcons"], icons) || !reflect.DeepEqual(info["CFBundleIcons~ipad"], icons) {
@@ -64,7 +64,7 @@ func TestBrandInfo(t *testing.T) {
 			t.Errorf("format %d: branded runner reads as unbranded: %v", format, back[brandKey])
 		}
 		if !pickRunnerAppFinds(back) {
-			t.Errorf("format %d: Pinky no longer finds the branded runner", format)
+			t.Errorf("format %d: Guide no longer finds the branded runner", format)
 		}
 	}
 	info[brandKey] = uint64(brandVersion - 1)
@@ -108,7 +108,7 @@ func TestActoolArgs(t *testing.T) {
 }
 
 func TestInfoStrings(t *testing.T) {
-	b, err := infoStrings("Pinky 助手")
+	b, err := infoStrings("Guide 助手")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func TestInfoStrings(t *testing.T) {
 	if _, err := plist.Unmarshal(b, &m); err != nil {
 		t.Fatal(err)
 	}
-	if m["CFBundleDisplayName"] != "Pinky 助手" || len(m) != 1 {
+	if m["CFBundleDisplayName"] != "Guide 助手" || len(m) != 1 {
 		t.Errorf("strings = %v", m)
 	}
 }
@@ -183,7 +183,7 @@ func TestBrandRunner(t *testing.T) {
 	if format != plist.XMLFormat {
 		t.Errorf("Info.plist changed format to %d", format)
 	}
-	if !branded(info) || info["CFBundleDisplayName"] != "Pinky Helper" {
+	if !branded(info) || info["CFBundleDisplayName"] != "Guide Helper" {
 		t.Errorf("Info.plist = %v", info)
 	}
 	icons, _ := info["CFBundleIcons"].(map[string]any)
@@ -230,7 +230,7 @@ func TestBrandRunnerDevice(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !branded(info) || info["CFBundleDisplayName"] != "Pinky Helper" {
+	if !branded(info) || info["CFBundleDisplayName"] != "Guide Helper" {
 		t.Errorf("iOS 16 runner was not branded: %v", info)
 	}
 	icons, _ := info["CFBundleIcons"].(map[string]any)

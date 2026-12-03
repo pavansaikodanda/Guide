@@ -49,13 +49,13 @@ var gatewaySteps = []string{
 	"Unlocked without asking (until 18:30)",
 	"Unlocked without asking (until 2026-11-27 09:30)",
 	"Unlocking without asking failed: the phone did not accept the saved PIN. Unlock without asking has ended",
-	"Unlocking without asking failed: Pinky could not get to the passcode screen and entered nothing. Unlock without asking has ended",
+	"Unlocking without asking failed: Guide could not get to the passcode screen and entered nothing. Unlock without asking has ended",
 	"Unlocking without asking failed. Unlock without asking has ended",
-	"Listed the phone's Pinky folder (3 files)",
+	"Listed the phone's Guide folder (3 files)",
 	"Copied 2 files from the phone: a.txt, b.png",
 	"Copied 7 files to the phone: a, b, c, d, e, and 2 more",
 	"Blocked by “Read-only”: copy to the phone",
-	"Failed: list the phone's Pinky folder",
+	"Failed: list the phone's Guide folder",
 	"Received “Pictures/cat.png” (1.2 MB) from the agent",
 	"Blocked by “Read-only”: receive “cat.png” from the agent",
 	"Failed: receive “cat.png” from the agent",
@@ -65,7 +65,7 @@ var gatewaySteps = []string{
 	"Uninstalled “Dinely”",
 	"Stopped “Dinely”",
 	"Waiting for you: Install “Dinely” 1.3 (14) on Pixel 9",
-	"Blocked by “Pinky's own apps”: uninstall “Pinky”",
+	"Blocked by “Guide's own apps”: uninstall “Guide”",
 	"Failed: install from “base.apk” and 1 more file",
 	"Read 120 log lines of Example",
 	"Read 1 crash report of Example",
@@ -83,7 +83,7 @@ var gatewaySteps = []string{
 	"Opened Settings in ja-JP",
 	"Put the appearance back to light",
 	"Stopped the simulated location",
-	"You quoted Pinky's reply",
+	"You quoted Guide's reply",
 }
 
 func TestGatewayWordsInEnglish(t *testing.T) {
@@ -154,12 +154,12 @@ func TestGatewayWordsInChinese(t *testing.T) {
 		"Unlocked without asking (until 18:30)":            zh.GwStepUnlockedWindow("18:30"),
 		"Unlocked without asking (until 2026-11-27 09:30)": zh.GwStepUnlockedWindow("2026-11-27 09:30"),
 		"Unlocking without asking failed: the phone did not accept the saved PIN. Unlock without asking has ended":                         zh.GwStepUnlockWindowWrongPIN(),
-		"Unlocking without asking failed: Pinky could not get to the passcode screen and entered nothing. Unlock without asking has ended": zh.GwStepUnlockWindowNoPad(),
+		"Unlocking without asking failed: Guide could not get to the passcode screen and entered nothing. Unlock without asking has ended": zh.GwStepUnlockWindowNoPad(),
 		"Unlocking without asking failed. Unlock without asking has ended":                                                                 zh.GwStepUnlockWindowFailed(),
-		"Listed the phone's Pinky folder (3 files)":                                                                                        zh.GwStepListedFolder("3"),
+		"Listed the phone's Guide folder (3 files)":                                                                                        zh.GwStepListedFolder("3"),
 		"Copied 2 files from the phone: a.txt, b.png":                                                                                      zh.GwStepCopiedFrom("2", zh.GwFilesList("a.txt"+zh.ListSeparator()+"b.png")),
 		"Blocked by “Read-only”: copy to the phone":                                                                                        zh.GwStepBlocked(zh.RuleReadOnly(), zh.GwDoCopyToPhone()),
-		"Failed: list the phone's Pinky folder":                                                                                            zh.GwStepFailed(zh.GwDoListFolder()),
+		"Failed: list the phone's Guide folder":                                                                                            zh.GwStepFailed(zh.GwDoListFolder()),
 		"Received “Pictures/cat.png” (1.2 MB) from the agent":                                                                              zh.GwStepReceivedFile("Pictures/cat.png", "1.2 MB"),
 		"Blocked by “Read-only”: receive “cat.png” from the agent":                                                                         zh.GwStepBlocked(zh.RuleReadOnly(), zh.GwDoReceiveFile("cat.png")),
 		"Failed: receive “cat.png” from the agent":                                                                                         zh.GwStepFailed(zh.GwDoReceiveFile("cat.png")),
@@ -201,7 +201,7 @@ func TestGatewayWordsInChinese(t *testing.T) {
 		"Waiting for you: Update “Dinely” on Pixel 9":                               zh.GwStepWaiting(zh.GwDoOnPhone(zh.GwDoUpdateAppBare("Dinely"), "Pixel 9")),
 		"Waiting for you: Uninstall “Dinely” from Pixel 9":                          zh.GwStepWaiting(zh.GwDoFromPhone(zh.GwDoUninstallApp("Dinely"), "Pixel 9")),
 		"Blocked by “Finance apps”: stop “Northbank”":                               zh.GwStepBlocked(zh.RuleFinanceApps(), zh.GwDoStopApp("Northbank")),
-		"Blocked by “Pinky's own apps”: uninstall “Pinky”":                          zh.GwStepBlocked(zh.RulePinkyApps(), zh.GwDoUninstallApp("Pinky")),
+		"Blocked by “Guide's own apps”: uninstall “Guide”":                          zh.GwStepBlocked(zh.RulePinkyApps(), zh.GwDoUninstallApp("Guide")),
 		"Blocked by “System apps”: stop “Settings”":                                 zh.GwStepBlocked(zh.RuleSystemApps(), zh.GwDoStopApp("Settings")),
 		"Outside the scope: update “Dinely” to 1.4 (15)":                            zh.GwStepOutside(zh.GwDoUpdateApp("Dinely", "1.4 (15)")),
 		"Failed: install “Dinely”":                                                  zh.GwStepFailed(zh.GwDoInstallAppBare("Dinely")),
@@ -391,7 +391,7 @@ func TestPhoneSettingsWordsInChinese(t *testing.T) {
 		"Put the appearance back to automatic":               zh.GwStepSwitchBack(appearance, zh.GwValueAutomatic()),
 		"Put the location back to 39.237255, -123.150032":    zh.GwStepSwitchBack(location, zh.GwValuePlace("39.237255, -123.150032")),
 		"Stopped the simulated location":                     zh.GwDidStopLocation(),
-		"You quoted Pinky's reply":                           zh.GwStepYouQuoted(),
+		"You quoted Guide's reply":                           zh.GwStepYouQuoted(),
 		"Left the appearance as the person set it":           zh.GwStepSwitchLeft(appearance),
 		"Could not put the location back to none":            zh.GwStepSwitchNotBack(location, zh.GwValueNoLocation()),
 		"Put the language of Settings back":                  zh.GwStepLanguageBack("Settings"),
@@ -414,7 +414,7 @@ func TestPhoneSettingsWordsInChinese(t *testing.T) {
 		"Open Settings with region JP?":                                     zh.GwAskQuestion(zh.GwDoOpenRegion("Settings", "JP")),
 	}
 	for in, out := range titles {
-		n := gateway.NeedView{Kind: gateway.NeedApproval, Title: in, Rule: "Phone settings", Detail: "Claude Code · Pinky puts it back when the task ends"}
+		n := gateway.NeedView{Kind: gateway.NeedApproval, Title: in, Rule: "Phone settings", Detail: "Claude Code · Guide puts it back when the task ends"}
 		if got := needTitle(n); got != out {
 			t.Errorf("needTitle(%q) = %q, want %q", in, got, out)
 		}

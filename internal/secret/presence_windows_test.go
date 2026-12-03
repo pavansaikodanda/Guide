@@ -239,7 +239,7 @@ func TestBlankPasswordAccount(t *testing.T) {
 	if !onRunner() {
 		t.Skip("creates a Windows account and changes a security policy; runs on GitHub's runners only")
 	}
-	const user, fullName = "pinkyblank", "Pinky Blank Test"
+	const user, fullName = "pinkyblank", "Guide Blank Test"
 	exec.Command("net", "user", user, "/delete").Run()
 	// No password argument: an empty one ("") is checked against the
 	// password policy, which refuses it on the runner.

@@ -74,7 +74,7 @@ class RequestHandler(
                     ok(id, if ((displayParam(req) ?: 0) != 0) onWorker(req) { service.actions.global(req) } else service.actions.global(req)),
                 )
                 "on_phone" -> {
-                    if (!conn.own) throw RequestError("forbidden", "only Pinky on the phone may change its mode")
+                    if (!conn.own) throw RequestError("forbidden", "only Guide on the phone may change its mode")
                     Reply(ok(id, service.setOnPhone(req.getBoolean("enabled"))))
                 }
                 "claim" -> Reply(ok(id, claim(req, conn)))
@@ -171,7 +171,7 @@ class RequestHandler(
         j.beginObject()
         when {
             req.optBoolean("stop") -> {
-                if (!conn.own) throw RequestError("forbidden", "only Pinky on the phone may stop a computer's claim")
+                if (!conn.own) throw RequestError("forbidden", "only Guide on the phone may stop a computer's claim")
                 j.field("stopped", server.stopClaim())
             }
             req.optBoolean("release") -> server.release(conn)
@@ -181,7 +181,7 @@ class RequestHandler(
                 if (by != self) throw RequestError("bad_request", "this connection claims as $self, not $by")
                 val task = if (req.isNull("task")) "" else clip(req.getString("task"), MAX_TASK_CHARS)
                 server.claim(conn, task)?.let { h ->
-                    val who = if (h.by == CompanionServer.BY_PHONE) "Pinky on the phone" else "Pinky on a computer"
+                    val who = if (h.by == CompanionServer.BY_PHONE) "Guide on the phone" else "Guide on a computer"
                     throw RequestError("busy", "$who is using the phone") { h.write(it) }
                 }
             }

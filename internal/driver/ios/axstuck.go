@@ -226,7 +226,7 @@ type axStuckError struct {
 
 func (e *axStuckError) Error() string {
 	return fmt.Sprintf("the iPhone's accessibility service (axauditd) has stopped answering: screen reads have failed for %s, "+
-		"while screenshots and taps still work. Restarting Pinky or reconnecting the iPhone does not bring it back; "+
+		"while screenshots and taps still work. Restarting Guide or reconnecting the iPhone does not bring it back; "+
 		"only restarting the iPhone does. Do not try to restart the iPhone yourself: call phone_handoff and ask the person "+
 		"to restart it, then read the screen again (last error: %v)", e.For.Round(time.Second), e.Cause)
 }

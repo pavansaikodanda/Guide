@@ -210,7 +210,7 @@ func TestReadOnlyReason(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := e.Evaluate(in)
-	if v.Decision != Deny || !strings.Contains(v.Reason, "Read-only mode is on in Pinky's Settings › Safety") ||
+	if v.Decision != Deny || !strings.Contains(v.Reason, "Read-only mode is on in Guide's Settings › Safety") ||
 		strings.Contains(v.Reason, "Settings › Agents") {
 		t.Errorf("global: %+v", v)
 	}

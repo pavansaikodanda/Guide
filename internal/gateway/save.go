@@ -232,7 +232,7 @@ func recordingsWithheld(out approval.Outcome, n int) string {
 	if out.TimedOut {
 		why = "the person did not answer in time"
 	}
-	return fmt.Sprintf(" You did not get %s: %s, and %s on Pinky's computer.", what, why, it)
+	return fmt.Sprintf(" You did not get %s: %s, and %s on Guide's computer.", what, why, it)
 }
 
 // taskExport is a task phone_release { export } saves the report of.
@@ -286,11 +286,11 @@ func (g *Gateway) exportForAgent(ctx context.Context, exports []taskExport, res 
 		}
 		res.Saved = append(res.Saved, files...)
 		if len(out.videos) > 0 {
-			res.Message += fmt.Sprintf(" Saved the report%s as %s (its steps, with the screenshots Pinky kept, and its screen recording), %s (the same as data) and %s (the recording, which the person allowed you).",
+			res.Message += fmt.Sprintf(" Saved the report%s as %s (its steps, with the screenshots Guide kept, and its screen recording), %s (the same as data) and %s (the recording, which the person allowed you).",
 				on, filepath.Base(out.html), filepath.Base(out.json), filepath.Base(out.videos[0]))
 			continue
 		}
-		res.Message += fmt.Sprintf(" Saved the report%s as %s (its steps, with the screenshots Pinky kept) and %s (the same as data).",
+		res.Message += fmt.Sprintf(" Saved the report%s as %s (its steps, with the screenshots Guide kept) and %s (the same as data).",
 			on, filepath.Base(out.html), filepath.Base(out.json))
 		if e.video {
 			res.Message += " Its screen recording could not be saved."

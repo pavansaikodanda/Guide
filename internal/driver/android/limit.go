@@ -112,5 +112,5 @@ func (p *Provider) usable(entries []adb.DeviceEntry) []adb.DeviceEntry {
 
 // errNotUsed is the error for a device the driver may not use (Limit).
 func errNotUsed(serial string) error {
-	return fmt.Errorf("android: %s is not one of the phones Pinky may use: %w", serial, driver.ErrNotFound)
+	return fmt.Errorf("android: %s is not one of the phones Guide may use: %w", serial, driver.ErrNotFound)
 }

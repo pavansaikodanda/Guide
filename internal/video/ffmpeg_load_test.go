@@ -60,7 +60,7 @@ func TestSearchDirsOrder(t *testing.T) {
 func TestPackagedFFmpeg(t *testing.T) {
 	app := os.Getenv("PINKY_FFMPEG_APP")
 	if app == "" {
-		t.Skip("set PINKY_FFMPEG_APP to a Pinky.app, or to the folder of a Windows or Linux Pinky, to check the FFmpeg it carries")
+		t.Skip("set PINKY_FFMPEG_APP to a Pinky.app, or to the folder of a Windows or Linux Guide, to check the FFmpeg it carries")
 	}
 	dir := app
 	if runtime.GOOS == "darwin" {

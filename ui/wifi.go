@@ -347,7 +347,7 @@ func (a *app) connectingPage(c *mg.Context, d gateway.DeviceView) {
 		title = locales.PhoneMovingWiFiTitle(d.Info.Name)
 	case "Moving to the cable":
 		title = locales.PhoneMovingCableTitle(d.Info.Name)
-	case "Switching to Pinky on the iPhone", "Switching to Pinky for iPhone", "Switching to the helper":
+	case "Switching to Guide on the iPhone", "Switching to Guide for iPhone", "Switching to the helper":
 		title = locales.PhoneSwitchHelperTitle(d.Info.Name)
 		// The agent on the computer goes on: only the connection changes.
 		sub = locales.PhoneSwitchHelperTask()

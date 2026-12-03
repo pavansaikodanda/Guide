@@ -29,7 +29,7 @@ var ErrNoRecording = errors.New("no recording")
 // ErrRecordingsDirInside means the folder chosen for recordings is Pinky's
 // own recordings folder or one in it, which deleting all activity removes
 // whole.
-var ErrRecordingsDirInside = errors.New("the recordings folder is in Pinky's own recordings folder")
+var ErrRecordingsDirInside = errors.New("the recordings folder is in Guide's own recordings folder")
 
 // CheckRecordingsDir reports why dir cannot be the folder new recordings go
 // to, and nil when it can; "" is the history folder's own and always can.

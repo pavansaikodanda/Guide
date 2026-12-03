@@ -103,7 +103,7 @@ func (g *Gateway) phonesLocked(s *Session) string {
 
 // sharedResultLocked answers a call without device in a shared session.
 func (g *Gateway) sharedResultLocked(s *Session) *Result {
-	msg := "Several tasks share this MCP session (another conversation may use it too), so Pinky cannot tell which phone a call without device is for. " +
+	msg := "Several tasks share this MCP session (another conversation may use it too), so Guide cannot tell which phone a call without device is for. " +
 		"Nothing was done: pass device on every call."
 	if list := g.phonesLocked(s); list != "" {
 		msg += " Phones of this session: " + list + "."

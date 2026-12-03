@@ -414,7 +414,7 @@ class TaskActivity : Activity() {
         }
     }
 
-    @Deprecated("Activity's own; Pinky's screens need no AndroidX")
+    @Deprecated("Activity's own; Guide's screens need no AndroidX")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)

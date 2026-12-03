@@ -34,7 +34,7 @@ import (
 var codeFill = color.RGBA{0x8E, 0x8E, 0x93, 0xFF}
 
 // errCodeShot means a read found a one-time code but not where it is.
-var errCodeShot = errors.New("a one-time code is on the screen, and Pinky could not tell where to cover it")
+var errCodeShot = errors.New("a one-time code is on the screen, and Guide could not tell where to cover it")
 
 // readPicture reads the text in a picture. Tests replace it.
 var readPicture = readPictureHere

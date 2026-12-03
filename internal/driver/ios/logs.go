@@ -60,7 +60,7 @@ type appBundle struct {
 // helper (the WebDriverAgent runner) is never read.
 func lookupBundle(ctx context.Context, entry goios.DeviceEntry, id string) (appBundle, error) {
 	if id == "" || strings.HasSuffix(id, ".xctrunner") {
-		return appBundle{}, fmt.Errorf("%w: Pinky does not read its own helper's logs", driver.ErrNotFound)
+		return appBundle{}, fmt.Errorf("%w: Guide does not read its own helper's logs", driver.ErrNotFound)
 	}
 	var b appBundle
 	err := within(ctx, func() error {

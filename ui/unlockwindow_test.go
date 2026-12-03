@@ -375,7 +375,7 @@ func TestUnlockWindowNeeds(t *testing.T) {
 	ta.devices[0] = d
 	tt.Frame()
 	if _, ok := tt.AccessByRole(mg.RoleSwitch, locales.UnlockWindowTitle()); ok {
-		t.Errorf("Settings › Phones offers it for a phone Pinky cannot unlock from here: %q", tt.Texts())
+		t.Errorf("Settings › Phones offers it for a phone Guide cannot unlock from here: %q", tt.Texts())
 	}
 	ta.selectPhone(uwPhone)
 	tt.Frame()

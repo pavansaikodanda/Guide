@@ -308,7 +308,7 @@ func TestAskPinkyStartAndStop(t *testing.T) {
 	ta.settings.PilotMaxSteps = 50
 	id := ta.devices[0].Info.ID
 	frameUntil(t, ta, tt, "Start")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Check the battery level")
@@ -328,12 +328,12 @@ func TestAskPinkyStartAndStop(t *testing.T) {
 	if ta.ask.draft != "" {
 		t.Errorf("the field kept %q", ta.ask.draft)
 	}
-	for _, want := range []string{"Pinky is working on it", "3 steps · US$0.12"} {
+	for _, want := range []string{"Guide is working on it", "3 steps · US$0.12"} {
 		if !hasText(tt, want) {
 			t.Errorf("no %q in %q", want, tt.Texts())
 		}
 	}
-	if err := tt.Click("Stop Pinky's task"); err != nil {
+	if err := tt.Click("Stop Guide's task"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the pilot to stop", func() bool { return len(fp.stops()) == 1 })
@@ -362,7 +362,7 @@ func TestAskPinkyAboutTheScreen(t *testing.T) {
 	fp.Stop(ta.devices[0].Info.ID)
 	fp.Dismiss(ta.devices[0].Info.ID)
 	frameUntil(t, ta, tt, "About the screen")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Which order is the cheapest?")
@@ -385,7 +385,7 @@ func TestAskPinkyStopAllStopsIt(t *testing.T) {
 	if err := fp.Start(ta.settings.PilotConfig(), id, "Open Clock"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "Guide is working on it")
 	ta.stopAll()
 	ta.waitFor(t, "Stop all to reach the pilot", func() bool { return len(fp.stops()) == 1 })
 }
@@ -405,7 +405,7 @@ func TestAskPinkyOff(t *testing.T) {
 	frameUntil(t, ta, tt, "Start")
 	ta.settings.AskPinky = false
 	tt.Frame()
-	if hasText(tt, "Task for Pinky") || hasText(tt, "Ask Pinky") {
+	if hasText(tt, "Task for Guide") || hasText(tt, "Ask Guide") {
 		t.Errorf("the box shows while off: %q", tt.Texts())
 	}
 }
@@ -440,9 +440,9 @@ func TestCheckText(t *testing.T) {
 		text, detail string
 	}{
 		{pilot.CheckResult{Problem: pilot.CheckNoTools, Detail: "Ready!"},
-			"The model answered but didn't use a tool. Pinky works through tools, so choose a model that uses them.", ""},
+			"The model answered but didn't use a tool. Guide works through tools, so choose a model that uses them.", ""},
 		{pilot.CheckResult{Problem: pilot.CheckNoTools, Status: 400, Detail: "this model does not support tools"},
-			"The service says this model can't use tools. Pinky works through tools, so choose a model that uses them.",
+			"The service says this model can't use tools. Guide works through tools, so choose a model that uses them.",
 			"HTTP 400 · this model does not support tools"},
 		{pilot.CheckResult{Problem: pilot.CheckToolsAPI, Status: 400, Detail: said},
 			"The service lets this model use tools only through OpenAI's Responses API, or with its reasoning turned off, and this address has no Responses API. Choose another model, or an address that offers the Responses API.",
@@ -502,7 +502,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	ta, fp, tt := newAskApp(t, true, true)
 	id := ta.devices[0].Info.ID
 	frameUntil(t, ta, tt, "Start")
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Pick a color")
@@ -510,11 +510,11 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Start"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "Guide is working on it")
 
 	// A message while it works waits, with Edit and Withdraw, until Pinky
 	// reads it.
-	if err := tt.Click("Message for Pinky"); err != nil {
+	if err := tt.Click("Message for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Use the red one")
@@ -522,7 +522,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Send"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky reads this at its next step")
+	frameUntil(t, ta, tt, "Guide reads this at its next step")
 	if err := tt.Click("Edit"); err != nil {
 		t.Fatal(err)
 	}
@@ -545,12 +545,12 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	}
 
 	// Once it stopped, Continue goes on with the same task.
-	if err := tt.Click("Stop Pinky's task"); err != nil {
+	if err := tt.Click("Stop Guide's task"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the pilot to stop", func() bool { return len(fp.stops()) == 1 })
-	frameUntil(t, ta, tt, "Next message for Pinky")
-	if err := tt.Click("Next message for Pinky"); err != nil {
+	frameUntil(t, ta, tt, "Next message for Guide")
+	if err := tt.Click("Next message for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Now the green one")
@@ -558,7 +558,7 @@ func TestAskPinkySteerAndContinue(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "Guide is working on it")
 	if len(fp.cont) != 1 || fp.cont[0] != "Now the green one" {
 		t.Fatalf("continued with %q", fp.cont)
 	}
@@ -613,7 +613,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	quoted := func() []string {
 		var out []string
 		for _, s := range tt.Texts() {
-			if q, ok := strings.CutPrefix(s, "Quoted from Pinky's reply: "); ok {
+			if q, ok := strings.CutPrefix(s, "Quoted from Guide's reply: "); ok {
 				out = append(out, q)
 			}
 		}
@@ -639,7 +639,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if q := quoted(); !slices.Equal(q, []string{reply}) {
 		t.Fatalf("quoted %q", q)
 	}
-	if !tt.Focused("Next message for Pinky") {
+	if !tt.Focused("Next message for Guide") {
 		t.Error("Continue's field is not focused after Quote")
 	}
 	if _, ok := tt.Access("Remove quote “" + reply + "”"); !ok {
@@ -688,7 +688,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "Guide is working on it")
 	if texts, quotes := fp.continued(); !slices.Equal(texts, []string{""}) || len(quotes) != 1 || !slices.Equal(quotes[0], []string{reply}) {
 		t.Fatalf("continued with %q and %q", texts, quotes)
 	}
@@ -709,7 +709,7 @@ func TestAskPinkyQuote(t *testing.T) {
 	if err := tt.Click("Continue"); err != nil {
 		t.Fatal(err)
 	}
-	frameUntil(t, ta, tt, "Pinky is working on it")
+	frameUntil(t, ta, tt, "Guide is working on it")
 	if texts, quotes := fp.continued(); len(texts) != 2 || texts[1] != "Is that enough for today?" || !slices.Equal(quotes[1], []string{reply}) {
 		t.Fatalf("continued with %q and %q", texts, quotes)
 	}
@@ -744,7 +744,7 @@ func TestAskPinkyQuote(t *testing.T) {
 		t.Fatalf("another task shows the last one's quotes: %q", quoted())
 	}
 	selectAndQuote()
-	if err := tt.Click("Task for Pinky"); err != nil {
+	if err := tt.Click("Task for Guide"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Type("Check the storage")
@@ -791,11 +791,11 @@ func TestQuotedStep(t *testing.T) {
 		Started: time.Now().Add(-time.Minute), Steps: []gateway.StepView{
 			{Index: 1, Tool: "phone_observe", Text: "Looked at the screen", Status: "settled"},
 			{Index: 2, Tool: gateway.PersonStep, Text: "You said: “Is that enough?”", Status: "settled", Quotes: []string{q1}},
-			{Index: 3, Tool: gateway.PersonStep, Text: "You quoted Pinky's reply", Status: "settled", Quotes: []string{q1, q2}},
+			{Index: 3, Tool: gateway.PersonStep, Text: "You quoted Guide's reply", Status: "settled", Quotes: []string{q1, q2}},
 		}}
 	above := func(t *testing.T, tt *mg.Tester, quote, text string) {
 		t.Helper()
-		qr, ok := tt.Find("Quoted from Pinky's reply: " + quote)
+		qr, ok := tt.Find("Quoted from Guide's reply: " + quote)
 		tr, ok2 := tt.Find(text)
 		if !ok || !ok2 {
 			t.Fatalf("no %q or %q in %q", quote, text, tt.Texts())
@@ -815,8 +815,8 @@ func TestQuotedStep(t *testing.T) {
 			tt := mg.NewTester(c.view, 900, 900)
 			tt.Frame()
 			above(t, tt, q1, "You said: “Is that enough?”")
-			above(t, tt, q2, "You quoted Pinky's reply")
-			if n := strings.Count(strings.Join(tt.Texts(), "\n"), "Quoted from Pinky's reply: "+q1); n != 2 {
+			above(t, tt, q2, "You quoted Guide's reply")
+			if n := strings.Count(strings.Join(tt.Texts(), "\n"), "Quoted from Guide's reply: "+q1); n != 2 {
 				t.Errorf("%q quoted %d times, want 2: %q", q1, n, tt.Texts())
 			}
 		})

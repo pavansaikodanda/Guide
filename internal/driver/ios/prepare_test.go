@@ -576,7 +576,7 @@ func TestRefusedDetail(t *testing.T) {
 		says string
 	}{
 		{diskImage{Source: sourceXcode, Build: "17B48", Version: "17.2.48.0", Dir: "/x"}, "Install or update Xcode from the App Store and open it once"},
-		{diskImage{Source: sourceMirror, Build: "27A5228h", Version: "27.1.5228.8", Dir: "/m"}, "update Pinky when a version with a newer image is out"},
+		{diskImage{Source: sourceMirror, Build: "27A5228h", Version: "27.1.5228.8", Dir: "/m"}, "update Guide when a version with a newer image is out"},
 		{diskImage{Source: sourcePinky, Build: "17B48", Dir: "/p"}, "Replace it with the iOS_DDI folder"},
 		{diskImage{Source: sourceEnv, Build: "17B48", Dir: "/e"}, "Replace it with the iOS_DDI folder"},
 	} {

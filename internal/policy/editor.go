@@ -43,7 +43,7 @@ func (e *Engine) BuiltInRules() []Rule {
 // Errors from SetFileRules, besides the checks ParseFile makes.
 var (
 	ErrRuleNameTaken    = errors.New("two rules have the same name")
-	ErrRuleNameReserved = errors.New("the name belongs to one of Pinky's own rules")
+	ErrRuleNameReserved = errors.New("the name belongs to one of Guide's own rules")
 	// ErrRulesChanged means the file's rules are no longer the ones the
 	// change was made from: rules.yaml was edited meanwhile. Nothing
 	// changed; FileRules returns the file's rules now.

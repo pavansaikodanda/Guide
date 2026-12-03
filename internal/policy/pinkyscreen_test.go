@@ -87,7 +87,7 @@ func TestXCTestRunnerNotBlocked(t *testing.T) {
 	e := Default()
 	for _, id := range []string{"pinky.abcde12345.WebDriverAgentRunner.xctrunner", "cc.diygod.pinky.helper.xctrunner",
 		"com.example.WebDriverAgentRunner.xctrunner"} {
-		app := screen.App{ID: id, Name: "Pinky Helper"}
+		app := screen.App{ID: id, Name: "Guide Helper"}
 		if IsPinkyScreen(app) {
 			t.Errorf("IsPinkyScreen(%s)", id)
 		}

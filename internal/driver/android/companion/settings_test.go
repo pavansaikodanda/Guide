@@ -188,7 +188,7 @@ func ignoredChange(t *testing.T, what string, err error, took time.Duration) {
 	if errors.Is(err, context.DeadlineExceeded) {
 		t.Errorf("%s: the error wraps context.DeadlineExceeded: %v", what, err)
 	}
-	for _, want := range []string{"did not keep Pinky's entry", "by hand"} {
+	for _, want := range []string{"did not keep Guide's entry", "by hand"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: no %q in %q", what, want, err)
 		}

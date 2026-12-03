@@ -24,7 +24,7 @@ var ErrOwnUI error = ownUIError{}
 type ownUIError struct{}
 
 func (ownUIError) Error() string {
-	return "Pinky's own app is in front, where only the person may act: wait for them to leave it, then observe again"
+	return "Guide's own app is in front, where only the person may act: wait for them to leave it, then observe again"
 }
 
 func (ownUIError) Is(target error) bool { return target == driver.ErrUnsupported }
@@ -171,7 +171,7 @@ func treeOnly(opt driver.ObserveOptions) driver.ObserveOptions {
 }
 
 // errNoPictures answers screenshots (treeOnly).
-var errNoPictures = fmt.Errorf("Pinky on the iPhone takes no screenshots: they do not fit in the memory iOS gives it: %w", driver.ErrUnsupported)
+var errNoPictures = fmt.Errorf("Guide on the iPhone takes no screenshots: they do not fit in the memory iOS gives it: %w", driver.ErrUnsupported)
 
 func (d *Guard) Screenshot(context.Context) (image.Image, error) { return nil, errNoPictures }
 

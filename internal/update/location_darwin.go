@@ -31,7 +31,7 @@ func locate(exe string) Location {
 	contents := filepath.Dir(macOS)
 	bundle := filepath.Dir(contents)
 	if filepath.Base(macOS) != "MacOS" || filepath.Base(contents) != "Contents" || !strings.HasSuffix(bundle, ".app") {
-		l.Problem = "This Pinky doesn't run from Pinky.app, so it can't replace itself."
+		l.Problem = "This Guide doesn't run from Pinky.app, so it can't replace itself."
 		return l
 	}
 	l.App = bundle
@@ -42,17 +42,17 @@ func locate(exe string) Location {
 	parent := filepath.Dir(bundle)
 	switch {
 	case strings.Contains(bundle, "/AppTranslocation/"):
-		l.Problem = "macOS runs this Pinky from a temporary copy. Move Pinky to Applications and open it from there to get updates automatically."
+		l.Problem = "macOS runs this Guide from a temporary copy. Move Guide to Applications and open it from there to get updates automatically."
 	case writableDir(parent) != nil:
 		if strings.HasPrefix(bundle, "/Volumes/") {
-			l.Problem = "Pinky runs from its disk image. Drag it to Applications and open it from there to get updates automatically."
+			l.Problem = "Guide runs from its disk image. Drag it to Applications and open it from there to get updates automatically."
 		} else {
-			l.Problem = "Pinky can't write to " + parent + ", where it is installed."
+			l.Problem = "Guide can't write to " + parent + ", where it is installed."
 		}
 	case unix.Access(bundle, unix.W_OK) != nil:
-		l.Problem = "Pinky.app belongs to another user of this Mac, so Pinky can't replace it."
+		l.Problem = "Pinky.app belongs to another user of this Mac, so Guide can't replace it."
 	case checkRunning(bundle) != nil:
-		l.Problem = "This copy of Pinky isn't signed by Pinky's developer (a build made on this Mac), so it doesn't replace itself."
+		l.Problem = "This copy of Guide isn't signed by Guide's developer (a build made on this Mac), so it doesn't replace itself."
 	default:
 		l.Method = MethodSelf
 	}

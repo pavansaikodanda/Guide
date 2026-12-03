@@ -371,7 +371,7 @@ func setTOMLServer(src []byte, key []string, srv Server) ([]byte, error) {
 	lines, inString := tomlLines(src)
 	spans := tomlTable(lines, inString, key)
 	if _, ok := lookup(before, key...); ok && len(spans) == 0 {
-		return nil, fmt.Errorf("[%s] is written in a way Pinky does not change; change it by hand", strings.Join(key, "."))
+		return nil, fmt.Errorf("[%s] is written in a way Guide does not change; change it by hand", strings.Join(key, "."))
 	}
 	table := tomlServer(key, srv, nl)
 	var out strings.Builder
@@ -415,7 +415,7 @@ func setTOMLServer(src []byte, key []string, srv Server) ([]byte, error) {
 		return nil, errors.New("the change did not read back")
 	}
 	if !reflect.DeepEqual(without(after, key[:len(key)-1], key[len(key)-1], before), without(before, key[:len(key)-1], key[len(key)-1], before)) {
-		return nil, errors.New("the change would alter more than Pinky's entry")
+		return nil, errors.New("the change would alter more than Guide's entry")
 	}
 	return append([]byte(bom), res...), nil
 }
@@ -435,7 +435,7 @@ func deleteTOMLServer(src []byte, key []string) (out []byte, changed bool, err e
 	lines, inString := tomlLines(src)
 	spans := tomlTable(lines, inString, key)
 	if len(spans) == 0 {
-		return nil, false, fmt.Errorf("[%s] is written in a way Pinky does not change; remove it by hand", strings.Join(key, "."))
+		return nil, false, fmt.Errorf("[%s] is written in a way Guide does not change; remove it by hand", strings.Join(key, "."))
 	}
 	var b strings.Builder
 	for i, line := range lines {
@@ -469,7 +469,7 @@ func deleteTOMLServer(src []byte, key []string) (out []byte, changed bool, err e
 	// A table made only to hold Pinky's (mcp_servers) goes with it.
 	path := key[:len(key)-1]
 	if !reflect.DeepEqual(pruneEmpty(after, path), pruneEmpty(without(before, path, key[len(key)-1], before), path)) {
-		return nil, false, errors.New("the change would alter more than Pinky's entry")
+		return nil, false, errors.New("the change would alter more than Guide's entry")
 	}
 	return append([]byte(bom), res...), true, nil
 }

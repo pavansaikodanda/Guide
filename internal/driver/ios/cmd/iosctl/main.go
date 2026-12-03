@@ -52,7 +52,7 @@ import (
 func main() {
 	udid := flag.String("udid", "", "device UDID (default: the only iPhone)")
 	flag.StringVar(&wdaURL, "wda", "", "use the WebDriverAgent server at this URL (a simulator)")
-	flag.StringVar(&connection, "connection", "", "connect this way: auto, coredevice or wda (default: as Pinky would)")
+	flag.StringVar(&connection, "connection", "", "connect this way: auto, coredevice or wda (default: as Guide would)")
 	flag.StringVar(&mjpegURL, "mjpeg", "", "its MJPEG server's URL, for stream")
 	flag.Usage = usage
 	flag.Parse()

@@ -52,7 +52,7 @@ const (
 
 // ErrUnauthorized is a connection adbd refused: the app's key is not
 // paired (any more), so the person pairs again.
-var ErrUnauthorized = errors.New("wadb: the phone does not know Pinky's key: pair again")
+var ErrUnauthorized = errors.New("wadb: the phone does not know Guide's key: pair again")
 
 // ErrClosed is a stream or connection that has closed.
 var ErrClosed = errors.New("wadb: connection closed")

@@ -154,8 +154,8 @@ func TestLauncher(t *testing.T) {
 	// None: it says where to get Pinky. An unset setting reaches the
 	// launcher empty or unexpanded.
 	for _, p := range []string{"", "${user_config.pinky}"} {
-		if out, err := run(p); err == nil || !strings.Contains(out, "Pinky is not installed") {
-			t.Errorf("PINKY=%q without Pinky: %v %q", p, err, out)
+		if out, err := run(p); err == nil || !strings.Contains(out, "Guide is not installed") {
+			t.Errorf("PINKY=%q without Guide: %v %q", p, err, out)
 		}
 	}
 	// In ~/Applications, then in Applications, then $PINKY first.

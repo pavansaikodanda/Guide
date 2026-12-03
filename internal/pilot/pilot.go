@@ -294,7 +294,7 @@ type Message struct {
 var (
 	ErrNoTask  = errors.New("pilot: no task")
 	ErrNoModel = errors.New("pilot: no model")
-	ErrBusy    = errors.New("pilot: Pinky is already doing a task on this phone")
+	ErrBusy    = errors.New("pilot: Guide is already doing a task on this phone")
 	ErrClosed  = errors.New("pilot: closed")
 	// ErrNotFound: no task has that ID.
 	ErrNotFound = errors.New("pilot: no such task")
@@ -306,9 +306,9 @@ var (
 	ErrEmpty = errors.New("pilot: empty message")
 	// ErrNotRunning: Pinky does no task on the phone; an ended one takes
 	// Continue.
-	ErrNotRunning = errors.New("pilot: Pinky is doing no task on this phone")
+	ErrNotRunning = errors.New("pilot: Guide is doing no task on this phone")
 	// ErrRead: the model has read the message, which can no longer change.
-	ErrRead = errors.New("pilot: Pinky has already read the message")
+	ErrRead = errors.New("pilot: Guide has already read the message")
 	// ErrNoMessage: the task has no such message, or it was withdrawn.
 	ErrNoMessage = errors.New("pilot: no such message")
 	// ErrCannotContinue: the phone has no task that ended which Pinky can

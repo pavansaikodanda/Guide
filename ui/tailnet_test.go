@@ -46,7 +46,7 @@ func TestAddTailnet(t *testing.T) {
 		return !ta.tn.connecting["100.101.2.2"] && ta.tn.connErr["100.101.2.2"] != ""
 	})
 	tt.Frame()
-	if !hasText(tt, "pixel-8a doesn't take connections from Pinky yet") || !hasText(tt, "Use away from home") {
+	if !hasText(tt, "pixel-8a doesn't take connections from Guide yet") || !hasText(tt, "Use away from home") {
 		t.Fatalf("no set-up steps: %q", tt.Texts())
 	}
 	ta.tn.port["100.101.2.2"] = "37123"
@@ -213,7 +213,7 @@ func TestTailnetDiagnostics(t *testing.T) {
 	got := tailnetDiagnostics(ta.ctx, ta.api, phones)
 	want := []string{
 		"Tailscale: running · tailnet name not shown · Android devices on it: 1",
-		"Tailscale: Android device 1: online · not one of Pinky's phones",
+		"Tailscale: Android device 1: online · not one of Guide's phones",
 		"Use away from home on Pixel 9: off · missing tailscale_phone",
 	}
 	if !slices.Equal(got, want) {
@@ -286,7 +286,7 @@ func TestWiFiRow(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 1400)
 	ta.waitFor(t, "the row", func() bool { tt.Frame(); return hasText(tt, "Wi-Fi connection") })
 	tt.Frame()
-	if !hasText(tt, "Pixel has no Wireless debugging. Keep it on this computer's Wi-Fi, and Pinky can reach it without the cable.") {
+	if !hasText(tt, "Pixel has no Wireless debugging. Keep it on this computer's Wi-Fi, and Guide can reach it without the cable.") {
 		t.Fatalf("row: %q", tt.Texts())
 	}
 	if hasText(tt, "Pixel 9 has no Wireless debugging") {
@@ -299,7 +299,7 @@ func TestWiFiRow(t *testing.T) {
 	if err := tt.Click("Use Wi-Fi"); err != nil {
 		t.Fatal(err)
 	}
-	ta.waitFor(t, "on", func() bool { tt.Frame(); return hasText(tt, "On: Pinky reaches Pixel over Wi-Fi at 192.168.1.42") })
+	ta.waitFor(t, "on", func() bool { tt.Frame(); return hasText(tt, "On: Guide reaches Pixel over Wi-Fi at 192.168.1.42") })
 	if err := tt.Click("Stop the Wi-Fi connection"); err != nil {
 		t.Fatal(err)
 	}
@@ -327,7 +327,7 @@ func TestAwayByHand(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	privacy := "Pinky can't see how this computer routes traffic to that address, and adb's own connection isn't encrypted. The connection is only as private as your own route to the tailnet."
+	privacy := "Guide can't see how this computer routes traffic to that address, and adb's own connection isn't encrypted. The connection is only as private as your own route to the tailnet."
 	if !ta.tn.handOpen || ta.tn.handAddr != "100.101.3.3" || !hasText(tt, "Reach Pixel 9 at its tailnet address?") || !hasText(tt, privacy) {
 		t.Fatalf("dialog (%q): %q", ta.tn.handAddr, tt.Texts())
 	}
@@ -350,7 +350,7 @@ func TestAwayByHand(t *testing.T) {
 	}
 	// Refused by the phone's checks.
 	for addr, want := range map[string]string{
-		"100.101.9.9": "Something other than Pixel 9 answered at 100.101.9.9, so Pinky didn't use it.",
+		"100.101.9.9": "Something other than Pixel 9 answered at 100.101.9.9, so Guide didn't use it.",
 		"100.101.8.8": "This computer can't reach Pixel 9 at 100.101.8.8.",
 		"100.101.4.4": "100.101.4.4 isn't on Pixel 9's VPN.",
 	} {

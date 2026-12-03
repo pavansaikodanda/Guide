@@ -601,7 +601,7 @@ func (c *Client) Close() {
 }
 
 // ErrNoBackend is returned when this build has nowhere to send to.
-var ErrNoBackend = errors.New("this build of Pinky has no address to send reports to")
+var ErrNoBackend = errors.New("this build of Guide has no address to send reports to")
 
 // --- the package's client ---
 

@@ -160,7 +160,7 @@ func (s *stagedBundle) unpack(ctx context.Context, file string) error {
 		return err
 	}
 	if info.ID != BundleID {
-		return fmt.Errorf("the update is %q, not Pinky (%s)", info.ID, BundleID)
+		return fmt.Errorf("the update is %q, not Guide (%s)", info.ID, BundleID)
 	}
 	if Compare(info.Version, s.version) != 0 || !IsRelease(info.Version) {
 		return fmt.Errorf("the update's app is version %q, the release says %s", info.Version, s.version)
@@ -258,7 +258,7 @@ func (s *stagedBundle) Swap(opt StartOptions) error {
 		return fmt.Errorf("start the update helper: %w", err)
 	}
 	if b.Logger != nil {
-		b.Logger.Info("update: staged; swapping once Pinky exits", "from", from, "to", s.version, "work", s.work, "helper", cmd.Process.Pid)
+		b.Logger.Info("update: staged; swapping once Guide exits", "from", from, "to", s.version, "work", s.work, "helper", cmd.Process.Pid)
 	}
 	return cmd.Process.Release()
 }
@@ -331,7 +331,7 @@ n=0
 while alive "$pid"; do
 	n=$((n + 1))
 	if [ "$n" -gt 6000 ]; then
-		say "Pinky (pid $pid) still runs after 10 minutes; not updating"
+		say "Guide (pid $pid) still runs after 10 minutes; not updating"
 		exit 1
 	fi
 	sleep 0.1
@@ -423,7 +423,7 @@ func cleanUpAfter(string) {}
 func RunHelper(string) error { return ErrHelperOS }
 
 // errNotBundle is for builds that run outside an app bundle.
-var errNotBundle = errors.New("Pinky does not run from Pinky.app")
+var errNotBundle = errors.New("Guide does not run from Pinky.app")
 
 // NewInstaller returns the installer for a location that can replace
 // itself, or an error saying why it cannot; the swap's helper logs to

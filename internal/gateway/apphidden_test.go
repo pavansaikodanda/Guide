@@ -63,7 +63,7 @@ func TestAppHiddenFromAccessibility(t *testing.T) {
 
 	res := s.Observe(ctx, ObserveRequest{Screenshot: true})
 	mustStatus(t, res, StatusSettled)
-	if !strings.Contains(res.Message, "did not give this app's window to Pinky's accessibility service") {
+	if !strings.Contains(res.Message, "did not give this app's window to Guide's accessibility service") {
 		t.Errorf("observe message = %q", res.Message)
 	}
 	if res.Screen == nil || !res.Screen.AppHidden || res.Screen.App.ID != demo.Calc ||

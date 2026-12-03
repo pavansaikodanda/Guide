@@ -27,7 +27,7 @@ const (
 	// RulePinkyApps refuses to touch Pinky on the phone and the iPhone's
 	// helper (an XCTest runner, see IsPinkyApp), which give Pinky its access
 	// to the phone.
-	RulePinkyApps = "Pinky's own apps"
+	RulePinkyApps = "Guide's own apps"
 	// RuleSystemApps refuses to touch apps the phone ships with.
 	RuleSystemApps = "System apps"
 	// RuleFinance and RulePasswords name the bundled rules that block
@@ -127,7 +127,7 @@ func (e *Engine) appChangeLocked(in Input) Verdict {
 	}
 	switch {
 	case IsPinkyApp(app):
-		return deny(RulePinkyApps, "it gives Pinky its access to the phone.")
+		return deny(RulePinkyApps, "it gives Guide its access to the phone.")
 	case contains(cats, CatSystem):
 		return deny(RuleSystemApps, "it is part of the phone's system.")
 	case contains(cats, CatPasswords):

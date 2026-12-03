@@ -196,7 +196,7 @@ class PinkyAccessibilityService : AccessibilityService() {
     @SuppressLint("ApplySharedPref")
     fun setOnPhone(on: Boolean): String {
         if (!onPhoneBuild) throw RequestError("unsupported", "this build does not run tasks on the phone")
-        if (on && !Core.available(this)) throw RequestError("unsupported", "this phone cannot run Pinky's core (${Core.ABI} only)")
+        if (on && !Core.available(this)) throw RequestError("unsupported", "this phone cannot run Guide's core (${Core.ABI} only)")
         modePrefs.edit().putBoolean(KEY_ON_PHONE, on).commit()
         onPhone = on
         if (!on) IdleClock.touch() // a minute from now, not at once

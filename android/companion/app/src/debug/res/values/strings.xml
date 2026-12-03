@@ -3,7 +3,7 @@
      source carry, may be installed beside a release: its own names tell
      the two apart in Android's settings, in every language. -->
 <resources>
-    <string name="app_name">Pinky (dev)</string>
-    <string name="service_label">Pinky (dev)</string>
-    <string name="title">Pinky (dev)</string>
+    <string name="app_name">Guide (dev)</string>
+    <string name="service_label">Guide (dev)</string>
+    <string name="title">Guide (dev)</string>
 </resources>

@@ -355,7 +355,7 @@ func (s *identity) check(ctx context.Context, serial, id string) (idVerdict, err
 		if err := s.mark(ctx, serial, id); err != nil {
 			return 0, err
 		}
-		s.note(serial, fmt.Sprintf("android: %s at %s: marked as the phone Pinky knows (first check)", id, serial))
+		s.note(serial, fmt.Sprintf("android: %s at %s: marked as the phone Guide knows (first check)", id, serial))
 		return idSame, nil
 	}
 	host, err := s.store.host()
@@ -367,7 +367,7 @@ func (s *identity) check(ctx context.Context, serial, id string) (idVerdict, err
 		return 0, err
 	}
 	if !rec.matches(mark) {
-		s.note(serial, fmt.Sprintf("android: %s at %s lacks the mark Pinky left on that phone: refused until the person trusts it or plugs it in", id, serial))
+		s.note(serial, fmt.Sprintf("android: %s at %s lacks the mark Guide left on that phone: refused until the person trusts it or plugs it in", id, serial))
 		return idChanged, nil
 	}
 	return idSame, nil
@@ -395,14 +395,14 @@ func (s *identity) mark(ctx context.Context, serial, id string) error {
 			return err
 		}
 		if err := s.writeMark(ctx, serial, path, mark); err != nil {
-			return fmt.Errorf("android: %s: writing Pinky's mark: %w", id, wrapErr(err))
+			return fmt.Errorf("android: %s: writing Guide's mark: %w", id, wrapErr(err))
 		}
 		got, there, err := s.readMark(ctx, serial, path)
 		if err != nil {
-			return fmt.Errorf("android: %s: reading Pinky's mark back: %w", id, wrapErr(err))
+			return fmt.Errorf("android: %s: reading Guide's mark back: %w", id, wrapErr(err))
 		}
 		if !there || !bytes.Equal(got, mark) {
-			return fmt.Errorf("android: %s: Pinky's mark did not stay on the phone", id)
+			return fmt.Errorf("android: %s: Guide's mark did not stay on the phone", id)
 		}
 	}
 	changed, err := s.store.set(id, mark)
@@ -481,15 +481,15 @@ func setVerdict(info *driver.Info, v idVerdict, err error) {
 	switch {
 	case err != nil:
 		info.State = driver.StateOffline
-		info.Detail = "Pinky could not check that this is the phone it set up: " + err.Error()
+		info.Detail = "Guide could not check that this is the phone it set up: " + err.Error()
 	case v == idUnknown:
 		info.State = driver.StateNeedsSetup
 		info.Setup = driver.SetupConfirmWiFi
-		info.Detail = "Pinky has not used this phone before: say whether it is yours."
+		info.Detail = "Guide has not used this phone before: say whether it is yours."
 	case v == idChanged:
 		info.State = driver.StateNeedsSetup
 		info.Setup = driver.SetupPhoneChanged
-		info.Detail = "This is not the phone Pinky set up under this name: it lacks the mark Pinky left on it. Trust it if you reset it or paired it again, or plug it in."
+		info.Detail = "This is not the phone Guide set up under this name: it lacks the mark Guide left on it. Trust it if you reset it or paired it again, or plug it in."
 	}
 }
 
@@ -578,7 +578,7 @@ func (s *identity) checkNow(ctx context.Context, serial, want string) error {
 		return err
 	}
 	if v != idSame {
-		return fmt.Errorf("android: the phone at %s is not the phone Pinky set up as %s: %w", serial, want, driver.ErrOffline)
+		return fmt.Errorf("android: the phone at %s is not the phone Guide set up as %s: %w", serial, want, driver.ErrOffline)
 	}
 	return nil
 }

@@ -86,7 +86,7 @@ func TestEmulatorIdentity(t *testing.T) {
 	id := in.ID
 	t.Logf("%s over the network: %s, %s/%s", id, addr, in.State, in.Setup)
 	if in.State != driver.StateNeedsSetup || in.Setup != driver.SetupConfirmWiFi {
-		t.Fatalf("a phone Pinky has not used: %s/%s (%s)", in.State, in.Setup, in.Detail)
+		t.Fatalf("a phone Guide has not used: %s/%s (%s)", in.State, in.Setup, in.Detail)
 	}
 
 	p.UseOverWiFi(id)

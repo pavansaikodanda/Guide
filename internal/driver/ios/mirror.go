@@ -79,7 +79,7 @@ func (p *Provider) DiskImageMirror() driver.DiskImageMirror {
 // image are looked at again at once.
 func (p *Provider) DownloadDiskImage(ctx context.Context, progress func(done, total int64)) error {
 	if p.DiskImageDir == "" {
-		return errors.New("Pinky has no folder to keep the developer disk image in")
+		return errors.New("Guide has no folder to keep the developer disk image in")
 	}
 	client := &http.Client{Timeout: 10 * time.Minute}
 	log, start := p.logger(), time.Now()

@@ -497,7 +497,7 @@ func (g *Gateway) route(ctx context.Context, p *traffic.Proxy, w captureWant, po
 		g.unroute(ctx, liveRoute{TrafficRoute: tr, router: pr})
 		return "", TrafficRouteFailed
 	}
-	g.log.Info("traffic: routed the phone through Pinky", "device", w.id, "port", port)
+	g.log.Info("traffic: routed the phone through Guide", "device", w.id, "port", port)
 	g.cap.mu.Lock()
 	g.cap.routes[w.id] = liveRoute{TrafficRoute: tr, router: pr}
 	g.cap.routed = w.id

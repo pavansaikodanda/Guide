@@ -223,7 +223,7 @@ func TestProxyPassesPinnedHostsThrough(t *testing.T) {
 	pool.AddCert(upstream.Certificate())
 	c := tp.phone(pool, "example.com")
 	if _, err := c.Get("https://example.com/"); err == nil {
-		t.Fatal("the app accepted Pinky's certificate though it trusts only the server's")
+		t.Fatal("the app accepted Guide's certificate though it trusts only the server's")
 	}
 	waitFor(t, "the refused handshake", func() bool { return len(tp.store.Requests(Query{Device: "pixel"})) == 1 })
 	r := tp.store.Requests(Query{Device: "pixel"})[0]

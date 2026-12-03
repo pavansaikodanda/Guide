@@ -92,7 +92,7 @@ func TestRemoveEmulatorOverWiFi(t *testing.T) {
 		t.Fatal("the removed emulator came back after a restart")
 	}
 	if adb.serials(t)[addr] != "device" {
-		t.Fatalf("Pinky dropped a connection at start: %v", adb.serials(t))
+		t.Fatalf("Guide dropped a connection at start: %v", adb.serials(t))
 	}
 
 	// Connected again from Pinky, as the connect step of Add phone does:

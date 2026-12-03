@@ -117,7 +117,7 @@ func sudoersRule(user string) (string, error) {
 	if !accountName.MatchString(user) || sudoersAlias.MatchString(user) || len(user) > 255 {
 		return "", fmt.Errorf("the account name %q cannot go into a sudoers rule", user)
 	}
-	return "# Installed by Pinky (Settings > Phones): lets " + user + " restart usbmuxd,\n" +
+	return "# Installed by Guide (Settings > Phones): lets " + user + " restart usbmuxd,\n" +
 		"# which can lose an iPhone on Wi-Fi, without a password. Turning the setting off removes it.\n" +
 		user + " ALL = (root) NOPASSWD: " + restartCommand + "\n", nil
 }

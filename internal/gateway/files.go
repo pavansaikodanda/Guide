@@ -109,7 +109,7 @@ func (s *Session) Files(ctx context.Context, req FilesRequest) *Result {
 	case action == "upload":
 		name, why := uploadName(req.Paths[0])
 		if why != "" {
-			return errResult(ErrInvalidArgument, "%q cannot be a file name in the Pinky folder: %s.", req.Paths[0], why)
+			return errResult(ErrInvalidArgument, "%q cannot be a file name in the Guide folder: %s.", req.Paths[0], why)
 		}
 		paths = []string{name}
 		req.Paths = nil
@@ -117,7 +117,7 @@ func (s *Session) Files(ctx context.Context, req FilesRequest) *Result {
 	for _, p := range req.Paths {
 		clean, ok := cleanRel(p)
 		if !ok {
-			return errResult(ErrInvalidArgument, "%q is not a path inside the Pinky folder: use a relative path without ..", p)
+			return errResult(ErrInvalidArgument, "%q is not a path inside the Guide folder: use a relative path without ..", p)
 		}
 		if clean != "" {
 			paths = append(paths, clean)
@@ -143,11 +143,11 @@ func (s *Session) Files(ctx context.Context, req FilesRequest) *Result {
 	// the computer, which phone_app installs from: list and upload work.
 	fsys, ok := dev.(driver.Files)
 	if !ok && action != "list" && action != "upload" {
-		return g.finish(l, errResult(ErrUnsupported, "%s has no Pinky folder that Pinky can reach, so nothing is copied to or from it; list and upload work on its folder on the computer.", d.name()))
+		return g.finish(l, errResult(ErrUnsupported, "%s has no Guide folder that Guide can reach, so nothing is copied to or from it; list and upload work on its folder on the computer.", d.name()))
 	}
 	dir := g.FilesDir(d.id)
 	if dir == "" {
-		return g.finish(l, errResult(ErrUnsupported, "This Pinky keeps no data folder, so it has no local folder for the phone's files."))
+		return g.finish(l, errResult(ErrUnsupported, "This Guide keeps no data folder, so it has no local folder for the phone's files."))
 	}
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return g.finish(l, errResult(ErrInternal, "The local folder %s cannot be made: %v", dir, err))
@@ -192,7 +192,7 @@ func (g *Gateway) listOrPull(ctx context.Context, l *lease, action string, fsys 
 	phone, err := fsys.ListFiles(ctx)
 	if err != nil {
 		res := g.filesError(l, err)
-		g.recordFiles(l, args, "Failed: list the phone's Pinky folder", res, start)
+		g.recordFiles(l, args, "Failed: list the phone's Guide folder", res, start)
 		return res
 	}
 	local, err := listLocal(dir)
@@ -203,12 +203,12 @@ func (g *Gateway) listOrPull(ctx context.Context, l *lease, action string, fsys 
 		files := mergeFiles(phone, local)
 		res := &Result{Status: StatusSettled, Files: files, Folder: dir,
 			Message: fmt.Sprintf("%s on the phone, %s on the computer.", count(len(phone)-dirs(phone), "file"), count(len(local), "file"))}
-		g.recordFiles(l, args, fmt.Sprintf("Listed the phone's Pinky folder (%s)", count(len(phone)-dirs(phone), "file")), res, start)
+		g.recordFiles(l, args, fmt.Sprintf("Listed the phone's Guide folder (%s)", count(len(phone)-dirs(phone), "file")), res, start)
 		return res
 	}
 	want, missing := pick(phone, paths)
 	if len(missing) > 0 {
-		res := errResult(ErrNotFound, "Not in the phone's Pinky folder: %s. Nothing was copied.", strings.Join(missing, ", "))
+		res := errResult(ErrNotFound, "Not in the phone's Guide folder: %s. Nothing was copied.", strings.Join(missing, ", "))
 		g.recordFiles(l, args, "Failed: copy from the phone", res, start)
 		return res
 	}
@@ -247,7 +247,7 @@ func (g *Gateway) listLocalOnly(l *lease, dir string, args string, start time.Ti
 		files[i].Where = FileComputer
 	}
 	res := &Result{Status: StatusSettled, Files: files, Folder: dir,
-		Message: fmt.Sprintf("%s on the computer. %s has no Pinky folder; install apps from this folder with phone_app.", count(len(files), "file"), l.dev.name())}
+		Message: fmt.Sprintf("%s on the computer. %s has no Guide folder; install apps from this folder with phone_app.", count(len(files), "file"), l.dev.name())}
 	g.recordFiles(l, args, fmt.Sprintf("Listed the phone's folder on the computer (%s)", count(len(files), "file")), res, start)
 	return res
 }
@@ -324,7 +324,7 @@ func (g *Gateway) pushFiles(ctx context.Context, l *lease, req FilesRequest, fsy
 		copied = append(copied, f)
 	}
 	res := &Result{Status: StatusSettled, Files: copied, Folder: dir,
-		Message: fmt.Sprintf("Copied %s to the phone's Pinky folder.", count(len(copied), "file"))}
+		Message: fmt.Sprintf("Copied %s to the phone's Guide folder.", count(len(copied), "file"))}
 	g.recordFiles(l, args, fmt.Sprintf("Copied %s to the phone%s", count(len(copied), "file"), names(copied)), res, start)
 	return res
 }
@@ -359,7 +359,7 @@ func (g *Gateway) askToPush(ctx context.Context, l *lease, req FilesRequest, wan
 		if len(want) == 1 {
 			title = fmt.Sprintf("Copy “%s” to %s?", want[0].Path, l.dev.name())
 		}
-		detail := s.agent.Name + " · into the phone's Pinky folder" + names(want)
+		detail := s.agent.Name + " · into the phone's Guide folder" + names(want)
 		if c := strings.TrimSpace(req.Intent); c != "" {
 			detail = s.agent.Name + " · " + c
 		}

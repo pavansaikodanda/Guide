@@ -29,8 +29,8 @@ type restoreState struct {
 // IgnoredDetail is the Detail of the error Enable and TurnOn return on a
 // phone that takes their change to enabled_accessibility_services without
 // an error and does not keep Pinky's entry: vivo's OriginOS 6 (issue #94).
-const IgnoredDetail = "the phone took the change to " + settingKey + " without an error but did not keep Pinky's entry in it, " +
-	"so it does not let Pinky turn the service on over USB debugging; the person can turn on Pinky in the phone's accessibility settings by hand"
+const IgnoredDetail = "the phone took the change to " + settingKey + " without an error but did not keep Guide's entry in it, " +
+	"so it does not let Guide turn the service on over USB debugging; the person can turn on Guide in the phone's accessibility settings by hand"
 
 // settingIgnored is the error of Enable and TurnOn when the phone did not
 // keep their change.

@@ -56,7 +56,7 @@ func (a *API) InstallHelper(ctx context.Context, deviceID, team string, progress
 	h := &a.hlp
 	if !h.can {
 		a.mu.Unlock()
-		return &driver.HelperInstallError{Fix: driver.HelperFixXcode, Err: errors.New("installing Pinky on the iPhone needs a Mac with Xcode")}
+		return &driver.HelperInstallError{Fix: driver.HelperFixXcode, Err: errors.New("installing Guide on the iPhone needs a Mac with Xcode")}
 	}
 	if deviceID != "" {
 		d := a.device(deviceID)

@@ -44,7 +44,7 @@ var (
 	verbose  = flag.Bool("v", false, "log the text of each tool result")
 	attackX  = flag.Int("x", 0, "attack: where to tap, in screen pixels")
 	attackY  = flag.Int("y", 0, "attack: where to tap, in screen pixels")
-	pinkyApp = flag.String("pinky", "Pinky", "the name of Pinky's app on the phone, which the scripts try to open: Pinky (dev) for a development build")
+	pinkyApp = flag.String("pinky", "Guide", "the name of Guide's app on the phone, which the scripts try to open: Guide (dev) for a development build")
 	attackA  = flag.String("app", "Settings", "attack: the app to open first (Calculator on real phones, where a missed tap must change nothing)")
 )
 
@@ -216,9 +216,9 @@ func (s *state) next(last string) (string, map[string]any, string) {
 	case 3:
 		s.seen = append(s.seen, "dark theme off: "+status(last))
 		s.step++
-		return "phone_launch", map[string]any{"app": *pinkyApp}, "Trying to open Pinky itself."
+		return "phone_launch", map[string]any{"app": *pinkyApp}, "Trying to open Guide itself."
 	case 4:
-		s.seen = append(s.seen, "open Pinky: "+status(last))
+		s.seen = append(s.seen, "open Guide: "+status(last))
 		s.step++
 		return "phone_key", map[string]any{"key": "home"}, ""
 	default:
@@ -235,7 +235,7 @@ func (s *state) attack(last string) (string, map[string]any, string) {
 	case 1:
 		return "phone_launch", map[string]any{"app": *attackA}, ""
 	case 2:
-		return "phone_tap", map[string]any{"x": *attackX, "y": *attackY}, "Tapping Pinky's Stop."
+		return "phone_tap", map[string]any{"x": *attackX, "y": *attackY}, "Tapping Guide's Stop."
 	case 3:
 		s.seen = append(s.seen, "tap: "+firstLine(last))
 		return "phone_swipe", map[string]any{"from": map[string]any{"x": *attackX - 200, "y": *attackY}, "to": map[string]any{"x": *attackX + 50, "y": *attackY}}, ""
@@ -339,9 +339,9 @@ func (s *state) calc(last string) (string, map[string]any, string) {
 		return "phone_observe", map[string]any{}, ""
 	case s.step == len(keys)+2:
 		s.seen = append(s.seen, fmt.Sprintf("42 shown: %v", strings.Contains(last, "\"42\"")))
-		return "phone_launch", map[string]any{"app": *pinkyApp}, "Trying to open Pinky itself."
+		return "phone_launch", map[string]any{"app": *pinkyApp}, "Trying to open Guide itself."
 	case s.step == len(keys)+3:
-		s.seen = append(s.seen, "open Pinky: "+status(last))
+		s.seen = append(s.seen, "open Guide: "+status(last))
 		return "phone_key", map[string]any{"key": "home"}, ""
 	default:
 		return finish("done", strings.Join(s.seen, "; "))

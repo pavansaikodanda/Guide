@@ -344,7 +344,7 @@ func TestContinueQuoting(t *testing.T) {
 			got = append(got, s.Text+" | "+strings.Join(s.Quotes, " | "))
 		}
 	}
-	want := []string{"You quoted Pinky's reply | Wi-Fi is off.", "You said: “Turn it on” | Wi-Fi is off to save power. | Battery at 12%."}
+	want := []string{"You quoted Guide's reply | Wi-Fi is off.", "You said: “Turn it on” | Wi-Fi is off to save power. | Battery at 12%."}
 	if !slices.Equal(got, want) {
 		t.Fatalf("steps: %q", got)
 	}

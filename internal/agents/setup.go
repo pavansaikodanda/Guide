@@ -158,7 +158,7 @@ func (s *Setup) status(a *agent) Status {
 		st.Problem = s.tilde(err.Error())
 		return st
 	case st.Settings == "":
-		st.Manual, st.Problem = true, "Pinky does not know where this agent keeps its settings here"
+		st.Manual, st.Problem = true, "Guide does not know where this agent keeps its settings here"
 		return st
 	case !ok && a.extension != nil:
 		st.Opens = a.bundle != nil
@@ -245,7 +245,7 @@ func commandOf(entry any) (string, []string) {
 }
 
 // ErrUnknown is the error for an agent Pinky does not know.
-var ErrUnknown = errors.New("Pinky does not know this agent")
+var ErrUnknown = errors.New("Guide does not know this agent")
 
 // Connect adds Pinky to an agent, or sets its entry right, and installs
 // its skill.
@@ -263,7 +263,7 @@ func (s *Setup) Connect(ctx context.Context, id string) (Result, error) {
 	if a.skills != nil && s.Skill != "" && res.Opened == "" && res.ByHand == "" {
 		if dir := a.skills(s.Env); dir != "" {
 			if err := installSkill(dir, s.Skill); err != nil {
-				return res, s.said(fmt.Errorf("Pinky was added, but its guide was not: %w", err))
+				return res, s.said(fmt.Errorf("Guide was added, but its guide was not: %w", err))
 			}
 		}
 	}
@@ -305,7 +305,7 @@ func (s *Setup) Remove(ctx context.Context, id string) (Result, error) {
 		}
 	}
 	if err := removeSkill(dir); err != nil {
-		return res, s.said(fmt.Errorf("Pinky was taken out, but its guide was not: %w", err))
+		return res, s.said(fmt.Errorf("Guide was taken out, but its guide was not: %w", err))
 	}
 	return res, nil
 }

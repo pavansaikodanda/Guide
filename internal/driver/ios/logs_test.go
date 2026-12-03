@@ -51,7 +51,7 @@ func TestLookupResult(t *testing.T) {
 
 func TestLookupRefusesHelper(t *testing.T) {
 	if _, err := lookupBundle(context.Background(), goios.DeviceEntry{}, "com.facebook.WebDriverAgentRunner.xctrunner"); err == nil {
-		t.Fatal("looked up Pinky's helper")
+		t.Fatal("looked up Guide's helper")
 	}
 }
 

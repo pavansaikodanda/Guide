@@ -20,7 +20,7 @@ func issueQuery(t *testing.T, u string) url.Values {
 }
 
 func diagnosticsWith(lines int) *Diagnostics {
-	d := &Diagnostics{Summary: "Pinky 1.2.3 · macOS 27.2 · arm64\n\nPhones (1):\n  android 17 · Mi 10 Pro · usb\n"}
+	d := &Diagnostics{Summary: "Guide 1.2.3 · macOS 27.2 · arm64\n\nPhones (1):\n  android 17 · Mi 10 Pro · usb\n"}
 	var log []string
 	for i := 0; i < lines; i++ {
 		log = append(log, fmt.Sprintf(`time=2026-11-07T15:%02d:00Z level=INFO msg="device online" device=<phone-1> line=%d`, i%60, i))
@@ -30,11 +30,11 @@ func diagnosticsWith(lines int) *Diagnostics {
 }
 
 func TestIssueURL(t *testing.T) {
-	u, cut := IssueURL(Feedback{Message: "The mirror froze.\nIt happened twice.", Version: "Pinky 1.2.3 · macOS 27.2 · arm64",
+	u, cut := IssueURL(Feedback{Message: "The mirror froze.\nIt happened twice.", Version: "Guide 1.2.3 · macOS 27.2 · arm64",
 		Diagnostics: diagnosticsWith(5)})
 	q := issueQuery(t, u)
 	if cut || q.Get("template") != IssueTemplate || q.Get("title") != "The mirror froze." ||
-		q.Get("message") != "The mirror froze.\nIt happened twice." || q.Get("version") != "Pinky 1.2.3 · macOS 27.2 · arm64" {
+		q.Get("message") != "The mirror froze.\nIt happened twice." || q.Get("version") != "Guide 1.2.3 · macOS 27.2 · arm64" {
 		t.Fatalf("cut %v, query %v", cut, q)
 	}
 	if d := q.Get("diagnostics"); !strings.Contains(d, "Phones (1):") || !strings.Contains(d, "line=4") {

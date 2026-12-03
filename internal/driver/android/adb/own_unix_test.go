@@ -40,7 +40,7 @@ func TestStopOwnServer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, ok := c.OwnServer(); !ok {
-		t.Fatal("the server StartServer started is not Pinky's")
+		t.Fatal("the server StartServer started is not Guide's")
 	}
 	if err := c.StopOwnServer(ctx); err != nil {
 		t.Fatalf("StopOwnServer: %v", err)
@@ -67,7 +67,7 @@ func TestStopOwnServer(t *testing.T) {
 		t.Fatalf("the other server: %q %v", b, err)
 	}
 	if _, ok := c.OwnServer(); ok {
-		t.Error("a server adb's own start-server started counts as Pinky's")
+		t.Error("a server adb's own start-server started counts as Guide's")
 	}
 	if err := c.StopOwnServer(ctx); !errors.Is(err, ErrNotOwnServer) {
 		t.Errorf("StopOwnServer on another's server: %v", err)

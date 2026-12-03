@@ -148,7 +148,7 @@ func TestDownloadLink(t *testing.T) {
 	// is not sent.
 	link = downloadLinks(t, callText(t, cs, "phone_observe", map[string]any{"save": "gone.png"}))["gone.png"]
 	os.Remove(filepath.Join(dir, "gone.png"))
-	if resp, body := get(t, link); resp.StatusCode != http.StatusNotFound || !strings.Contains(string(body), "no longer on Pinky's computer") {
+	if resp, body := get(t, link); resp.StatusCode != http.StatusNotFound || !strings.Contains(string(body), "no longer on Guide's computer") {
 		t.Fatalf("gone: %d %s", resp.StatusCode, body)
 	}
 	link = downloadLinks(t, callText(t, cs, "phone_observe", map[string]any{"save": "swapped.png"}))["swapped.png"]

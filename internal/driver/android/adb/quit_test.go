@@ -19,7 +19,7 @@ import (
 // connections do not count. A server of another adb keeps running.
 func TestStopPinkyADB(t *testing.T) {
 	if runtime.GOOS != "darwin" && runtime.GOOS != "linux" && runtime.GOOS != "windows" {
-		t.Skip("Pinky cannot tell who uses the server here")
+		t.Skip("Guide cannot tell who uses the server here")
 	}
 	t.Setenv("ADB_SERVER_SOCKET", "")
 	t.Setenv("ANDROID_ADB_SERVER_ADDRESS", "")
@@ -79,7 +79,7 @@ func TestStopPinkyADB(t *testing.T) {
 		time.Sleep(100 * time.Millisecond)
 	}
 	if err != nil {
-		t.Fatalf("StopPinkyADB with only Pinky connected: %v", err)
+		t.Fatalf("StopPinkyADB with only Guide connected: %v", err)
 	}
 	if _, err := c.Version(ctx); !errors.Is(err, ErrServerNotRunning) {
 		t.Fatalf("after StopPinkyADB, the server answers: %v", err)
@@ -167,7 +167,7 @@ func TestOtherClients(t *testing.T) {
 		{pid: self, local: ap("192.168.1.2:50003"), remote: ap("1.1.1.1:443")},
 	}
 	if n := otherClients(base, server, self); n != 0 {
-		t.Errorf("only Pinky: %d other clients", n)
+		t.Errorf("only Guide: %d other clients", n)
 	}
 	studioConn := []sock{
 		{pid: studio, local: ap("127.0.0.1:50010"), remote: ap("127.0.0.1:5037")},
@@ -295,7 +295,7 @@ func TestParseTCPTable(t *testing.T) {
 		t.Errorf("otherClients = %d, want 1", n)
 	}
 	if n := otherClients(got, 4242, 77); n != 0 {
-		t.Errorf("otherClients from Pinky = %d, want 0", n)
+		t.Errorf("otherClients from Guide = %d, want 0", n)
 	}
 
 	r6 := make([]byte, tcp6RowSize)

@@ -265,7 +265,7 @@ func openFFmpeg(dirs []ffmpegDir) (*ffmpegLib, error) {
 	reg(&l.av_packet_unref, hAvcodec, "av_packet_unref")
 	reg(&l.av_new_packet, hAvcodec, "av_new_packet")
 	if len(missing) > 0 {
-		return nil, fmt.Errorf("FFmpeg in %s lacks %s; Pinky needs FFmpeg %d",
+		return nil, fmt.Errorf("FFmpeg in %s lacks %s; Guide needs FFmpeg %d",
 			strings.Join(l.dirs, ", "), strings.Join(missing, ", "), avcodecMajor)
 	}
 
@@ -278,7 +278,7 @@ func openFFmpeg(dirs []ffmpegDir) (*ffmpegLib, error) {
 		{"libavutil", l.avutil_version() >> 16, avutilMajor},
 	} {
 		if v.got != v.want {
-			return nil, fmt.Errorf("%s %d in %s; Pinky needs %s %d",
+			return nil, fmt.Errorf("%s %d in %s; Guide needs %s %d",
 				v.name, v.got, strings.Join(l.dirs, ", "), v.name, v.want)
 		}
 	}
@@ -358,11 +358,11 @@ func (l *ffmpegLib) h264Encoder() (unsafe.Pointer, string, error) {
 // clear error rather than corrupting memory later.
 func (l *ffmpegLib) checkLayout() error {
 	bad := func(what string) error {
-		return fmt.Errorf("FFmpeg in %s has an unexpected %s layout; Pinky supports FFmpeg 9.0 on 64-bit systems",
+		return fmt.Errorf("FFmpeg in %s has an unexpected %s layout; Guide supports FFmpeg 9.0 on 64-bit systems",
 			strings.Join(l.dirs, ", "), what)
 	}
 	if unsafe.Sizeof(uintptr(0)) != 8 {
-		return errors.New("Pinky's FFmpeg bindings need a 64-bit system")
+		return errors.New("Guide's FFmpeg bindings need a 64-bit system")
 	}
 
 	f := l.av_frame_alloc()

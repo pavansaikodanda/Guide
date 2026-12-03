@@ -38,7 +38,7 @@ import (
 func TestWindowsUpdate(t *testing.T) {
 	setups := os.Getenv("PINKY_E2E_SETUPS")
 	if setups == "" {
-		t.Skip("PINKY_E2E_SETUPS (installers of three e2e builds) not set; this test installs Pinky for the current user")
+		t.Skip("PINKY_E2E_SETUPS (installers of three e2e builds) not set; this test installs Guide for the current user")
 	}
 	names, _ := filepath.Glob(filepath.Join(setups, "pinky-setup-*-amd64.exe"))
 	setup := map[string]string{}
@@ -97,7 +97,7 @@ func TestWindowsUpdate(t *testing.T) {
 	// The runner's temporary folder has short names (RUNNER~1), which the
 	// installer keeps; Pinky.exe's own path has the long ones.
 	if got := uninstallValue(t, "InstallLocation"); !samePath(got, dir) {
-		t.Fatalf("Settings › Apps says Pinky is in %q, not %s", got, dir)
+		t.Fatalf("Settings › Apps says Guide is in %q, not %s", got, dir)
 	}
 	if got := uninstallValue(t, "DisplayVersion"); got != oldV {
 		t.Fatalf("Settings › Apps says version %q", got)
@@ -215,7 +215,7 @@ func uninstall(t *testing.T, dir string) {
 	}
 	if k, err := registry.OpenKey(registry.CURRENT_USER, `Software\Microsoft\Windows\CurrentVersion\Uninstall\`+update.BundleID, registry.QUERY_VALUE); err == nil {
 		k.Close()
-		t.Error("the uninstaller left Pinky's entry in Settings › Apps")
+		t.Error("the uninstaller left Guide's entry in Settings › Apps")
 	}
 }
 
@@ -223,7 +223,7 @@ func uninstallValue(t *testing.T, name string) string {
 	t.Helper()
 	k, err := registry.OpenKey(registry.CURRENT_USER, `Software\Microsoft\Windows\CurrentVersion\Uninstall\`+update.BundleID, registry.QUERY_VALUE)
 	if err != nil {
-		t.Fatalf("Pinky's entry in Settings › Apps: %v", err)
+		t.Fatalf("Guide's entry in Settings › Apps: %v", err)
 	}
 	defer k.Close()
 	v, _, err := k.GetStringValue(name)

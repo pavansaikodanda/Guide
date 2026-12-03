@@ -181,7 +181,7 @@ func TestRemoveOldMuxDirs(t *testing.T) {
 		t.Errorf("left: %s, want: %s", got, want)
 	}
 	if c, err := net.Dial("unix", filepath.Join(base, "pinky-usbmuxd-running", "usbmuxd")); err != nil {
-		t.Errorf("the running Pinky's socket: %v", err)
+		t.Errorf("the running Guide's socket: %v", err)
 	} else {
 		c.Close()
 	}

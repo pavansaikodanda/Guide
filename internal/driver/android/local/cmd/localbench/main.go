@@ -32,7 +32,7 @@ var (
 	app     = flag.String("app", "com.android.settings", "app to act on")
 	search  = flag.String("search", "search", "text of the label of the field to tap and type into (case-insensitive)")
 	text    = flag.String("text", "pinky", "text to type")
-	dev     = flag.Bool("dev", false, "use the development build of Pinky's app")
+	dev     = flag.Bool("dev", false, "use the development build of Guide's app")
 	results = map[string][]time.Duration{}
 	order   []string
 )
@@ -77,9 +77,9 @@ func run(ctx context.Context) error {
 
 	// The service refuses to open Pinky itself.
 	if err := d.Launch(ctx, pinky.Package); !errors.Is(err, local.ErrOwnUI) {
-		return fmt.Errorf("launching Pinky itself: want ErrOwnUI, got %v", err)
+		return fmt.Errorf("launching Guide itself: want ErrOwnUI, got %v", err)
 	}
-	fmt.Println("own UI: launching Pinky itself refused")
+	fmt.Println("own UI: launching Guide itself refused")
 
 	if err := d.Key(ctx, driver.KeyHome); err != nil {
 		return err

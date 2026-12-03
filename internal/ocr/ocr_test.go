@@ -116,7 +116,7 @@ func TestRecognize(t *testing.T) {
 	// English alone: with Chinese first (Languages), Vision reads some
 	// fonts' "d" as "a" (see TestRecognizeChinese).
 	en := Options{Languages: []string{"en-US"}}
-	img := textImage(t, 1080, 600, "Pinky reads this line", "Order 42 now")
+	img := textImage(t, 1080, 600, "Guide reads this line", "Order 42 now")
 	check := func(name string, lines []Line, err error) {
 		t.Helper()
 		if err != nil {
@@ -127,7 +127,7 @@ func TestRecognize(t *testing.T) {
 		for _, l := range lines {
 			got = append(got, l.Text)
 			switch {
-			case strings.Contains(l.Text, "Pinky reads this line"):
+			case strings.Contains(l.Text, "Guide reads this line"):
 				found++
 				// Drawn from x 60, baseline y 160 of 600: the box's top is
 				// above the baseline and its middle a little above too.
@@ -157,7 +157,7 @@ func TestRecognize(t *testing.T) {
 	t.Logf("from a PNG: %v", time.Since(start))
 
 	// A part of a larger picture, as a frame cropped to the screen.
-	big := textImage(t, 1200, 700, "Pinky reads this line", "Order 42 now")
+	big := textImage(t, 1200, 700, "Guide reads this line", "Order 42 now")
 	sub := big.SubImage(image.Rect(0, 0, 1080, 600))
 	lines, err = RecognizeImage(sub, en)
 	check("RecognizeImage of a sub-image", lines, err)

@@ -119,7 +119,7 @@ func (s *Server) taskRunner() Tasks {
 }
 
 type taskRunIn struct {
-	Task     string   `json:"task" jsonschema:"The whole task, in words, as you would give it to a person: what to do, on which app if you know, and what to report back. Pinky's agent works from these words and the screen alone."`
+	Task     string   `json:"task" jsonschema:"The whole task, in words, as you would give it to a person: what to do, on which app if you know, and what to report back. Guide's agent works from these words and the screen alone."`
 	Device   string   `json:"device,omitempty" jsonschema:"The phone, by device id or name. Optional when one phone is connected."`
 	Apps     []string `json:"apps,omitempty" jsonschema:"Optional: the only apps the task needs, by name or id, as in phone_connect."`
 	ReadOnly bool     `json:"read_only,omitempty" jsonschema:"Run the task read-only, as in phone_connect: for tasks that only look and report."`
@@ -144,7 +144,7 @@ type taskListIn struct{}
 
 type taskSteerIn struct {
 	TaskID  string `json:"task_id" jsonschema:"The task_id phone_task_run returned."`
-	Message string `json:"message" jsonschema:"What Pinky's agent should do differently or next, in words, as you would tell a person."`
+	Message string `json:"message" jsonschema:"What Guide's agent should do differently or next, in words, as you would tell a person."`
 }
 
 // Defaults of phone_task_wait.
@@ -157,13 +157,13 @@ const (
 func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 	readOnly := &sdk.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolp(false)}
 
-	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_run", Title: "Hand Pinky a task",
-		Description: "Hand a whole task to Pinky's own agent, which does it on the phone by itself with the model the person chose in Pinky, " +
+	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_run", Title: "Hand Guide a task",
+		Description: "Hand a whole task to Guide's own agent, which does it on the phone by itself with the model the person chose in Guide, " +
 			"instead of you driving the phone step by step: for simple tasks you need only the outcome of (set an alarm, look something up in an app). " +
 			"Returns at once with a task_id; follow it with phone_task_wait until it ends, then read its summary. " +
-			"The task works as you: your first connection asks the person, your scope and their rules apply, and the person sees it in Pinky and may stop it or take over. " +
+			"The task works as you: your first connection asks the person, your scope and their rules apply, and the person sees it in Guide and may stop it or take over. " +
 			"You cannot answer its approvals; the person does. One task a phone at a time, and not on a phone you hold: release it first. " +
-			"Each task has the step, time and cost limits the person set for Ask Pinky.",
+			"Each task has the step, time and cost limits the person set for Ask Guide.",
 		InputSchema: schema[taskRunIn](nil),
 		Annotations: &sdk.ToolAnnotations{DestructiveHint: boolp(true), OpenWorldHint: boolp(true)}},
 		func(ctx context.Context, req *sdk.CallToolRequest, in taskRunIn) (*sdk.CallToolResult, any, error) {
@@ -171,7 +171,7 @@ func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_status", Title: "Follow a task",
-		Description: "Return how a task you handed Pinky is going: running, waiting for the person, or how it ended with its summary; and its latest steps.",
+		Description: "Return how a task you handed Guide is going: running, waiting for the person, or how it ended with its summary; and its latest steps.",
 		InputSchema: schema[taskStatusIn](nil), Annotations: readOnly},
 		func(ctx context.Context, req *sdk.CallToolRequest, in taskStatusIn) (*sdk.CallToolResult, any, error) {
 			t, res := s.taskFind(req, remote, in.TaskID)
@@ -182,7 +182,7 @@ func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_wait", Title: "Wait for a task",
-		Description: "Wait until a task you handed Pinky ends or starts waiting for the person, up to timeout_ms; then return as phone_task_status does. " +
+		Description: "Wait until a task you handed Guide ends or starts waiting for the person, up to timeout_ms; then return as phone_task_status does. " +
 			"If it is still running, call it again. While it waits for the person (an approval, a handoff), there is nothing for you to do but wait or tell them.",
 		InputSchema: schema[taskWaitIn](func(p map[string]*jsonschema.Schema) {
 			bounds(p["timeout_ms"], 0, float64(taskWaitMax/time.Millisecond))
@@ -193,7 +193,7 @@ func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_cancel", Title: "Cancel a task",
-		Description: "Stop a task you handed Pinky, at once, and free the phone. It ends as cancelled; what it already did on the phone stays done.",
+		Description: "Stop a task you handed Guide, at once, and free the phone. It ends as cancelled; what it already did on the phone stays done.",
 		InputSchema: schema[taskIDIn](nil),
 		Annotations: &sdk.ToolAnnotations{DestructiveHint: boolp(false), IdempotentHint: true, OpenWorldHint: boolp(false)}},
 		func(ctx context.Context, req *sdk.CallToolRequest, in taskIDIn) (*sdk.CallToolResult, any, error) {
@@ -209,7 +209,7 @@ func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_steer", Title: "Steer a task",
-		Description: "Tell Pinky's agent more about a task you handed it: a correction, or what to do next. " +
+		Description: "Tell Guide's agent more about a task you handed it: a correction, or what to do next. " +
 			"While the task runs, it reads the message before its next step; once it ended (done, failed, a limit, cancelled), the message carries the same task on, with the limits counting anew. " +
 			"A task the person stopped cannot be carried on. The message approves nothing: risky steps still wait for the person. " +
 			"Then follow the task with phone_task_wait.",
@@ -220,7 +220,7 @@ func (s *Server) addTaskTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_task_list", Title: "List your tasks",
-		Description: "List the tasks you handed Pinky in the last day, running and ended, the newest first, with their task_id.",
+		Description: "List the tasks you handed Guide in the last day, running and ended, the newest first, with their task_id.",
 		InputSchema: schema[taskListIn](nil), Annotations: readOnly},
 		func(ctx context.Context, req *sdk.CallToolRequest, in taskListIn) (*sdk.CallToolResult, any, error) {
 			tr, agent, res := s.taskAgent(req, remote)
@@ -241,10 +241,10 @@ func (s *Server) taskAgent(req *sdk.CallToolRequest, remote bool) (Tasks, gatewa
 	s.mu.Unlock()
 	switch {
 	case builtin:
-		return nil, agent, render(&gateway.Result{Error: gateway.ErrUnsupported, Message: "Pinky's own agent hands no tasks to itself."})
+		return nil, agent, render(&gateway.Result{Error: gateway.ErrUnsupported, Message: "Guide's own agent hands no tasks to itself."})
 	case tr == nil:
 		return nil, agent, render(&gateway.Result{Error: gateway.ErrUnsupported,
-			Message: "Pinky's own agent runs tasks only while Pinky's window is open, so that the person can follow them. Drive the phone with phone_connect and the other phone_* tools instead."})
+			Message: "Guide's own agent runs tasks only while Guide's window is open, so that the person can follow them. Drive the phone with phone_connect and the other phone_* tools instead."})
 	}
 	return tr, agent, nil
 }
@@ -263,7 +263,7 @@ func (s *Server) taskFind(req *sdk.CallToolRequest, remote bool, id string) (Tas
 
 func taskNotFound(id string) *sdk.CallToolResult {
 	return render(&gateway.Result{Error: gateway.ErrNotFound,
-		Message: fmt.Sprintf("You handed Pinky no task %q in the last day. phone_task_list lists yours.", strings.TrimSpace(id))})
+		Message: fmt.Sprintf("You handed Guide no task %q in the last day. phone_task_list lists yours.", strings.TrimSpace(id))})
 }
 
 func (s *Server) taskSteer(req *sdk.CallToolRequest, remote bool, in taskSteerIn) *sdk.CallToolResult {
@@ -272,7 +272,7 @@ func (s *Server) taskSteer(req *sdk.CallToolRequest, remote bool, in taskSteerIn
 		return res
 	}
 	if strings.TrimSpace(in.Message) == "" {
-		return render(&gateway.Result{Error: gateway.ErrInvalidArgument, Message: "message is required: what Pinky's agent should do, in words."})
+		return render(&gateway.Result{Error: gateway.ErrInvalidArgument, Message: "message is required: what Guide's agent should do, in words."})
 	}
 	tr, agent, _ := s.taskAgent(req, remote)
 	running := t.Running()
@@ -283,9 +283,9 @@ func (s *Server) taskSteer(req *sdk.CallToolRequest, remote bool, in taskSteerIn
 		}
 		return render(&gateway.Result{Error: gateway.ErrInternal, Message: err.Error()})
 	}
-	lead := "Pinky's agent reads your message before its next step. Follow the task with phone_task_wait."
+	lead := "Guide's agent reads your message before its next step. Follow the task with phone_task_wait."
 	if !running {
-		lead = "Pinky's agent carries the task on with your message, within " + taskLimits(t) + " from now. Follow it with phone_task_wait."
+		lead = "Guide's agent carries the task on with your message, within " + taskLimits(t) + " from now. Follow it with phone_task_wait."
 	}
 	return s.taskResult(t, len(t.Log)+t.First, lead)
 }
@@ -309,8 +309,8 @@ func (s *Server) taskRun(req *sdk.CallToolRequest, remote bool, in taskRunIn) *s
 		}
 		return render(&gateway.Result{Error: gateway.ErrInternal, Message: err.Error()})
 	}
-	return s.taskResult(t, 0, fmt.Sprintf("Pinky's own agent started “%s” on %s with %s, within %s. "+
-		"The person sees it in Pinky. Follow it with phone_task_wait.", oneLine(t.Task, 120), s.phoneName(t.Device), t.Model, taskLimits(t)))
+	return s.taskResult(t, 0, fmt.Sprintf("Guide's own agent started “%s” on %s with %s, within %s. "+
+		"The person sees it in Guide. Follow it with phone_task_wait.", oneLine(t.Task, 120), s.phoneName(t.Device), t.Model, taskLimits(t)))
 }
 
 // taskDevice resolves the phone of phone_task_run to its device id: by id,
@@ -486,30 +486,30 @@ func taskMessage(t Task) string {
 	if t.Running() {
 		switch t.Waiting {
 		case "approval":
-			return "Pinky's agent waits for the person to decide on an approval in Pinky; it goes on once they answer. You cannot answer it: wait, or tell the person."
+			return "Guide's agent waits for the person to decide on an approval in Guide; it goes on once they answer. You cannot answer it: wait, or tell the person."
 		case "handoff":
-			return "Pinky's agent asked the person to do something on the phone, and goes on once they hand it back. Wait, or tell the person."
+			return "Guide's agent asked the person to do something on the phone, and goes on once they hand it back. Wait, or tell the person."
 		}
-		return "Pinky's agent is working on it. Call phone_task_wait to wait for its end."
+		return "Guide's agent is working on it. Call phone_task_wait to wait for its end."
 	}
 	sum := strings.TrimSpace(t.Summary)
 	switch t.End {
 	case "done":
-		return "Pinky's agent did the task. Its summary: " + nonEmpty(sum, "(none)")
+		return "Guide's agent did the task. Its summary: " + nonEmpty(sum, "(none)")
 	case "failed":
-		return "Pinky's agent could not do the task. Its summary: " + nonEmpty(sum, "(none)")
+		return "Guide's agent could not do the task. Its summary: " + nonEmpty(sum, "(none)")
 	case "stopped":
-		return "The person stopped the task in Pinky. Do not start it again unless they ask you to."
+		return "The person stopped the task in Guide. Do not start it again unless they ask you to."
 	case "cancelled":
 		return "You cancelled the task."
 	case "steps", "time", "cost":
-		return "The task reached the limit the person set for Ask Pinky in Pinky's Settings › Agents, and ended with what it had done. " + sum
+		return "The task reached the limit the person set for Ask Guide in Guide's Settings › Agents, and ended with what it had done. " + sum
 	case "refused":
 		return "The model declined this task."
 	case "no_key":
-		return "Pinky has no API key for its model. Ask the person to add one in Pinky's Settings › Agents › Ask Pinky, or drive the phone with the phone_* tools yourself."
+		return "Guide has no API key for its model. Ask the person to add one in Guide's Settings › Agents › Ask Guide, or drive the phone with the phone_* tools yourself."
 	case "bad_key":
-		return "The model's API did not accept Pinky's key: " + nonEmpty(sum, "no reason given") + ". Ask the person to fix it in Pinky's Settings › Agents › Ask Pinky."
+		return "The model's API did not accept Guide's key: " + nonEmpty(sum, "no reason given") + ". Ask the person to fix it in Guide's Settings › Agents › Ask Guide."
 	}
 	return "The task failed: " + nonEmpty(sum, "no reason given") + "."
 }
@@ -551,13 +551,13 @@ func stepLine(st TaskStep) string {
 		case st.From != "":
 			return "your message: “" + st.Note + "”"
 		case st.Quoted == 0:
-			return "the person's message in Pinky: “" + st.Note + "”"
+			return "the person's message in Guide: “" + st.Note + "”"
 		case st.Note != "":
-			return "the person's message in Pinky, quoting Pinky's reply: “" + st.Note + "”"
+			return "the person's message in Guide, quoting Guide's reply: “" + st.Note + "”"
 		case st.Quoted == 1:
-			return "the person's message in Pinky: a quote of Pinky's reply, with no words of their own"
+			return "the person's message in Guide: a quote of Guide's reply, with no words of their own"
 		}
-		return fmt.Sprintf("the person's message in Pinky: %d quotes of Pinky's reply, with no words of their own", st.Quoted)
+		return fmt.Sprintf("the person's message in Guide: %d quotes of Guide's reply, with no words of their own", st.Quoted)
 	}
 	line := st.Tool + " " + st.Status
 	if st.Intent != "" {
@@ -571,7 +571,7 @@ func stepLine(st TaskStep) string {
 
 func (s *Server) taskList(ts []Task) *sdk.CallToolResult {
 	if len(ts) == 0 {
-		return &sdk.CallToolResult{Content: []sdk.Content{&sdk.TextContent{Text: "settled\nYou handed Pinky no tasks in the last day."}}}
+		return &sdk.CallToolResult{Content: []sdk.Content{&sdk.TextContent{Text: "settled\nYou handed Guide no tasks in the last day."}}}
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "settled · tasks: %d\n", len(ts))

@@ -295,7 +295,7 @@ func (s *Server) Handler() http.Handler {
 	ws := websocket.Server{Handshake: s.handshake, Handler: s.serveViewer}
 	mux.HandleFunc("GET "+WebSocketPath, func(w http.ResponseWriter, r *http.Request) {
 		if !s.enter() {
-			http.Error(w, "Too many browsers on Pinky's web mirror.", http.StatusServiceUnavailable)
+			http.Error(w, "Too many browsers on Guide's web mirror.", http.StatusServiceUnavailable)
 			return
 		}
 		defer s.leave()
@@ -308,11 +308,11 @@ func (s *Server) Handler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Tailscale-Funnel-Request") != "" {
 			// Tailscale Funnel: anyone on the internet.
-			http.Error(w, "Pinky's web mirror is not for Tailscale Funnel.", http.StatusForbidden)
+			http.Error(w, "Guide's web mirror is not for Tailscale Funnel.", http.StatusForbidden)
 			return
 		}
 		if !s.ownHost(r) {
-			http.Error(w, "Pinky's web mirror answers only at this computer's own names.", http.StatusForbidden)
+			http.Error(w, "Guide's web mirror answers only at this computer's own names.", http.StatusForbidden)
 			return
 		}
 		mux.ServeHTTP(w, r)

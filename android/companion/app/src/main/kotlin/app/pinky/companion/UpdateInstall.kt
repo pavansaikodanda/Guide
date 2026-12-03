@@ -52,7 +52,7 @@ object UpdateInstall {
                 install(app, u)
                 null
             } catch (e: Mismatch) {
-                Log.w(TAG, "the download is not Pinky's release: ${e.message}")
+                Log.w(TAG, "the download is not Guide's release: ${e.message}")
                 Failure.MISMATCH
             } catch (e: IOException) {
                 Log.w(TAG, "could not download the update", e)
@@ -90,7 +90,7 @@ object UpdateInstall {
 
     private fun install(context: Context, u: UpdateCheck.Update) {
         if (!UpdateRules.isReleaseApk(u.url) || !UpdateRules.isSha256(u.sha256) || !UpdateRules.sizeOk(u.size)) {
-            throw Mismatch("the feed's asset is not Pinky's release")
+            throw Mismatch("the feed's asset is not Guide's release")
         }
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {

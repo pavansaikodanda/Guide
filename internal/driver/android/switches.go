@@ -237,7 +237,7 @@ func (d *Device) consolePort() (int, error) {
 	if port, ok := emulatorPort(d.info.ID); ok {
 		return port, nil
 	}
-	return 0, fmt.Errorf("%w: only Android emulators can simulate a location; a phone needs a mock location app chosen in Developer options, which Pinky does not set up", driver.ErrUnsupported)
+	return 0, fmt.Errorf("%w: only Android emulators can simulate a location; a phone needs a mock location app chosen in Developer options, which Guide does not set up", driver.ErrUnsupported)
 }
 
 func emulatorPort(serial string) (int, bool) {

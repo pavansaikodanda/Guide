@@ -188,7 +188,7 @@ func TestDeviceCompanion(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer sub.Close()
-		text := "Pinky \u6d4b\u8bd5 \u2713"
+		text := "Guide \u6d4b\u8bd5 \u2713"
 		sent := time.Now()
 		shell(t, run, "am start -n "+app.Package+"/"+Release.Package+".MainActivity --es toast "+shellQuote(text))
 		for ev := range sub.C() {

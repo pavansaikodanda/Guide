@@ -15,8 +15,8 @@ import (
 // (driver.InputNoter). They name no text: the field may hold a one-time
 // code that the policy hides.
 const (
-	noteHidden = "The field hides its text, so Pinky could not check what was typed."
-	noteUnread = "Pinky could not read the field back to check the text; look at the screen to be sure."
+	noteHidden = "The field hides its text, so Guide could not check what was typed."
+	noteUnread = "Guide could not read the field back to check the text; look at the screen to be sure."
 )
 
 // How long the field may take to show text typed as keys or pasted, and
@@ -185,13 +185,13 @@ func notLanded(how string, refused error, composing bool) error {
 	b.WriteString("type: the text did not reach the field, which reads as it did before typing. ")
 	var ce *companion.Error
 	if errors.As(refused, &ce) {
-		fmt.Fprintf(&b, "Pinky's companion could not write it (%s), and typing it %s did not work either", ce.Message, how)
+		fmt.Fprintf(&b, "Guide's companion could not write it (%s), and typing it %s did not work either", ce.Message, how)
 	} else {
 		fmt.Fprintf(&b, "Typing it %s did not work", how)
 	}
 	if composing {
 		b.WriteString(": the keyboard composes what it is given")
 	}
-	b.WriteString(". Tap the field so it has focus and type again; if that fails too, this field does not take text from Pinky.")
+	b.WriteString(". Tap the field so it has focus and type again; if that fails too, this field does not take text from Guide.")
 	return errors.New(b.String())
 }

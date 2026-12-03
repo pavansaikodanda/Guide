@@ -29,7 +29,7 @@ func fakeBundle(t *testing.T, dir, name, id, version string) string {
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>` + id + `</string>
 <key>CFBundleShortVersionString</key><string>` + version + `</string>
-<key>CFBundleExecutable</key><string>Pinky</string>
+<key>CFBundleExecutable</key><string>Guide</string>
 </dict></plist>`
 	if err := os.WriteFile(filepath.Join(app, "Contents", "Info.plist"), []byte(plist), 0o644); err != nil {
 		t.Fatal(err)
@@ -89,7 +89,7 @@ func TestStageChecksTheBundle(t *testing.T) {
 		name, zip, want string
 	}{
 		{"another version", zipBundle(t, fakeBundle(t, t.TempDir(), "Pinky.app", BundleID, "2026.1107.1")), "version"},
-		{"another app", zipBundle(t, fakeBundle(t, t.TempDir(), "Pinky.app", "com.example.other", "2026.1107.2")), "not Pinky"},
+		{"another app", zipBundle(t, fakeBundle(t, t.TempDir(), "Pinky.app", "com.example.other", "2026.1107.2")), "not Guide"},
 		{"not a zip", writeFile(t, "not a zip"), "unpack"},
 	} {
 		if _, err := in.Stage(context.Background(), c.zip, r); err == nil || !strings.Contains(err.Error(), c.want) {
@@ -149,7 +149,7 @@ func TestSignatureOfARelease(t *testing.T) {
 	}
 	out, _ := exec.Command("/usr/bin/codesign", "-dvv", app).CombinedOutput()
 	if !strings.Contains(string(out), "TeamIdentifier="+TeamID) {
-		t.Skipf("%s is not signed by Pinky's team", app)
+		t.Skipf("%s is not signed by Guide's team", app)
 	}
 	if err := verifySignature(ctx, app, true); err != nil {
 		t.Errorf("a release does not pass: %v", err)
@@ -270,7 +270,7 @@ func TestSwap(t *testing.T) {
 	// Nothing changes while the old version runs.
 	time.Sleep(300 * time.Millisecond)
 	if installedVersion(t, installed) != "2026.1107.1" {
-		t.Fatal("swapped while Pinky still ran")
+		t.Fatal("swapped while Guide still ran")
 	}
 	running.Process.Kill()
 	running.Wait()

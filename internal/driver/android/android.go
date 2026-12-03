@@ -314,7 +314,7 @@ func (p *Provider) List(ctx context.Context) ([]driver.Info, error) {
 
 // unreadDetail is what List says of a connection over the network whose
 // phone did not answer when asked what it is.
-const unreadDetail = "The phone has not answered over the network yet; Pinky asks it again in a moment."
+const unreadDetail = "The phone has not answered over the network yet; Guide asks it again in a moment."
 
 // unread settles the connections over the network that did not tell which
 // phone they are: adb does not list them as online, or the phone did not

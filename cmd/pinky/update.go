@@ -56,7 +56,7 @@ func startedUpdate(u *update.Updater, log *slog.Logger) *update.Swapped {
 			why = "didn't start"
 		}
 		log.Warn("update: the new version was not installed; this is the old one again", "version", sw.To, "why", why, "running", version)
-		u.Failed(sw.To, fmt.Errorf("Pinky %s %s, so Pinky went back to %s", sw.To, why, version))
+		u.Failed(sw.To, fmt.Errorf("Guide %s %s, so Guide went back to %s", sw.To, why, version))
 	default:
 		log.Info("update: running the new version", "from", sw.From, "to", sw.To)
 	}
@@ -85,7 +85,7 @@ func daemonUpdates(ctx context.Context, u *update.Updater, log *slog.Logger) {
 			log.Debug("update check", "err", err)
 		case r != nil && r.Version != said:
 			said = r.Version
-			log.Info("update: a new version of Pinky is available: run `pinky update` after `pinky quit`, or update from the app",
+			log.Info("update: a new version of Guide is available: run `pinky update` after `pinky quit`, or update from the app",
 				"version", r.Version, "running", version, "how", howToUpdate(u.Where()))
 		}
 	}
@@ -153,16 +153,16 @@ func runUpdate(args []string) error {
 		return err
 	}
 	if r == nil {
-		fmt.Printf("Pinky %s is up to date.\n", version)
+		fmt.Printf("Guide %s is up to date.\n", version)
 		return nil
 	}
-	fmt.Printf("Pinky %s is available (this is %s).\n", r.Version, version)
+	fmt.Printf("Guide %s is available (this is %s).\n", r.Version, version)
 	if *checkOnly {
 		return nil
 	}
 	loc := u.Where()
 	if loc.Method == update.MethodManager {
-		return fmt.Errorf("%s installed Pinky; update it with: %s", loc.Manager, loc.Command)
+		return fmt.Errorf("%s installed Guide; update it with: %s", loc.Manager, loc.Command)
 	}
 	if loc.Method == update.MethodSelf && loc.Setup {
 		// This command runs from the Pinky.exe that the installer
@@ -173,7 +173,7 @@ func runUpdate(args []string) error {
 	}
 	if ctl, err := api.DialControl(dirs); err == nil {
 		ctl.Close()
-		return errors.New("Pinky is running: it installs updates itself (Settings › Advanced), or quit it first with `pinky quit`")
+		return errors.New("Guide is running: it installs updates itself (Settings › Advanced), or quit it first with `pinky quit`")
 	}
 	last := time.Time{}
 	p, err := u.Prepare(ctx, *r, func(done, total int64) {
@@ -188,7 +188,7 @@ func runUpdate(args []string) error {
 	}
 	if p.Staged == nil {
 		if p.Method == update.MethodInstaller {
-			fmt.Printf("Downloaded the installer to %s; run it to update Pinky.\n", p.File)
+			fmt.Printf("Downloaded the installer to %s; run it to update Guide.\n", p.File)
 		} else {
 			fmt.Printf("Downloaded %s. %s\n", p.File, loc.Problem)
 		}
@@ -206,7 +206,7 @@ func runUpdate(args []string) error {
 		p.Staged.Discard()
 		var running *api.RunningError
 		if errors.As(err, &running) {
-			return errors.New("Pinky started while the update downloaded; it installs updates itself, or quit it and run pinky update again")
+			return errors.New("Guide started while the update downloaded; it installs updates itself, or quit it and run pinky update again")
 		}
 		return err
 	}
@@ -215,6 +215,6 @@ func runUpdate(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Installed Pinky %s at %s.\n", r.Version, loc.App)
+	fmt.Printf("Installed Guide %s at %s.\n", r.Version, loc.App)
 	return nil
 }

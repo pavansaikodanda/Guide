@@ -541,10 +541,10 @@ func TestWiFiLostPhone(t *testing.T) {
 	if err := g2.RestartDeviceService(context.Background(), "nobody", ""); !errors.Is(err, ErrUnknownDevice) {
 		t.Fatalf("restart for an unknown phone: %v", err)
 	}
-	if err := g2.RestartDeviceService(context.Background(), "iphone", "Pinky restarts the device service."); err != nil {
+	if err := g2.RestartDeviceService(context.Background(), "iphone", "Guide restarts the device service."); err != nil {
 		t.Fatal(err)
 	}
-	if p2.restarts.Load() != 1 || p2.reason.Load() != "Pinky restarts the device service." {
+	if p2.restarts.Load() != 1 || p2.reason.Load() != "Guide restarts the device service." {
 		t.Fatalf("restarts %d, reason %v", p2.restarts.Load(), p2.reason.Load())
 	}
 	waitFor(t, "the iPhone back", func() bool { v, _ := viewOf(g2, "iphone"); return v.Status == DeviceIdle })

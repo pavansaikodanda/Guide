@@ -47,7 +47,7 @@ func TestAgentScreenLeavesOutOwnOverlays(t *testing.T) {
 	bare := agentScreen(settings(), pkg)
 	with := agentScreen(settings(card, pill), pkg)
 	if !slices.Equal(labels(with), labels(bare)) || !slices.Contains(labels(with), "Colors") {
-		t.Fatalf("with Pinky's card the agent reads %q, without it %q", labels(with), labels(bare))
+		t.Fatalf("with Guide's card the agent reads %q, without it %q", labels(with), labels(bare))
 	}
 	for _, r := range []screen.Rect{{X: 31, Y: 1847, W: 1017, H: 459}, {X: 186, Y: 149, W: 708, H: 121}} {
 		if !slices.Contains(with.Covered, r) {
@@ -68,7 +68,7 @@ func TestAgentScreenLeavesOutOwnOverlays(t *testing.T) {
 
 func TestOwnUIRefusalIsNotDone(t *testing.T) {
 	d := &Device{app: companion.Release}
-	err := d.wrap(&companion.Error{Code: "own_ui", Message: "Pinky's own controls"})
+	err := d.wrap(&companion.Error{Code: "own_ui", Message: "Guide's own controls"})
 	if !errors.Is(err, ErrOwnUI) || !errors.Is(err, driver.ErrUnsupported) {
 		t.Fatalf("own_ui became %v; want ErrOwnUI, which the gateway reports as not done", err)
 	}

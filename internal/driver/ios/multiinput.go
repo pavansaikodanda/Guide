@@ -131,9 +131,9 @@ type unseenError struct {
 
 func (e *unseenError) Error() string {
 	if e.moved == 0 {
-		return fmt.Sprintf("the screen did not change after the last %d touches on the display in use (%s, streamed as display %d). On a phone with two screens Pinky's touches may reach only one of them (on iPhone Duo, the outer display): fold the phone to use the outer display, or call phone_handoff", e.still, e.display, e.stream)
+		return fmt.Sprintf("the screen did not change after the last %d touches on the display in use (%s, streamed as display %d). On a phone with two screens Guide's touches may reach only one of them (on iPhone Duo, the outer display): fold the phone to use the outer display, or call phone_handoff", e.still, e.display, e.stream)
 	}
-	return fmt.Sprintf("the screen did not change after the last %d touches on the display in use (%s, streamed as display %d), though earlier ones there did. They may have missed, or the phone may have stopped taking Pinky's touches: observe the screen before touching it again, and call phone_handoff if touches keep changing nothing", e.still, e.display, e.stream)
+	return fmt.Sprintf("the screen did not change after the last %d touches on the display in use (%s, streamed as display %d), though earlier ones there did. They may have missed, or the phone may have stopped taking Guide's touches: observe the screen before touching it again, and call phone_handoff if touches keep changing nothing", e.still, e.display, e.stream)
 }
 
 // inputUnseen returns an error when the last stillLimit inputs on the
@@ -286,15 +286,15 @@ func (d *Device) homeMulti(ctx context.Context) error {
 // which nothing was done, so it is not wrapped.
 func homeSwipeOutcome(why string, swipeErr error, swiped bool) (note string, err error) {
 	if errors.Is(swipeErr, turnUnknownError{}) {
-		return "", fmt.Errorf("home: %s, and Pinky sent no swipe up from the bottom edge instead: %v", why, swipeErr)
+		return "", fmt.Errorf("home: %s, and Guide sent no swipe up from the bottom edge instead: %v", why, swipeErr)
 	}
 	if swipeErr != nil {
 		return "", fmt.Errorf("home: %s; then the swipe up from the bottom edge: %w", why, swipeErr)
 	}
 	if !swiped {
-		return "", fmt.Errorf("home: %s, and not after a swipe up from the bottom edge either, so the phone may have taken neither (if the home screen showed already, there was nothing to change). On a phone with two screens, Pinky's input may reach only one of them: observe the screen, and if an app still shows, call phone_handoff", why)
+		return "", fmt.Errorf("home: %s, and not after a swipe up from the bottom edge either, so the phone may have taken neither (if the home screen showed already, there was nothing to change). On a phone with two screens, Guide's input may reach only one of them: observe the screen, and if an app still shows, call phone_handoff", why)
 	}
-	return fmt.Sprintf("Home: %s, so Pinky swiped up from the bottom edge instead and the screen changed. Check that the home screen shows.", why), nil
+	return fmt.Sprintf("Home: %s, so Guide swiped up from the bottom edge instead and the screen changed. Check that the home screen shows.", why), nil
 }
 
 // waitMoved waits up to limit for the picture of m to change after t.

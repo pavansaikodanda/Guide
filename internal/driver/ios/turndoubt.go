@@ -261,10 +261,10 @@ type turnUnknownError struct{}
 
 func (turnUnknownError) Error() string {
 	return "the iPhone describes its screen a quarter turn off from the app in front (one portrait, the other landscape), " +
-		"so Pinky cannot tell where a touch would land and sent none. Taps, swipes, drags and back stay refused until the two agree; " +
+		"so Guide cannot tell where a touch would land and sent none. Taps, swipes, drags and back stay refused until the two agree; " +
 		"typing into the field that has focus, the other keys and opening apps still work. " +
 		"Ask the person to hold the iPhone upright, then observe again; if that does not help, " +
-		"they can report it with Help › Send Feedback… in Pinky"
+		"they can report it with Help › Send Feedback… in Guide"
 }
 
 func (turnUnknownError) Is(target error) bool { return target == driver.ErrUnsupported }

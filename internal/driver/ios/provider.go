@@ -725,10 +725,10 @@ func (p *Provider) runner(e goios.DeviceEntry) (string, error) {
 // Sentences for a chosen connection the phone cannot use, and for the
 // passcode the phone asks for before the helper can control it.
 const (
-	coreDeviceTooOld = "Connecting without Pinky on the iPhone needs iOS 27 or later; this iPhone runs iOS %s. Choose Automatic or Pinky on the iPhone in Settings > Phones."
-	wdaMissing       = "Pinky is not installed on this iPhone. Install it once on a Mac with Xcode, with Install Pinky on the iPhone in Pinky's window or pinkyctl helper install (docs/notes/ios.md, \"Installing Pinky on the iPhone\"), or choose another connection in Settings > Phones."
-	automationAsk    = "Enter the passcode on the iPhone: iOS asks for it now and then before Pinky on the iPhone can control the phone."
-	automationMissed = "The iPhone asked for its passcode to let Pinky on the iPhone control it. If it still asks, enter the passcode there. Pinky tries again in a few minutes, or at once when you reconnect the iPhone or choose its connection again in Settings > Phones."
+	coreDeviceTooOld = "Connecting without Guide on the iPhone needs iOS 27 or later; this iPhone runs iOS %s. Choose Automatic or Guide on the iPhone in Settings > Phones."
+	wdaMissing       = "Guide is not installed on this iPhone. Install it once on a Mac with Xcode, with Install Guide on the iPhone in Guide's window or pinkyctl helper install (docs/notes/ios.md, \"Installing Guide on the iPhone\"), or choose another connection in Settings > Phones."
+	automationAsk    = "Enter the passcode on the iPhone: iOS asks for it now and then before Guide on the iPhone can control the phone."
+	automationMissed = "The iPhone asked for its passcode to let Guide on the iPhone control it. If it still asks, enter the passcode there. Guide tries again in a few minutes, or at once when you reconnect the iPhone or choose its connection again in Settings > Phones."
 )
 
 // coreDeviceTooOldState fills in a phone the person chose to connect
@@ -797,7 +797,7 @@ func (p *Provider) Connections(ctx context.Context, id string) driver.Connection
 	e, err := p.entryFor(id)
 	if err == nil && e.Properties.ConnectionType == "Network" && (!p.listedOverWiFi(id) || !p.usesOverWiFi(id)) {
 		// Not the person's yet, or Wi-Fi is off: nothing is asked of it.
-		err = errors.New("the iPhone is not connected by cable, and Pinky does not use it over Wi-Fi")
+		err = errors.New("the iPhone is not connected by cable, and Guide does not use it over Wi-Fi")
 	}
 	if err != nil {
 		offline(&cd, err)
@@ -914,7 +914,7 @@ func (p *Provider) Open(ctx context.Context, id string) (driver.Device, error) {
 	if entry.Properties.ConnectionType == "Network" {
 		switch {
 		case !p.listedOverWiFi(id):
-			return nil, fmt.Errorf("%s is reachable only over Wi-Fi, which Pinky does not use for it: %w", id, driver.ErrNotFound)
+			return nil, fmt.Errorf("%s is reachable only over Wi-Fi, which Guide does not use for it: %w", id, driver.ErrNotFound)
 		case !p.usesOverWiFi(id):
 			return nil, fmt.Errorf("%s was found on Wi-Fi, and the person has not chosen to use it", id)
 		}

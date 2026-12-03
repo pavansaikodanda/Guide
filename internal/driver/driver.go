@@ -1594,9 +1594,9 @@ type BusyError struct {
 }
 
 func (e *BusyError) Error() string {
-	who := "Pinky on another computer is using the phone"
+	who := "Guide on another computer is using the phone"
 	if e.By == "phone" {
-		who = "Pinky on the phone is running a task"
+		who = "Guide on the phone is running a task"
 	}
 	if e.Task != "" {
 		who += fmt.Sprintf(" (%q)", e.Task)

@@ -39,7 +39,7 @@ func (c *Client) VersionLine() string {
 		version = c.opt.Version
 	}
 	sys := System()
-	return strings.TrimSpace(fmt.Sprintf("Pinky %s · %s %s · %s", version, OSName(sys.OS), sys.OSVersion, sys.Arch))
+	return strings.TrimSpace(fmt.Sprintf("Guide %s · %s %s · %s", version, OSName(sys.OS), sys.OSVersion, sys.Arch))
 }
 
 // IssueURL returns the address of a new GitHub issue with the feedback

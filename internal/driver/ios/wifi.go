@@ -314,8 +314,8 @@ func (p *Provider) heldAsleep(listed map[string]bool) []driver.Info {
 
 // Sentences for a phone over Wi-Fi.
 const (
-	lockedWiFiDetail = "Unlock the iPhone: it is on Wi-Fi, where Pinky connects to it only once it is unlocked, so as not to wake its screen."
-	foundDetail      = "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and Pinky has not used it. Pinky leaves it alone until you choose Use in Pinky."
+	lockedWiFiDetail = "Unlock the iPhone: it is on Wi-Fi, where Guide connects to it only once it is unlocked, so as not to wake its screen."
+	foundDetail      = "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and Guide has not used it. Guide leaves it alone until you choose Use in Guide."
 	trustWiFiDetail  = "This computer cannot read the iPhone over Wi-Fi: it no longer trusts this computer. Plug it in with a cable, unlock it and tap Trust; it asks only on a cable."
 )
 
@@ -373,7 +373,7 @@ func (p *Provider) foundInfo(ctx context.Context, e goios.DeviceEntry) (driver.I
 		// Nothing to show; asked again after recheckOffline.
 		p.logger().Debug("iphone: a phone found on Wi-Fi does not answer", "device", id, "err", err)
 	case !ok || f.info.Name == "":
-		p.logger().Info("iphone: found a phone on Wi-Fi that Pinky has not used; waiting for the person", "device", id, "name", info.Name, "model", info.Model)
+		p.logger().Info("iphone: found a phone on Wi-Fi that Guide has not used; waiting for the person", "device", id, "name", info.Name, "model", info.Model)
 	}
 	p.mu.Lock()
 	if p.wifi.found == nil {

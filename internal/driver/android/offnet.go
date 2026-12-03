@@ -119,13 +119,13 @@ func (p *Provider) serverOffNetwork(ctx context.Context, addr string) bool {
 		p.server.restarted(time.Now(), own, false, nil)
 		p.server.cutOff(addr)
 		if own {
-			p.cfg.infof("android: the adb server Pinky started cannot reach %s on the local network, which Pinky reaches, and stopping it failed: %v", addr, err)
+			p.cfg.infof("android: the adb server Guide started cannot reach %s on the local network, which Guide reaches, and stopping it failed: %v", addr, err)
 		} else {
-			p.cfg.infof("android: the adb server cannot reach %s on the local network, which Pinky reaches; another program started it, so Pinky leaves it running", addr)
+			p.cfg.infof("android: the adb server cannot reach %s on the local network, which Guide reaches; another program started it, so Guide leaves it running", addr)
 		}
 		return false
 	}
-	p.cfg.infof("android: the adb server Pinky started could not reach %s on the local network, which Pinky reaches (it lost Local Network access); Pinky stopped it (SIGTERM) and starts another", addr)
+	p.cfg.infof("android: the adb server Guide started could not reach %s on the local network, which Guide reaches (it lost Local Network access); Guide stopped it (SIGTERM) and starts another", addr)
 	serr := p.cfg.StartServer(ctx)
 	p.server.restarted(time.Now(), true, true, serr)
 	if serr != nil {
@@ -157,7 +157,7 @@ func (p *Provider) afterRestart(ctx context.Context, addr string, try func() err
 	}
 	if cut {
 		p.server.cutOff(addr)
-		p.cfg.infof("android: the adb server cannot reach %s on the local network either after Pinky restarted it", addr)
+		p.cfg.infof("android: the adb server cannot reach %s on the local network either after Guide restarted it", addr)
 		return noNetwork(addr, err)
 	}
 	return err

@@ -614,7 +614,7 @@ func setJSONMember(src []byte, path []string, key string, value any) ([]byte, er
 		return nil, errors.New("the change did not read back")
 	}
 	if !reflect.DeepEqual(without(after, path, key, before), without(before, path, key, before)) {
-		return nil, errors.New("the change would alter more than Pinky's entry")
+		return nil, errors.New("the change would alter more than Guide's entry")
 	}
 	return out, nil
 }
@@ -746,7 +746,7 @@ func deleteJSONMember(src []byte, path []string, key string) (out []byte, change
 		return nil, false, errors.New("the entry is still there")
 	}
 	if !reflect.DeepEqual(after, without(before, path, key, before)) {
-		return nil, false, errors.New("the change would alter more than Pinky's entry")
+		return nil, false, errors.New("the change would alter more than Guide's entry")
 	}
 	return out, true, nil
 }

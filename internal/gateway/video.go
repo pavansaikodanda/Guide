@@ -498,7 +498,7 @@ func (v *taskVideo) write(vp vpacket, codec driver.Codec) {
 		}
 		var perr *fs.PathError
 		if chosen && errors.As(err, &perr) {
-			g.log.Warn("screen recording: the recordings folder cannot be written; recording in Pinky's folder", "task", v.t.id, "err", err)
+			g.log.Warn("screen recording: the recordings folder cannot be written; recording in Guide's folder", "task", v.t.id, "err", err)
 			v.w, err = recording.Create(hist, codec)
 		}
 		if err != nil {

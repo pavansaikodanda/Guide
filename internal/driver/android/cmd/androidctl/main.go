@@ -123,9 +123,9 @@ commands:
   wake                            turn the screen on (KEYCODE_WAKEUP)
   unlock                          enter the PIN from $ANDROIDCTL_PIN, or the
                                   first line of stdin, on the lock screen
-  files                           list the phone's Pinky folder (/sdcard/Pinky)
-  pull PATH FILE                  copy PATH from the Pinky folder to FILE
-  push FILE PATH                  copy FILE to PATH in the Pinky folder
+  files                           list the phone's Guide folder (/sdcard/Pinky)
+  pull PATH FILE                  copy PATH from the Guide folder to FILE
+  push FILE PATH                  copy FILE to PATH in the Guide folder
   stream [-seconds N] [-max-size N] [-out FILE.h264]
                                   video statistics, optionally saving the stream
   settle [-max MS]                time until the screen stops changing
@@ -140,7 +140,7 @@ commands:
 
 Wi-Fi (no phone needed; the adb server is $ADB_SERVER_SOCKET's):
   wifi-search [-seconds N]        search the network for wireless debugging
-                                  services, as Pinky does itself
+                                  services, as Guide does itself
   pair-qr FILE.png                pair by QR code: write it to FILE.png, wait
                                   for the phone and print the progress
   pair-code ADDR CODE             pair with the address and six-digit code of

@@ -14,7 +14,7 @@ import (
 const connectWait = 5 * time.Second
 
 // errNoService: the subscription the claims go over is not open.
-var errNoService = errors.New("local: Pinky's accessibility service does not answer")
+var errNoService = errors.New("local: Guide's accessibility service does not answer")
 
 // Claims holds Pinky on the phone's claim on the phone and follows who
 // holds it (docs/notes/companion-protocol.md, "claim"): the core claims the

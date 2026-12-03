@@ -426,7 +426,7 @@ func TestUpdateCompanionReplacesTheOldPublicKey(t *testing.T) {
 	if companion.SignerName(cert) != companion.OldPublicSigner {
 		t.Fatal("the test certificate is not the old public one")
 	}
-	release := []byte("Pinky's release certificate")
+	release := []byte("Guide's release certificate")
 	newSigner := companion.SignerName(release)
 	apk := companiontest.APK(t, companion.Release.Package, "2026.1108.9", 480, release)
 

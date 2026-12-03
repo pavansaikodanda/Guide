@@ -38,7 +38,7 @@ func TestEmulatorBackgroundColdLaunch(t *testing.T) {
 	if err := g.SetBackground(id, true); err != nil {
 		t.Fatal(err)
 	}
-	s := g.OpenSession(AgentInfo{Name: "Pinky emulator test"})
+	s := g.OpenSession(AgentInfo{Name: "Guide emulator test"})
 	defer s.Close()
 	if res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: "Cold launches"}); res.IsError() {
 		t.Fatalf("connect: %+v", res)

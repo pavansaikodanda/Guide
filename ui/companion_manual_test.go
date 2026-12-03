@@ -72,12 +72,12 @@ func TestCompanionManual(t *testing.T) {
 func TestCompanionInstallOnAPhoneThatIgnoresTheChange(t *testing.T) {
 	ta := newTestApp(t, fakeapi.Companion)
 	ta.api.SetInstallError("pixel-9", &driver.CompanionStartError{Reason: driver.CompanionStartSettingIgnored,
-		Detail: "the phone took the change to enabled_accessibility_services without an error but did not keep Pinky's entry in it"})
+		Detail: "the phone took the change to enabled_accessibility_services without an error but did not keep Guide's entry in it"})
 	ta.sync()
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the card", func() bool { tt.Frame(); return ta.comp.state["pixel-9"] == driver.CompanionMissing })
 	tt.Frame()
-	if err := tt.Click("Install Pinky on Pixel 9"); err != nil {
+	if err := tt.Click("Install Guide on Pixel 9"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the install to fail", func() bool { tt.Frame(); return ta.comp.err["pixel-9"] != "" })

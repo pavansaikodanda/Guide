@@ -41,7 +41,7 @@ func (s *manualStore) loadLocked() {
 	b, err := os.ReadFile(s.path)
 	if err != nil {
 		if !errors.Is(err, os.ErrNotExist) {
-			s.logf("android: reading the phones that ignore Pinky's change to their accessibility settings: %v", err)
+			s.logf("android: reading the phones that ignore Guide's change to their accessibility settings: %v", err)
 		}
 		return
 	}
@@ -86,7 +86,7 @@ func (s *manualStore) set(id string, manual bool) {
 		return
 	}
 	if err := s.saveLocked(); err != nil {
-		s.logf("android: saving the phones that ignore Pinky's change to their accessibility settings: %v", err)
+		s.logf("android: saving the phones that ignore Guide's change to their accessibility settings: %v", err)
 	}
 }
 

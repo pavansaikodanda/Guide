@@ -76,11 +76,11 @@ func (a *AXDevice) Checkup(ctx context.Context) (driver.Checkup, error) {
 		func(ctx context.Context) driver.Check { return checkScreenshot(ctx, a.Screenshot) },
 		func(context.Context) driver.Check {
 			return driver.Check{ID: driver.CheckHelper, Status: driver.CheckFail, Fix: driver.FixInstallHelper,
-				Detail: "below iOS 27 an iPhone takes taps and typing only through Pinky on the iPhone, which is not installed"}
+				Detail: "below iOS 27 an iPhone takes taps and typing only through Guide on the iPhone, which is not installed"}
 		},
 		func(context.Context) driver.Check {
 			return driver.Check{ID: driver.CheckInput, Status: driver.CheckFail, Fix: driver.FixInstallHelper,
-				Detail: "without Pinky on the iPhone this iPhone takes no taps, swipes or typing"}
+				Detail: "without Guide on the iPhone this iPhone takes no taps, swipes or typing"}
 		},
 	)
 }
@@ -147,7 +147,7 @@ func checkImage(ctx context.Context, l *link, ownDir string, coreDevice bool) dr
 		return c
 	}
 	c.Status = driver.CheckPass
-	c.Detail = fmt.Sprintf("%s; should it go missing, Pinky mounts %s again (%s)", mounted, imageName(img), img.Dir)
+	c.Detail = fmt.Sprintf("%s; should it go missing, Guide mounts %s again (%s)", mounted, imageName(img), img.Dir)
 	return c
 }
 
@@ -191,7 +191,7 @@ func mountedImage(ctx context.Context, l *link) string {
 // imageName names a developer disk image for people: where it came from
 // and its build.
 func imageName(img diskImage) string {
-	from := map[string]string{sourceXcode: "Xcode's image", sourcePinky: "the image in Pinky's folder",
+	from := map[string]string{sourceXcode: "Xcode's image", sourcePinky: "the image in Guide's folder",
 		sourceEnv: "the image PINKY_DDI names", sourceMirror: "the image downloaded from " + mirrorName}[img.Source]
 	if from == "" {
 		from = "the image"
@@ -274,10 +274,10 @@ func (d *WDADevice) checkHelper(ctx context.Context) driver.Check {
 	case !now.Before(exp):
 		// It runs until it stops; iOS will not start it again.
 		c.Status, c.Fix = driver.CheckWarn, driver.FixInstallHelper
-		c.Detail += "; but its provisioning profile ran out on " + helperDate(exp) + ", so iOS will not start it again: install it again on a Mac with Xcode, from Pinky's window or with pinkyctl helper install"
+		c.Detail += "; but its provisioning profile ran out on " + helperDate(exp) + ", so iOS will not start it again: install it again on a Mac with Xcode, from Guide's window or with pinkyctl helper install"
 	case exp.Sub(now) <= driver.HelperReminder:
 		c.Status, c.Fix = driver.CheckWarn, driver.FixInstallHelper
-		c.Detail += "; its provisioning profile runs out on " + helperDate(exp) + ": install it again before then on a Mac with Xcode, from Pinky's window or with pinkyctl helper install"
+		c.Detail += "; its provisioning profile runs out on " + helperDate(exp) + ": install it again before then on a Mac with Xcode, from Guide's window or with pinkyctl helper install"
 	default:
 		c.Detail += "; its provisioning profile runs out on " + helperDate(exp)
 	}

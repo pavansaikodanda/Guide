@@ -64,8 +64,8 @@ func quitByPerson(dirs api.Dirs) bool {
 
 // errPersonQuit is why `pinky mcp` and `pinky task` do not start Pinky:
 // the person quit it. Agents read it, so it stays English.
-var errPersonQuit = errors.New("Pinky is not running: the person quit it, and agents do not start it again until " +
-	"the person opens Pinky. Ask them to open Pinky, then try again")
+var errPersonQuit = errors.New("Guide is not running: the person quit it, and agents do not start it again until " +
+	"the person opens Guide. Ask them to open Guide, then try again")
 
 // appStarted removes the marker when the person opened the app, that is
 // when it starts without --background. Pinky has no login item of its own;
@@ -158,5 +158,5 @@ func afterQuit(dirs api.Dirs, q *quitIntent, restarting, fake bool, runErr error
 		log.Warn("mark the quit", "err", err)
 		return
 	}
-	log.Info("the person quit Pinky: agents do not start it again until it is opened")
+	log.Info("the person quit Guide: agents do not start it again until it is opened")
 }

@@ -177,7 +177,7 @@ func PinkyStart(js *C.char) *C.char {
 	}
 	core = k
 	if id == nil {
-		core.Disconnected(driver.StateNeedsSetup, onphone.ReasonNotPaired, "Pinky is not paired with this iPhone yet.")
+		core.Disconnected(driver.StateNeedsSetup, onphone.ReasonNotPaired, "Guide is not paired with this iPhone yet.")
 	} else {
 		linked = true
 		go connectLoop(*id)
@@ -203,7 +203,7 @@ func current() *onphone.Core {
 func PinkyCall(js *C.char) *C.char {
 	k := current()
 	if k == nil {
-		return fail(errors.New("Pinky's core is not running"))
+		return fail(errors.New("Guide's core is not running"))
 	}
 	return C.CString(string(k.Call([]byte(C.GoString(js)))))
 }

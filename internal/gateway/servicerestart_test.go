@@ -138,8 +138,8 @@ func TestQuietRestartForAgent(t *testing.T) {
 	if p.quiet.Load() != 1 || p.restarts.Load() != 0 {
 		t.Fatalf("%d quiet restarts, %d with a password", p.quiet.Load(), p.restarts.Load())
 	}
-	if !strings.Contains(res.Message, "had lost DIYgod's iPhone on Wi-Fi, so Pinky restarted it without a password") {
-		t.Errorf("the result does not say Pinky restarted the service: %s", res.Message)
+	if !strings.Contains(res.Message, "had lost DIYgod's iPhone on Wi-Fi, so Guide restarted it without a password") {
+		t.Errorf("the result does not say Guide restarted the service: %s", res.Message)
 	}
 
 	// Lost again a minute later: no second restart so soon.
@@ -150,7 +150,7 @@ func TestQuietRestartForAgent(t *testing.T) {
 	if p.quiet.Load() != 1 {
 		t.Fatalf("restarted again within %v: %d restarts", quietRestartEvery, p.quiet.Load())
 	}
-	if obs.Status != StatusNeedsSetup || !strings.Contains(obs.Message, "Pinky restarted the device service without a password") ||
+	if obs.Status != StatusNeedsSetup || !strings.Contains(obs.Message, "Guide restarted the device service without a password") ||
 		!strings.Contains(obs.Message, "phone_release") {
 		t.Fatalf("observing the lost phone: %+v", obs)
 	}
@@ -169,7 +169,7 @@ func TestQuietRestartForAgent(t *testing.T) {
 		return v.Status != DeviceNeedsSetup && v.StatusLine != "Lost on Wi-Fi"
 	})
 	obs = s.Observe(context.Background(), ObserveRequest{})
-	if obs.IsError() || !strings.Contains(obs.Message, "Pinky restarted it without a password") {
+	if obs.IsError() || !strings.Contains(obs.Message, "Guide restarted it without a password") {
 		t.Fatalf("observing after the restart: %+v", obs)
 	}
 }
@@ -192,7 +192,7 @@ func TestQuietRestartWaitsForActions(t *testing.T) {
 	if p.quiet.Load() != 0 || res.Status != StatusNeedsSetup {
 		t.Fatalf("restarted while another phone acted: %d restarts, %+v", p.quiet.Load(), res)
 	}
-	if !strings.Contains(res.Message, "Pinky does so by itself once no iPhone or iPad on this computer is in the middle of an action") {
+	if !strings.Contains(res.Message, "Guide does so by itself once no iPhone or iPad on this computer is in the middle of an action") {
 		t.Errorf("the message: %s", res.Message)
 	}
 

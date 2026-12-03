@@ -47,7 +47,7 @@ func TestPackagedADB(t *testing.T) {
 	}
 	t.Logf("%s is adb %s, run from %s", path, tool.Version, tool.Path)
 	if !strings.HasSuffix(tool.Version, "-pinky") {
-		t.Errorf("version %q is not Pinky's own build", tool.Version)
+		t.Errorf("version %q is not Guide's own build", tool.Version)
 	}
 	start := time.Now()
 	if err := spawnServer(ctx, tool.Path, ServerOptions{}); err != nil {

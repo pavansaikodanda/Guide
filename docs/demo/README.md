@@ -22,7 +22,7 @@ What it shows, in order:
 8. The OTP, vehicle, plate and driver, shown and read in Telugu.
 9. Bank, UPI and wallet apps blocked, and a Pay button refused.
 
-The on-screen labels still say "Pinky asks", as the app does today.
+The cards say "Guide asks", as the app does.
 
 ## Fonts
 

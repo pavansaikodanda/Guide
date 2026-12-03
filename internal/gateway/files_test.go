@@ -85,7 +85,7 @@ func TestPhoneFilesListAndPull(t *testing.T) {
 			texts = append(texts, st.Text)
 		}
 	}
-	if len(texts) < 2 || texts[0] != "Listed the phone's Pinky folder (2 files)" || texts[1] != "Copied 1 file from the phone: notes/todo.txt" {
+	if len(texts) < 2 || texts[0] != "Listed the phone's Guide folder (2 files)" || texts[1] != "Copied 1 file from the phone: notes/todo.txt" {
 		t.Fatalf("steps %q", texts)
 	}
 }
@@ -250,11 +250,11 @@ func TestPhoneFilesWithoutPinkyFolder(t *testing.T) {
 	g := newIPhoneGateway(t)
 	s, _ := connect(t, g, "Files")
 	res := s.Files(ctx, FilesRequest{})
-	if res.Status != StatusSettled || len(res.Files) != 0 || !strings.Contains(res.Message, "iPhone 17 has no Pinky folder") {
+	if res.Status != StatusSettled || len(res.Files) != 0 || !strings.Contains(res.Message, "iPhone 17 has no Guide folder") {
 		t.Fatalf("list: %+v", res)
 	}
 	for _, action := range []string{"pull", "push"} {
-		if res := s.Files(ctx, FilesRequest{Action: action, Paths: []string{"a.txt"}}); res.Error != ErrUnsupported || !strings.Contains(res.Message, "no Pinky folder") {
+		if res := s.Files(ctx, FilesRequest{Action: action, Paths: []string{"a.txt"}}); res.Error != ErrUnsupported || !strings.Contains(res.Message, "no Guide folder") {
 			t.Fatalf("%s: %+v", action, res)
 		}
 	}

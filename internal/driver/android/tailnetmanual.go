@@ -45,7 +45,7 @@ func (p *Provider) SetAwayAt(ctx context.Context, id, addr string) (driver.Away,
 	}
 	if p.ids == nil {
 		// No marks to tell this phone from another at the address.
-		return driver.Away{}, fmt.Errorf("android: entering a tailnet address needs Pinky's phone checks: %w", driver.ErrUnsupported)
+		return driver.Away{}, fmt.Errorf("android: entering a tailnet address needs Guide's phone checks: %w", driver.ErrUnsupported)
 	}
 	entries, err := p.devices(ctx)
 	if err != nil {
@@ -223,7 +223,7 @@ func (p *Provider) markNear(ctx context.Context, e adb.DeviceEntry, id string) e
 		return err
 	}
 	if v != idSame {
-		return fmt.Errorf("android: %s at %s is not checked as the phone Pinky set up; plug it in, or say it is yours: %w", id, e.Serial, driver.ErrNotThePhone)
+		return fmt.Errorf("android: %s at %s is not checked as the phone Guide set up; plug it in, or say it is yours: %w", id, e.Serial, driver.ErrNotThePhone)
 	}
 	return nil
 }
@@ -247,11 +247,11 @@ func (p *Provider) sameAs(ctx context.Context, serial string, info driver.Info, 
 	}
 	mark, _, err := p.ids.readMark(ctx, serial, markDir+markName+host)
 	if err != nil {
-		return fmt.Errorf("android: reading Pinky's mark at %s: %w", serial, wrapErr(err))
+		return fmt.Errorf("android: reading Guide's mark at %s: %w", serial, wrapErr(err))
 	}
 	if !rec.matches(mark) {
-		p.cfg.logf("android: %s at %s lacks the mark Pinky left on that phone: not set up there", id, serial)
-		return fmt.Errorf("android: %s lacks the mark Pinky left on %s: %w", serial, id, driver.ErrNotThePhone)
+		p.cfg.logf("android: %s at %s lacks the mark Guide left on that phone: not set up there", id, serial)
+		return fmt.Errorf("android: %s lacks the mark Guide left on %s: %w", serial, id, driver.ErrNotThePhone)
 	}
 	return nil
 }

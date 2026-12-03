@@ -127,7 +127,7 @@ func verdict(c passwordCheck) (ok bool, step string, err error) {
 		if wrong {
 			return false, step, nil
 		}
-		err := fmt.Errorf("secret: Windows refused the empty password (%w), and Pinky could not confirm that the Windows account it runs as has no password: %s", c.Logon, why)
+		err := fmt.Errorf("secret: Windows refused the empty password (%w), and Guide could not confirm that the Windows account it runs as has no password: %s", c.Logon, why)
 		if also != nil {
 			err = fmt.Errorf("%w: %w", err, also)
 		}

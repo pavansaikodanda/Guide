@@ -165,7 +165,7 @@ func APKVersion(apk string) (App, Version, error) {
 		}
 		app, ok := AppFor(v.Package)
 		if !ok || v.VersionCode <= 0 {
-			return App{}, Version{}, fmt.Errorf("%s in %s names %q version %d, not Pinky's companion", versionAsset, apk, v.Package, v.VersionCode)
+			return App{}, Version{}, fmt.Errorf("%s in %s names %q version %d, not Guide's companion", versionAsset, apk, v.Package, v.VersionCode)
 		}
 		ver := Version{Name: v.VersionName, Code: v.VersionCode}
 		if cert, err := APKCertificate(apk); err == nil {

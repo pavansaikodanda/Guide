@@ -91,7 +91,7 @@ func TestDiagnostics(t *testing.T) {
 			WiFi: driver.WiFiConnection{Connections: driver.WiFiConnectionsFailed, Detail: "no answer within 8s"}},
 	}
 	d := c.Diagnostics(phones, "Video: FFmpeg 9.0.2", "Settings: preset 1").String()
-	for _, want := range []string{"Pinky 1.2.3 · " + OSName(System().OS), "Usage statistics and crash reports: on", "Phones (2):", "android 17 · Mi 10 Pro · wifi · scrcpy · online",
+	for _, want := range []string{"Guide 1.2.3 · " + OSName(System().OS), "Usage statistics and crash reports: on", "Phones (2):", "android 17 · Mi 10 Pro · wifi · scrcpy · online",
 		"ios 27.1 · iPhone 13 mini · usb · online · wifi connections failed, not seen on wifi (no answer within 8s)", "Video: FFmpeg 9.0.2", "pinky.log, the last lines:", "adb server not running"} {
 		if !strings.Contains(d, want) {
 			t.Errorf("%q is missing:\n%s", want, d)

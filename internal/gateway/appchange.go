@@ -109,7 +109,7 @@ func (s *Session) App(ctx context.Context, req AppRequest) *Result {
 	}
 	am, ok := dev.(driver.AppManager)
 	if !ok {
-		return g.finish(l, errResult(ErrUnsupported, "Pinky cannot install, uninstall or stop apps on %s.", d.name()))
+		return g.finish(l, errResult(ErrUnsupported, "Guide cannot install, uninstall or stop apps on %s.", d.name()))
 	}
 	args := argsJSON(map[string]any{"action": action, "paths": rels, "app": strings.TrimSpace(req.App)})
 	start := time.Now()
@@ -174,7 +174,7 @@ func (g *Gateway) appTarget(ctx context.Context, l *lease, am driver.AppManager,
 	}
 	dir := g.FilesDir(d.id)
 	if dir == "" {
-		return t, errResult(ErrUnsupported, "This Pinky keeps no data folder, so it has no folder on the computer to install from.")
+		return t, errResult(ErrUnsupported, "This Guide keeps no data folder, so it has no folder on the computer to install from.")
 	}
 	seen := map[string]bool{}
 	for _, rel := range rels {
@@ -250,7 +250,7 @@ func appFile(dir, rel string) (string, error) {
 		}
 		switch {
 		case fi.Mode()&fs.ModeSymlink != 0:
-			return "", fmt.Errorf("“%s” is a symbolic link, which Pinky does not follow.", strings.Join(parts[:i+1], "/"))
+			return "", fmt.Errorf("“%s” is a symbolic link, which Guide does not follow.", strings.Join(parts[:i+1], "/"))
 		case i < len(parts)-1 && !fi.IsDir():
 			return "", fmt.Errorf("“%s” is not in the phone's folder on the computer.", rel)
 		case i == len(parts)-1 && fi.IsDir() && !strings.EqualFold(filepath.Ext(part), ".app"):
@@ -509,7 +509,7 @@ func copyTree(src, dst string) error {
 		}
 		switch {
 		case fi.Mode()&fs.ModeSymlink != 0:
-			return fmt.Errorf("%s holds a symbolic link, %s, which Pinky does not install", filepath.Base(src), filepath.ToSlash(rel))
+			return fmt.Errorf("%s holds a symbolic link, %s, which Guide does not install", filepath.Base(src), filepath.ToSlash(rel))
 		case fi.IsDir():
 			return os.MkdirAll(to, 0o700)
 		case !fi.Mode().IsRegular():

@@ -39,7 +39,7 @@ func TestAddVirtualPhone(t *testing.T) {
 	}
 	ta.waitFor(t, "the list", func() bool { tt.Frame(); return hasText(tt, "iPhone 17 Pro") })
 	mustHave(t, tt, "Virtual phones", "Only you can start them; agents can't.",
-		"iOS Simulators", "iPhone 17 Pro · iOS 26.5", "iPad Air", "Pinky builds its helper for Simulators",
+		"iOS Simulators", "iPhone 17 Pro · iOS 26.5", "iPad Air", "Guide builds its helper for Simulators",
 		"Android emulators", "Pixel 9 · Android 16", "Can't start: Its system image is not installed.")
 	if r, _ := tt.Find("iOS Simulators"); func() bool { a, _ := tt.Find("Android emulators"); return a.Y < r.Y }() {
 		t.Error("Android emulators show before iOS Simulators")
@@ -201,7 +201,7 @@ func TestAddVirtualMissing(t *testing.T) {
 	ta.add.step = "virtual"
 	ta.waitFor(t, "the list", func() bool { tt.Frame(); return hasText(tt, "iOS Simulators need Xcode") })
 	mustHave(t, tt, "The Android SDK in /Users/me/Library/Android/sdk has no emulator.")
-	if hasText(tt, "Pinky builds its helper") {
+	if hasText(tt, "Guide builds its helper") {
 		t.Error("the helper note shows without Xcode")
 	}
 
@@ -263,11 +263,11 @@ func TestSimulatorHelperPage(t *testing.T) {
 	}
 	ta.api.BootVirtual()
 	ta.api.SetIPhone(udid, driver.Info{State: driver.StateNeedsSetup, Setup: driver.SetupPreparing,
-		Detail: "Pinky is building WebDriverAgent for this Simulator with Xcode."})
+		Detail: "Guide is building WebDriverAgent for this Simulator with Xcode."})
 	ta.waitFor(t, "the Simulator", func() bool { return ta.device(udid) != nil })
 	ta.selectPhone(udid)
 	tt.Frame()
-	mustHave(t, tt, "Pinky is building its helper for Simulators with Xcode.")
+	mustHave(t, tt, "Guide is building its helper for Simulators with Xcode.")
 	for _, no := range []string{"See what's wrong", "Show the steps", "Try again"} {
 		if hasText(tt, no) {
 			t.Errorf("%q shows while the helper builds", no)
@@ -276,7 +276,7 @@ func TestSimulatorHelperPage(t *testing.T) {
 
 	ta.api.SetIPhone(udid, driver.Info{State: driver.StateNeedsSetup, Setup: driver.SetupSimulatorHelper,
 		Detail: "xcodebuild failed: no iOS 26.5 SDK."})
-	ta.waitFor(t, "the failed build", func() bool { tt.Frame(); return hasText(tt, "Pinky couldn't build its helper for Simulators") })
+	ta.waitFor(t, "the failed build", func() bool { tt.Frame(); return hasText(tt, "Guide couldn't build its helper for Simulators") })
 	mustHave(t, tt, "xcodebuild failed: no iOS 26.5 SDK.")
 	if hasText(tt, "Show the steps") {
 		t.Error("a Simulator shows an iPhone's steps")

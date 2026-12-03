@@ -268,7 +268,7 @@ func judgeTyped(v, text string, appended bool, prior *string, method string, pbE
 	case typedAs(v, text, appended, prior, spaces):
 		return "same", "", nil
 	case hiddenText(v):
-		return "hidden", "The field hides its text, so Pinky could not check what was typed.", nil
+		return "hidden", "The field hides its text, so Guide could not check what was typed.", nil
 	case v == "" || (appended && prior != nil && v == *prior):
 		// The text did not go in: the field never took focus or the keys
 		// went nowhere (GitHub issue #65). Or the value does not follow
@@ -330,7 +330,7 @@ func keysWhy(pbErr error) string {
 	if pbErr != nil {
 		return "the phone's pasteboard did not answer"
 	}
-	return "Pinky could not use the phone's pasteboard"
+	return "Guide could not use the phone's pasteboard"
 }
 
 // keyStrokesFor is how Type types text without the pasteboard: as keys,
@@ -900,7 +900,7 @@ func otherLatin(s string) bool {
 
 // layoutError says why Type typed nothing: keys would enter other text.
 func layoutError(kb keyboardProbe, pbErr error) error {
-	return fmt.Errorf("type: %s, so Pinky would type by keys, but the phone's hardware keyboard layout is not U.S. (the key that is %q on a U.S. layout typed %q), so the keys would enter other text. Nothing was typed. Try again, as the pasteboard may answer then, or set the hardware keyboard layout to U.S. in the phone's Settings › General › Keyboard › Hardware Keyboard: %w",
+	return fmt.Errorf("type: %s, so Guide would type by keys, but the phone's hardware keyboard layout is not U.S. (the key that is %q on a U.S. layout typed %q), so the keys would enter other text. Nothing was typed. Try again, as the pasteboard may answer then, or set the hardware keyboard layout to U.S. in the phone's Settings › General › Keyboard › Hardware Keyboard: %w",
 		keysWhy(pbErr), kb.key, kb.got, driver.ErrUnsupported)
 }
 

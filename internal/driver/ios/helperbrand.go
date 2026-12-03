@@ -37,14 +37,14 @@ import (
 // it is.
 
 // helperDisplayName is the helper's name on the phone.
-const helperDisplayName = "Pinky Helper"
+const helperDisplayName = "Guide Helper"
 
 // helperNames are its names in the other languages Pinky speaks, by the
 // phone's language. "Pinky 助手" is shorter than the app's 「Pinky 辅助应用」
 // and fits under the icon; Japanese uses the app's own ヘルパー.
 var helperNames = map[string]string{
-	"zh-Hans": "Pinky 助手",
-	"ja":      "Pinky ヘルパー",
+	"zh-Hans": "Guide 助手",
+	"ja":      "Guide ヘルパー",
 }
 
 // brandKey marks a branded runner in its Info.plist with brandVersion.
@@ -224,7 +224,7 @@ func brandRunnerMode(ctx context.Context, x xcode, app string, legacy bool) (boo
 		return false, nil
 	}
 	if len(assets.IOSIcon) == 0 {
-		return false, errors.New("this Pinky has no icon for its iPhone app")
+		return false, errors.New("this Guide has no icon for its iPhone app")
 	}
 	tmp, err := os.MkdirTemp("", "pinky-helper-icon-")
 	if err != nil {
@@ -244,7 +244,7 @@ func brandRunnerMode(ctx context.Context, x xcode, app string, legacy bool) (boo
 	cmd.Env = x.env()
 	if b, err := cmd.CombinedOutput(); err != nil {
 		if !legacy || !strings.Contains(string(b), "No available simulator runtimes") {
-			return false, fmt.Errorf("compiling the icon of Pinky on the iPhone with actool: %v: %s", err, strings.TrimSpace(string(b)))
+			return false, fmt.Errorf("compiling the icon of Guide on the iPhone with actool: %v: %s", err, strings.TrimSpace(string(b)))
 		}
 		if _, pngErr := os.Stat(filepath.Join(out, "AppIcon60x60@2x.png")); pngErr != nil {
 			return false, fmt.Errorf("actool made no legacy iPhone icon: %w", pngErr)

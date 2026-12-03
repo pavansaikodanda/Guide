@@ -28,7 +28,7 @@ import (
 
 // ErrNotOwnServer is StopOwnServer's error for a server that Pinky did not
 // start, or that it cannot tell it started; it leaves that one running.
-var ErrNotOwnServer = errors.New("the adb server that runs is not one Pinky started")
+var ErrNotOwnServer = errors.New("the adb server that runs is not one Guide started")
 
 // OwnServer returns the process id of the server at the client's address
 // when Pinky started it, in this run or an earlier one (above). It reports
@@ -89,7 +89,7 @@ func (c *Client) StopOwnServer(ctx context.Context) error {
 		return ErrNotOwnServer
 	}
 	if err := stopProcess(pid); err != nil {
-		return fmt.Errorf("adb: stopping the server Pinky started (process %d): %w", pid, err)
+		return fmt.Errorf("adb: stopping the server Guide started (process %d): %w", pid, err)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
@@ -99,7 +99,7 @@ func (c *Client) StopOwnServer(ctx context.Context) error {
 		}
 		select {
 		case <-ctx.Done():
-			return fmt.Errorf("adb: the server Pinky started (process %d) did not stop: %w", pid, ctx.Err())
+			return fmt.Errorf("adb: the server Guide started (process %d) did not stop: %w", pid, ctx.Err())
 		case <-time.After(100 * time.Millisecond):
 		}
 	}

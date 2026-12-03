@@ -188,7 +188,7 @@ func TestDevice(t *testing.T) {
 	if locked {
 		t.Skip("the phone is locked; left as it is")
 	}
-	r.s = g.OpenSession(AgentInfo{Name: "Pinky device test"})
+	r.s = g.OpenSession(AgentInfo{Name: "Guide device test"})
 	defer r.s.Close()
 
 	start := time.Now()

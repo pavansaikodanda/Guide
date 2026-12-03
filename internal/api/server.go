@@ -55,9 +55,9 @@ type RunningError struct{ PID string }
 
 func (e *RunningError) Error() string {
 	if e.PID != "" {
-		return "a Pinky gateway is already running for this user (pid " + e.PID + ")"
+		return "a Guide gateway is already running for this user (pid " + e.PID + ")"
 	}
-	return "a Pinky gateway is already running for this user"
+	return "a Guide gateway is already running for this user"
 }
 
 // Listener is the gateway's socket, held together with its lock.

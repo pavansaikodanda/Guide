@@ -444,7 +444,7 @@ func TestEmulatorKept(t *testing.T) {
 				t.Fatal(err)
 			}
 		}},
-		{"started by Pinky", func(t *testing.T, g *Gateway) {
+		{"started by Guide", func(t *testing.T, g *Gateway) {
 			if err := g.StartVirtual(context.Background(), driver.Android, "Pixel_9"); err != nil {
 				t.Fatal(err)
 			}

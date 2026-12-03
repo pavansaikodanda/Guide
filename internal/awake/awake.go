@@ -15,8 +15,8 @@ import (
 // (pmset -g assertions on a Mac, powercfg /requests on Windows,
 // systemd-inhibit --list on Linux).
 const (
-	ReasonTask = "Pinky: an agent task is running"
-	ReasonAway = "Pinky: a phone is connected through Tailscale"
+	ReasonTask = "Guide: an agent task is running"
+	ReasonAway = "Guide: a phone is connected through Tailscale"
 )
 
 // ErrUnsupported means this system offers nothing Pinky can hold, as a

@@ -129,7 +129,7 @@ func TestDiskImageRemount(t *testing.T) {
 	udid := os.Getenv("PINKY_DEVICE")
 	remount := os.Getenv("PINKY_REMOUNT")
 	if udid == "" || (remount != "1" && remount != "any") {
-		t.Skip("set PINKY_DEVICE and PINKY_REMOUNT=1 to take the image off and let Pinky mount it again (PINKY_REMOUNT=any also takes off another version of it, which this computer's then replaces)")
+		t.Skip("set PINKY_DEVICE and PINKY_REMOUNT=1 to take the image off and let Guide mount it again (PINKY_REMOUNT=any also takes off another version of it, which this computer's then replaces)")
 	}
 	img, err := findDiskImage("")
 	if err != nil {
@@ -264,7 +264,7 @@ func TestDiskImageRemount(t *testing.T) {
 		time.Sleep(2 * time.Second)
 	}
 	t.Logf("online again %.1f s after the image was taken off", time.Since(start).Seconds())
-	if !has(cryptexes("after Pinky mounted it")) {
+	if !has(cryptexes("after Guide mounted it")) {
 		t.Fatal("the phone is online but this computer's image is not there")
 	}
 }

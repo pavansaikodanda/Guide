@@ -377,7 +377,7 @@ var reportTemplate = template.Must(template.New("report").Funcs(template.FuncMap
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinky history</title>
+<title>Guide history</title>
 <style>
 :root { --bg: #fbfaf8; --card: #ffffff; --ink: #1d1b19; --ink2: #5f5a54; --line: #e7e2dc; --ok: #2f7d4f; --warn: #a3561b; --bad: #b3261e; }
 @media (prefers-color-scheme: dark) { :root { --bg: #171614; --card: #201f1c; --ink: #f1ede7; --ink2: #aaa39a; --line: #36332e; --ok: #6cc28f; --warn: #e3a066; --bad: #f08a80; } }
@@ -415,7 +415,7 @@ td, th { text-align: left; border-top: 1px solid var(--line); padding: 4px 8px 4
 </head>
 <body>
 <main>
-<h1>Pinky history</h1>
+<h1>Guide history</h1>
 <p class="sub">{{.Count}} task{{if ne .Count 1}}s{{end}} · exported {{.Exported}}</p>
 {{range .Tasks}}
 <section class="task" id="{{.ID}}">

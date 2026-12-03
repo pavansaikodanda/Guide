@@ -94,7 +94,7 @@ func TestMemorySettings(t *testing.T) {
 		t.Fatalf("after Delete: %+v", l)
 	}
 	clickSeen(t, tt, "Delete All")
-	if !ta.mem.confirm || !hasText(tt, "Delete all of Ask Pinky's memory?") {
+	if !ta.mem.confirm || !hasText(tt, "Delete all of Ask Guide's memory?") {
 		t.Fatalf("Delete All did not ask first: %q", tt.Texts())
 	}
 	tt.Key(0, mg.KeyEscape)

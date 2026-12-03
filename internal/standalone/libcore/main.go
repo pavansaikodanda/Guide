@@ -50,7 +50,7 @@ func start(dataDir, pkg, companionSocket, coreSocket, version string, logw io.Wr
 	slog.SetDefault(log)
 	app, ok := companion.AppFor(pkg)
 	if !ok {
-		return fmt.Errorf("not Pinky's app: %s", pkg)
+		return fmt.Errorf("not Guide's app: %s", pkg)
 	}
 	app.Socket = companionSocket
 	ln, err := net.Listen("unix", "@"+coreSocket)
@@ -61,7 +61,7 @@ func start(dataDir, pkg, companionSocket, coreSocket, version string, logw io.Wr
 	// the app, with its key in the app's private storage, only while the
 	// person has the feature on (docs/notes/android-wadb.md).
 	sh := &shell{}
-	sh.Manager = wadb.NewManager(filepath.Join(dataDir, "wadb"), "Pinky", sh.notify)
+	sh.Manager = wadb.NewManager(filepath.Join(dataDir, "wadb"), "Guide", sh.notify)
 	provider := local.NewProvider(app)
 	provider.SetShell(sh.Manager)
 	c, err := standalone.New(standalone.Options{

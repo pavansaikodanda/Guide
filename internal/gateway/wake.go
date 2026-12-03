@@ -133,7 +133,7 @@ func (g *Gateway) Unlock(deviceID string) error {
 			return fmt.Errorf("%w: %w", ErrWrongPIN, driver.ErrLocked)
 		}
 		if errors.Is(err, driver.ErrPINNotEntered) {
-			return fmt.Errorf("Pinky could not get to the passcode screen, so it entered nothing; try again or unlock it on the phone: %w", err)
+			return fmt.Errorf("Guide could not get to the passcode screen, so it entered nothing; try again or unlock it on the phone: %w", err)
 		}
 		return err
 	}

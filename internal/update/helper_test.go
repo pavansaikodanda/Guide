@@ -280,7 +280,7 @@ func TestHelperWhenPinkyDoesNotQuit(t *testing.T) {
 	w := newHelperWorld(t)
 	ops := w.ops()
 	ops.exited = func(int, time.Duration) bool { return false }
-	ops.install = func(context.Context, string, string) error { t.Error("installed while Pinky runs"); return nil }
+	ops.install = func(context.Context, string, string) error { t.Error("installed while Guide runs"); return nil }
 	if err := runHelper(w.job, ops); err == nil {
 		t.Error("no error")
 	}
@@ -377,11 +377,11 @@ func TestSetupLocation(t *testing.T) {
 
 	l := setupLocation(exe, strings.ToUpper(dir), ok)
 	if l.Method != MethodSelf || !l.CanReplace() || l.App != dir || !l.Setup {
-		t.Errorf("the installed Pinky: %+v", l)
+		t.Errorf("the installed Guide: %+v", l)
 	}
 	for _, registered := range []string{"", filepath.Join("elsewhere", "Pinky")} {
 		if l := setupLocation(exe, registered, ok); l.Method != MethodInstaller || l.CanReplace() || !l.Setup {
-			t.Errorf("a copy that Pinky's installer did not install (%q): %+v", registered, l)
+			t.Errorf("a copy that Guide's installer did not install (%q): %+v", registered, l)
 		}
 	}
 	readOnly := func(d string) error {

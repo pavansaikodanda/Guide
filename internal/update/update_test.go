@@ -279,7 +279,7 @@ All notable changes.
 
 ## 2026.1201.1 (2026-12-01)
 
-- Pinky updates the companion app by itself
+- Guide updates the companion app by itself
 
 ## 2026.1107.2 (2026-11-07)
 
@@ -296,7 +296,7 @@ func TestChangelog(t *testing.T) {
 	if len(es) != 3 {
 		t.Fatalf("entries: %+v", es)
 	}
-	if es[0].Version != "2026.1201.1" || es[0].Date.Format("2006-01-02") != "2026-12-01" || es[0].Body != "- Pinky updates the companion app by itself" {
+	if es[0].Version != "2026.1201.1" || es[0].Date.Format("2006-01-02") != "2026-12-01" || es[0].Body != "- Guide updates the companion app by itself" {
 		t.Errorf("first: %+v", es[0])
 	}
 	if es[2].Version != "2026.1107.1" || es[2].Date.IsZero() {
@@ -320,16 +320,16 @@ func TestChangelog(t *testing.T) {
 
 func TestTranslate(t *testing.T) {
 	es := ParseChangelog(changelog)
-	zh := ParseChangelog("# 更新日志\n\n## 2026.1201.1 (2026-12-01)\n\n- Pinky 会自己更新手机上的 companion 应用\n\n## 2026.1107.2 (2026-11-07)\n\n")
+	zh := ParseChangelog("# 更新日志\n\n## 2026.1201.1 (2026-12-01)\n\n- Guide 会自己更新手机上的 companion 应用\n\n## 2026.1107.2 (2026-11-07)\n\n")
 	got := Translate(Since(es, "2026.1107.1", "2026.1201.1"), zh)
-	if len(got) != 2 || got[0].Body != "- Pinky 会自己更新手机上的 companion 应用" || got[1].Body != es[1].Body || !got[0].Date.Equal(es[0].Date) {
+	if len(got) != 2 || got[0].Body != "- Guide 会自己更新手机上的 companion 应用" || got[1].Body != es[1].Body || !got[0].Date.Equal(es[0].Date) {
 		t.Errorf("Translate: %+v", got)
 	}
-	if es[0].Body != "- Pinky updates the companion app by itself" {
+	if es[0].Body != "- Guide updates the companion app by itself" {
 		t.Errorf("Translate changed the entries: %+v", es[0])
 	}
 	md := Markdown(got[:1], func(d time.Time) string { return d.Format("2006 年 1 月 2 日") })
-	if md != "### 2026.1201.1 · 2026 年 12 月 1 日\n\n- Pinky 会自己更新手机上的 companion 应用" {
+	if md != "### 2026.1201.1 · 2026 年 12 月 1 日\n\n- Guide 会自己更新手机上的 companion 应用" {
 		t.Errorf("Markdown:\n%s", md)
 	}
 }

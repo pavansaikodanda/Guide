@@ -50,7 +50,7 @@ const (
 	CodeParams      = -32602
 	CodeFailed      = -32000
 	CodeNotTrusted  = -32001
-	notTrustedError = "this method needs the person: use the Pinky app, which approves in its own window. The socket cannot prove a person is there"
+	notTrustedError = "this method needs the person: use the Guide app, which approves in its own window. The socket cannot prove a person is there"
 )
 
 // NeedInfo is a NeedView without its screenshot, for the socket.

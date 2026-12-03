@@ -133,7 +133,7 @@ func (a *fakeApp) serve(c *fakeConn) {
 			case req.By != companion.ByPhone:
 				perr = &companion.Error{Code: "bad_request", Message: "by " + req.By}
 			case a.computer != nil:
-				perr = &companion.Error{Code: companion.CodeBusy, Message: "Pinky on a computer is using the phone", Claim: *a.computer}
+				perr = &companion.Error{Code: companion.CodeBusy, Message: "Guide on a computer is using the phone", Claim: *a.computer}
 			default:
 				a.claimer, a.task = c, req.Task
 				a.claims++

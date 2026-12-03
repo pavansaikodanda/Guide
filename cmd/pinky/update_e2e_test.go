@@ -34,7 +34,7 @@ import (
 func TestUpdateEndToEnd(t *testing.T) {
 	sign := os.Getenv("PINKY_E2E_SIGN")
 	if sign == "" {
-		t.Skip("PINKY_E2E_SIGN (a Developer ID of Pinky's team) not set")
+		t.Skip("PINKY_E2E_SIGN (a Developer ID of Guide's team) not set")
 	}
 	tmp, err := os.MkdirTemp("/tmp", "pku-")
 	if err != nil {
@@ -151,10 +151,10 @@ func buildBundle(t *testing.T, app, version, sign string) {
 	plist := `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Pinky</string>
-<key>CFBundleDisplayName</key><string>Pinky</string>
+<key>CFBundleName</key><string>Guide</string>
+<key>CFBundleDisplayName</key><string>Guide</string>
 <key>CFBundleIdentifier</key><string>app.pinky.desktop</string>
-<key>CFBundleExecutable</key><string>Pinky</string>
+<key>CFBundleExecutable</key><string>Guide</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>` + version + `</string>
 <key>CFBundleVersion</key><string>` + version + `</string>

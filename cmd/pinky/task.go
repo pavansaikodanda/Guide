@@ -30,7 +30,7 @@ import (
 // control socket.
 
 // taskAgentName is the name `pinky task` shows in Pinky without -as.
-const taskAgentName = "Pinky CLI"
+const taskAgentName = "Guide CLI"
 
 // taskPoll is how long `pinky task` waits before it asks again about a
 // task that waits for the person: phone_task_wait returns at once then. A
@@ -120,7 +120,7 @@ func runTask(args []string) error {
 	}
 	sub, args := args[0], args[1:]
 	fs := flag.NewFlagSet("pinky task "+sub, flag.ContinueOnError)
-	as := fs.String("as", taskAgentName, "the agent name Pinky shows, and asks you to allow the first time")
+	as := fs.String("as", taskAgentName, "the agent name Guide shows, and asks you to allow the first time")
 	var o taskOptions
 	switch sub {
 	case "run":
@@ -202,18 +202,18 @@ func taskUsage(w io.Writer) {
   pinkyctl task cancel [-as name] <task_id>
   pinkyctl task list [-as name]
 
-Hands Ask Pinky a task, as the phone_task_* tools do: Pinky does it on the
-phone with the model and limits set in Settings > Agents > Ask Pinky, while
-Pinky's window is open. run and steer wait for the task to end, with its
+Hands Ask Guide a task, as the phone_task_* tools do: Guide does it on the
+phone with the model and limits set in Settings > Agents > Ask Guide, while
+Guide's window is open. run and steer wait for the task to end, with its
 steps on stderr, then print its status line and summary on stdout (run
 -detach prints only the task_id). Ctrl-C cancels the task.
 
-pinky task is an agent named "Pinky CLI", or the -as name: the first task
-under a name asks you in Pinky, and its scope in Settings > Agents applies.
+pinky task is an agent named "Guide CLI", or the -as name: the first task
+under a name asks you in Guide, and its scope in Settings > Agents applies.
 
 Exit status: 0 when the task was done (or the call worked, for status,
 cancel and list); 1 when it ended otherwise (failed, refused, a limit,
-cancelled, stopped); 2 for usage errors, a call Pinky refused, and a task
+cancelled, stopped); 2 for usage errors, a call Guide refused, and a task
 that could not run (unsupported, no_key, bad_key, error); 130 after Ctrl-C.
 `)
 }
@@ -324,7 +324,7 @@ func task(ctx context.Context, cs *sdk.ClientSession, o taskOptions, out io.Writ
 		return err
 	}
 	if id == "" {
-		return &exitError{exitTaskError, fmt.Errorf("no task_id in Pinky's answer:\n%s", text)}
+		return &exitError{exitTaskError, fmt.Errorf("no task_id in Guide's answer:\n%s", text)}
 	}
 	fmt.Fprintln(log, firstLine(text))
 	log.steps(text)
@@ -371,7 +371,7 @@ func taskWait(ctx context.Context, cs *sdk.ClientSession, id string, since int, 
 		case "waiting_for_person":
 			if w := waitingOf(text); w != waiting {
 				waiting = w
-				fmt.Fprintf(log, "Waiting for you in Pinky: %s\n", w)
+				fmt.Fprintf(log, "Waiting for you in Guide: %s\n", w)
 			}
 			// phone_task_wait returns at once while the person is asked.
 			select {

@@ -179,7 +179,7 @@ func TestLoadCA(t *testing.T) {
 	if err != nil || !bytes.Equal(a.CertDER(), b.CertDER()) || b.Renewed {
 		t.Fatalf("a second load made another authority: %v", err)
 	}
-	if !strings.HasPrefix(a.Name(), "Pinky Traffic CA ") || len(a.Fingerprint()) != 95 {
+	if !strings.HasPrefix(a.Name(), "Guide Traffic CA ") || len(a.Fingerprint()) != 95 {
 		t.Errorf("name %q fingerprint %q", a.Name(), a.Fingerprint())
 	}
 	leaf, err := a.Leaf("Api.Example.test.")

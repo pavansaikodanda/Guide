@@ -34,7 +34,7 @@ func runDaemon(args []string) error {
 	var c gatewayConfig
 	c.flags(fs)
 	verbose := fs.Bool("v", false, "log debug messages")
-	noUpdates := fs.Bool("no-update-check", false, "do not look for new versions of Pinky")
+	noUpdates := fs.Bool("no-update-check", false, "do not look for new versions of Guide")
 	httpAddr := fs.String("http", "", `also serve MCP over Streamable HTTP at this address, such as "`+ui.DefaultRemoteAddr+`"; each request needs the agent token (`+"`pinky token`"+`)`)
 	mirror := fs.Bool("mirror", false, "also show the phones in a web browser at "+webmirror.URL()+"; its secret link is printed to a terminal only")
 	mirrorControl := fs.Bool("mirror-control", false, "with --mirror, also let the browser use the phones; the control link is printed to a terminal only")
@@ -207,7 +207,7 @@ func startGateway(c gatewayConfig) (*runningGateway, error) {
 	} else {
 		providers = realProviders(log)
 		if len(providers) == 0 {
-			log.Warn("no device provider could start (adb server, usbmuxd); start an iOS Simulator or Android emulator from the app's Add phone, or use --fake to try Pinky with fake phones")
+			log.Warn("no device provider could start (adb server, usbmuxd); start an iOS Simulator or Android emulator from the app's Add phone, or use --fake to try Guide with fake phones")
 		}
 	}
 

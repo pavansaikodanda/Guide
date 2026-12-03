@@ -87,9 +87,9 @@ func unblockedMessage(app screen.App) string {
 // person allowed for the task; readsText says whether the phone reads
 // text from the screen's pixels on this computer.
 func blockedShotMessage(readsText bool) string {
-	msg := "No screenshot: Pinky gives no pictures of a blocked app, also when the person allows it for the task."
+	msg := "No screenshot: Guide gives no pictures of a blocked app, also when the person allows it for the task."
 	if readsText {
-		msg += " Text that only its pixels show comes as ocr lines, read from a picture Pinky does not keep."
+		msg += " Text that only its pixels show comes as ocr lines, read from a picture Guide does not keep."
 	}
 	return msg
 }

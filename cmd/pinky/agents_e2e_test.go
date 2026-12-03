@@ -75,7 +75,7 @@ func TestAgentSetupInTheApp(t *testing.T) {
 
 	// With no agent connected, the sidebar's card names the ones found,
 	// and nothing has changed yet.
-	app.waitText(t, win, "Pinky found Claude Code, Codex and Cursor on this computer.")
+	app.waitText(t, win, "Guide found Claude Code, Codex and Cursor on this computer.")
 	unchanged := func() {
 		t.Helper()
 		if b, _ := os.ReadFile(cursorJSON); string(b) != cursorBefore {
@@ -110,7 +110,7 @@ func TestAgentSetupInTheApp(t *testing.T) {
 	}
 	shared := filepath.Join(userHome, ".agents", "skills", "pinky", "SKILL.md")
 	if b, _ := os.ReadFile(shared); string(b) != pinky.Skill {
-		t.Error("Cursor lacks Pinky's skill in ~/.agents/skills")
+		t.Error("Cursor lacks Guide's skill in ~/.agents/skills")
 	}
 
 	// Claude Code: through its own command, with its skill.
@@ -121,7 +121,7 @@ func TestAgentSetupInTheApp(t *testing.T) {
 		t.Errorf("claude ran %q, want %q", calls, want)
 	}
 	if b, _ := os.ReadFile(filepath.Join(userHome, ".claude", "skills", "pinky", "SKILL.md")); string(b) != pinky.Skill {
-		t.Error("Claude Code lacks Pinky's skill")
+		t.Error("Claude Code lacks Guide's skill")
 	}
 
 	// Codex, without its command: config.toml gets the table.
@@ -133,7 +133,7 @@ func TestAgentSetupInTheApp(t *testing.T) {
 	}
 
 	// Remove takes Pinky out of Cursor: the file is as it was.
-	app.press(t, win, "Remove Pinky from Cursor")
+	app.press(t, win, "Remove Guide from Cursor")
 	app.waitText(t, win, "Removed.")
 	if b, _ := os.ReadFile(cursorJSON); string(b) != cursorBefore {
 		t.Errorf("mcp.json after Remove:\n%s", b)
@@ -150,7 +150,7 @@ func TestAgentSetupInTheApp(t *testing.T) {
 	win = app.window(t)
 	app.waitText(t, win, "Pixel 9 (fake)")
 	time.Sleep(time.Second) // the agents are read off the main thread
-	if app.hasText(t, win, "Pinky found") {
+	if app.hasText(t, win, "Guide found") {
 		t.Error("the card shows with agents connected")
 	}
 	run(t, bin, home, "quit")

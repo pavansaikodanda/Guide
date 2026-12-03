@@ -19,7 +19,7 @@ func NewInstaller(l Location, logFile string, log *slog.Logger) (Installer, erro
 	if l.Problem != "" {
 		return nil, errors.New(l.Problem)
 	}
-	return nil, errors.New("Pinky can't replace itself on this system; install the new version from the download")
+	return nil, errors.New("Guide can't replace itself on this system; install the new version from the download")
 }
 
 // RunHelper is for Windows.

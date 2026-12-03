@@ -172,11 +172,11 @@ func TestScheduleCheck(t *testing.T) {
 	}
 	_ = sp.Start(pilot.Config{}, id, "Open Clock")
 	if got := check(); got != schedule.SkipBusy {
-		t.Errorf("Ask Pinky busy: %q", got)
+		t.Errorf("Ask Guide busy: %q", got)
 	}
 	ta.settings.AskPinky = false
 	if got := check(); got != schedule.SkipOff {
-		t.Errorf("Ask Pinky off: %q", got)
+		t.Errorf("Ask Guide off: %q", got)
 	}
 }
 

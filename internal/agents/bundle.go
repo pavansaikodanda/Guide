@@ -52,7 +52,7 @@ done
 for p in /opt/homebrew/bin/pinkyctl /usr/local/bin/pinkyctl /usr/bin/pinkyctl "$HOME/.local/bin/pinkyctl"; do
 	[ -x "$p" ] && exec "$p" mcp
 done
-echo "Pinky is not installed. Get it from https://github.com/pavansaikodanda/Guide/releases/latest" >&2
+echo "Guide is not installed. Get it from https://github.com/pavansaikodanda/Guide/releases/latest" >&2
 exit 1
 `
 
@@ -64,9 +64,9 @@ func manifest(o BundleOptions) object {
 		{"display_name", "Pinky"},
 		{"version", o.Version},
 		{"description", "Let Claude use your iPhone or Android phone, with you watching and approving the risky steps."},
-		{"long_description", "Pinky lets Claude operate your real iPhone or Android phone, while you watch on your computer, approve risky steps such as payments, take over and review what happened. " +
+		{"long_description", "Guide lets Claude operate your real iPhone or Android phone, while you watch on your computer, approve risky steps such as payments, take over and review what happened. " +
 			"This extension starts the Pinky app installed on your computer (https://github.com/pavansaikodanda/Guide/releases/latest); install Pinky first. " +
-			"The first time Claude connects, Pinky asks you to allow it."},
+			"The first time Claude connects, Guide asks you to allow it."},
 		{"author", object{{"name", "DIYgod"}, {"url", "https://github.com/DIYgod"}}},
 		{"homepage", "https://github.com/pavansaikodanda/Guide"},
 		{"documentation", "https://github.com/pavansaikodanda/Guide/blob/main/docs/mcp.md"},
@@ -86,7 +86,7 @@ func manifest(o BundleOptions) object {
 			{"pinky", object{
 				{"type", "file"},
 				{"title", "Pinky"},
-				{"description", "Only when Pinky is not in Applications: Pinky's program, Pinky.app/Contents/MacOS/Pinky."},
+				{"description", "Only when Guide is not in Applications: Guide's program, Pinky.app/Contents/MacOS/Pinky."},
 				{"required", false},
 			}},
 		}})
@@ -213,7 +213,7 @@ func belowHome(home, path string) string {
 // the person to drag the bundle into the app.
 func (s *Setup) openBundle(ctx context.Context, app *bundleApp) (path string, byHand bool, err error) {
 	if s.Dir == "" {
-		return "", false, errors.New("Pinky has no folder for its extension")
+		return "", false, errors.New("Guide has no folder for its extension")
 	}
 	o := s.Bundle
 	o.Command, o.GOOS = s.Server.Command, s.Env.GOOS
@@ -245,7 +245,7 @@ func (s *Setup) openBundle(ctx context.Context, app *bundleApp) (path string, by
 		if msg == "" {
 			msg = err.Error()
 		}
-		return path, false, fmt.Errorf("Pinky could not open its extension in the app (%s); drag %s into the app's Settings › Extensions", msg, path)
+		return path, false, fmt.Errorf("Guide could not open its extension in the app (%s); drag %s into the app's Settings › Extensions", msg, path)
 	}
 	return path, false, nil
 }

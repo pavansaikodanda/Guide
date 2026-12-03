@@ -252,7 +252,7 @@ func New(o Options) (*Gateway, error) {
 			outcomeGatewayStopped, OutcomeDisconnected, "withdrawn"); err != nil {
 			g.log.Warn("history: unfinished tasks", "err", err)
 		} else if n > 0 {
-			g.log.Info("history: ended the tasks a Pinky that did not stop in order left running", "tasks", n)
+			g.log.Info("history: ended the tasks a Guide that did not stop in order left running", "tasks", n)
 		}
 		// An action the person had allowed and that was under way then
 		// may have happened or not.
@@ -321,7 +321,7 @@ func (g *Gateway) Close() error {
 	}
 	g.mu.Lock()
 	g.endKeptLocked(outcomeGatewayStopped, false)
-	g.endWindowsLocked("Pinky stopped")
+	g.endWindowsLocked("Guide stopped")
 	g.mu.Unlock()
 	// The proxy stops and the phones' proxy settings go back, while the
 	// providers still reach the phones.

@@ -171,30 +171,30 @@ func usage() {
 	fmt.Fprint(os.Stderr, `Usage: pinkyctl [command] [flags]
 
 pinkyctl is the command that Homebrew's cask and the Linux packages
-install; Pinky's own executable takes the same commands.
+install; Guide's own executable takes the same commands.
 
 Commands:
   (none)    start the desktop app (gateway and window); same as "app"
   daemon    run the gateway without UI
   mcp       run the MCP server on stdio (agents launch this); starts the
-            gateway when none is running, unless you quit Pinky
+            gateway when none is running, unless you quit Guide
   devices   list connected phones
   task run|status|steer|cancel|list
-            hand Ask Pinky a task from a shell and follow it, as an agent
-            named "Pinky CLI" or -as name ("pinkyctl task help")
+            hand Ask Guide a task from a shell and follow it, as an agent
+            named "Guide CLI" or -as name ("pinkyctl task help")
   companion install [phone]
-            install or update Pinky on the phone, Pinky's app for Android phones
+            install or update Guide on the phone, Guide's app for Android phones
   helper install [--team ID] [--bundle-id ID] [--local-signing]
                  [--helper-only] [phone]
-            build Pinky on the iPhone, Pinky's app for the iPhone, with
+            build Guide on the iPhone, Guide's app for the iPhone, with
             WebDriverAgent in it, with Xcode and install it on the phone
-            (--helper-only: the older Pinky Helper); run it again when its
+            (--helper-only: the older Guide Helper); run it again when its
             signature runs out (macOS)
   token     print the agent token, which agents connecting over HTTP send
-  quit      quit the running Pinky (the app or the daemon); agents do not
+  quit      quit the running Guide (the app or the daemon); agents do not
             start it again until you open it
   update [--check]
-            say whether a newer Pinky is out and install it (while Pinky
+            say whether a newer Guide is out and install it (while Guide
             is not running; the app updates itself)
   version   print the version
 
@@ -213,7 +213,7 @@ Environment:
 // does not take ends with.
 const quitUsage = `Usage: pinkyctl quit
 
-Asks the running Pinky, the app's or the daemon's, to quit, and waits until
+Asks the running Guide, the app's or the daemon's, to quit, and waits until
 its socket goes away. Agents do not start it again until you open it.
 `
 
@@ -260,7 +260,7 @@ func runQuit(args []string) error {
 	}
 	ctl, err := api.DialControl(dirs)
 	if err != nil {
-		fmt.Println("Pinky is not running.")
+		fmt.Println("Guide is not running.")
 		return nil
 	}
 	err = ctl.Call("quit", nil, nil)
@@ -280,7 +280,7 @@ func runQuit(args []string) error {
 		}
 		c.Close()
 	}
-	return errors.New("Pinky is still running after 15 s")
+	return errors.New("Guide is still running after 15 s")
 }
 
 // runToken prints the agent token, creating it when missing. Agents that

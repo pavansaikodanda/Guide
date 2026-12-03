@@ -84,7 +84,7 @@ class OwnUI(private val service: PinkyAccessibilityService) {
 
     companion object {
         const val REFUSAL =
-            "the point is on Pinky's own controls (an approval, the Working pill, its floating button or Pinky's screen); " +
+            "the point is on Guide's own controls (an approval, the Working pill, its floating button or Guide's screen); " +
                 "agents can never press them"
     }
 }

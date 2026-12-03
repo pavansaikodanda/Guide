@@ -112,7 +112,7 @@ func (s *Setup) change(a *agent, file string, fn func([]byte) ([]byte, error)) (
 	}
 	out, err := fn(data)
 	if err != nil {
-		return nil, fmt.Errorf("Pinky left %s as it is: %w", file, err)
+		return nil, fmt.Errorf("Guide left %s as it is: %w", file, err)
 	}
 	if bytes.Equal(out, data) && existed {
 		return nil, nil
@@ -121,14 +121,14 @@ func (s *Setup) change(a *agent, file string, fn func([]byte) ([]byte, error)) (
 	if existed && len(data) > 0 {
 		b, err := backup(s.backups(), a.id, file, data, s.now())
 		if err != nil {
-			return nil, fmt.Errorf("Pinky left %s as it is: it could not keep a copy of it: %w", file, err)
+			return nil, fmt.Errorf("Guide left %s as it is: it could not keep a copy of it: %w", file, err)
 		}
 		backups = append(backups, b)
 	}
 	// The agent may have written the file meanwhile: write only over what
 	// was read.
 	if again, _, _ := readFile(file); !bytes.Equal(again, data) {
-		return backups, fmt.Errorf("%s changed while Pinky read it; try again", file)
+		return backups, fmt.Errorf("%s changed while Guide read it; try again", file)
 	}
 	if err := writeFile(file, out); err != nil {
 		return backups, err

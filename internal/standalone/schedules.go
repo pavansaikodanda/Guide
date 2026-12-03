@@ -251,7 +251,7 @@ func (c *Core) denyPayments(device string, denied map[string]bool) {
 			continue
 		}
 		denied[n.ID] = true
-		if err := c.G.Decide(n.ID, gateway.Deny, "A scheduled task never pays: Pinky denied this step by itself."); err != nil {
+		if err := c.G.Decide(n.ID, gateway.Deny, "A scheduled task never pays: Guide denied this step by itself."); err != nil {
 			c.log.Warn("schedules: deny a payment", "need", n.ID, "err", err)
 		}
 	}

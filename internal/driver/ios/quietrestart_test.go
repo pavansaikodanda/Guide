@@ -64,7 +64,7 @@ func TestSudoersRule(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "# Installed by Pinky (Settings > Phones): lets diygod restart usbmuxd,\n" +
+	want := "# Installed by Guide (Settings > Phones): lets diygod restart usbmuxd,\n" +
 		"# which can lose an iPhone on Wi-Fi, without a password. Turning the setting off removes it.\n" +
 		"diygod ALL = (root) NOPASSWD: /usr/bin/killall usbmuxd\n"
 	if got != want {

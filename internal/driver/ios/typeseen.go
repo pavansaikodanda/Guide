@@ -133,7 +133,7 @@ const shownWait = 1500 * time.Millisecond
 // what the app shows now with before (nil when it could not be read before
 // typing), as described at the top of this file. Callers hold inputMu.
 func (d *Device) checkUnread(ctx context.Context, text string, before *shownText, method string, st *TypeStats) (string, error) {
-	const unread = "Pinky could not read the field back to check the text; look at the screen to be sure."
+	const unread = "Guide could not read the field back to check the text; look at the screen to be sure."
 	st.Checked = "unreadable"
 	if before == nil {
 		return unread, nil
@@ -176,5 +176,5 @@ func notTakenError(method, app string) error {
 	if method != "paste" {
 		return fmt.Errorf("%w: look at the screen, and if the text is not there, tap the field until it shows a cursor or the keyboard, then type again", errNotTaken)
 	}
-	return fmt.Errorf("%w. Pinky types by pasting, and %s reads pasted text itself, so iOS may be asking the person to Allow Paste, which Pinky cannot see on the screen; unanswered, nothing is pasted. Call phone_handoff and ask the person to tap Don't Allow if the prompt is showing (Pinky has put their own clipboard back, so Allow Paste would paste that), and to set Settings › %s › Paste from Other Apps to Allow; then type again. If no such prompt came up, tap the field until it shows a cursor or the keyboard, then type again", errNotTaken, app, app)
+	return fmt.Errorf("%w. Guide types by pasting, and %s reads pasted text itself, so iOS may be asking the person to Allow Paste, which Guide cannot see on the screen; unanswered, nothing is pasted. Call phone_handoff and ask the person to tap Don't Allow if the prompt is showing (Guide has put their own clipboard back, so Allow Paste would paste that), and to set Settings › %s › Paste from Other Apps to Allow; then type again. If no such prompt came up, tap the field until it shows a cursor or the keyboard, then type again", errNotTaken, app, app)
 }

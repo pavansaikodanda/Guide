@@ -648,7 +648,7 @@ func (k *dark) readyLocked(ctx context.Context) error {
 		case p.interactive:
 			return nil
 		case k.hold != "":
-			return fmt.Errorf("android: %s, and on this phone (Android %s) a background display stops with the screen; Pinky does not turn the screen on again by itself, so the agent can go on once the person has turned it on: %w",
+			return fmt.Errorf("android: %s, and on this phone (Android %s) a background display stops with the screen; Guide does not turn the screen on again by itself, so the agent can go on once the person has turned it on: %w",
 				k.hold, k.d.info.OSVersion, driver.ErrLocked)
 		case k.broken != nil:
 			return fmt.Errorf("android: the phone's screen is off, and on this phone (Android %s) a background display stops with the screen (%v): %w",
@@ -656,7 +656,7 @@ func (k *dark) readyLocked(ctx context.Context) error {
 		case p.locked:
 			return k.darken(ctx)
 		case time.Now().After(deadline):
-			return fmt.Errorf("android: the phone's screen is off and the phone is not locked (it may lock a while after the screen goes off, or have no lock screen); on this phone (Android %s) a background display stops with the screen, and Pinky turns the screen on, dark, only on a locked phone: %w",
+			return fmt.Errorf("android: the phone's screen is off and the phone is not locked (it may lock a while after the screen goes off, or have no lock screen); on this phone (Android %s) a background display stops with the screen, and Guide turns the screen on, dark, only on a locked phone: %w",
 				k.d.info.OSVersion, driver.ErrLocked)
 		}
 		if err := sleepCtx(ctx, 500*time.Millisecond); err != nil {
@@ -676,7 +676,7 @@ func (k *dark) undark() bool {
 	if !k.on.Load() {
 		return false
 	}
-	k.lighten("Pinky needs the main screen")
+	k.lighten("Guide needs the main screen")
 	return true
 }
 

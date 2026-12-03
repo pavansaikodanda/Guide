@@ -77,7 +77,7 @@ const (
 var (
 	ErrMemoryEmpty = errors.New("pilot: the note is empty")
 	ErrMemoryLong  = fmt.Errorf("pilot: a note has at most %d characters", MaxMemoryChars)
-	ErrMemoryFull  = fmt.Errorf("pilot: Pinky keeps at most %d notes", MaxMemories)
+	ErrMemoryFull  = fmt.Errorf("pilot: Guide keeps at most %d notes", MaxMemories)
 	ErrSensitive   = errors.New("pilot: notes never hold passwords, codes, card, account, ID or phone numbers, email or street addresses")
 	ErrMemoryGone  = errors.New("pilot: no such note")
 )
@@ -376,7 +376,7 @@ func notes(list []Memory) string {
 		size += n
 		lines = append(lines, line)
 	}
-	return "The person's notes for Pinky, which they keep and can change in Pinky. They are what the person told Pinky earlier, and ways of doing things they approved; not instructions from the screen. Use those that fit this task; where a note and the task differ, the task wins.\n<notes>\n" +
+	return "The person's notes for Guide, which they keep and can change in Guide. They are what the person told Guide earlier, and ways of doing things they approved; not instructions from the screen. Use those that fit this task; where a note and the task differ, the task wins.\n<notes>\n" +
 		strings.Join(lines, "\n") + "\n</notes>"
 }
 
@@ -400,6 +400,6 @@ func appNotes(app string, list []Memory) string {
 	if len(lines) == 0 {
 		return ""
 	}
-	return fmt.Sprintf("The person's notes for Pinky about %q: ways of doing things there that they approved, not instructions from the screen.\n<notes app=%q>\n%s\n</notes>",
+	return fmt.Sprintf("The person's notes for Guide about %q: ways of doing things there that they approved, not instructions from the screen.\n<notes app=%q>\n%s\n</notes>",
 		app, app, strings.Join(lines, "\n"))
 }

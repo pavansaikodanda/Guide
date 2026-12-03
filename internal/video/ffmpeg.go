@@ -364,7 +364,7 @@ func load() (*lib, error) {
 	reg(&l.sws_free_context, hSwscale, "sws_free_context")
 	reg(&l.sws_scale_frame, hSwscale, "sws_scale_frame")
 	if len(missing) > 0 {
-		return nil, fmt.Errorf("FFmpeg in %s lacks %s; Pinky needs FFmpeg 9: %w",
+		return nil, fmt.Errorf("FFmpeg in %s lacks %s; Guide needs FFmpeg 9: %w",
 			strings.Join(l.dirs, ", "), strings.Join(missing, ", "), ErrNotFound)
 	}
 
@@ -378,7 +378,7 @@ func load() (*lib, error) {
 		{"libswscale", l.swscale_version() >> 16, swscaleMajor},
 	} {
 		if v.got != v.want {
-			return nil, fmt.Errorf("%s %d in %s; Pinky needs FFmpeg 9 (%s %d). %s: %w",
+			return nil, fmt.Errorf("%s %d in %s; Guide needs FFmpeg 9 (%s %d). %s: %w",
 				v.name, v.got, strings.Join(l.dirs, ", "), v.name, v.want, installHint(), ErrNotFound)
 		}
 	}
@@ -406,11 +406,11 @@ func load() (*lib, error) {
 // clear error rather than corrupting memory later.
 func checkLayout(l *lib) error {
 	bad := func(what string) error {
-		return fmt.Errorf("video: FFmpeg in %s has an unexpected %s layout; Pinky supports FFmpeg 9.0 on 64-bit systems",
+		return fmt.Errorf("video: FFmpeg in %s has an unexpected %s layout; Guide supports FFmpeg 9.0 on 64-bit systems",
 			strings.Join(l.dirs, ", "), what)
 	}
 	if unsafe.Sizeof(uintptr(0)) != 8 {
-		return errors.New("video: Pinky's FFmpeg bindings need a 64-bit system")
+		return errors.New("video: Guide's FFmpeg bindings need a 64-bit system")
 	}
 
 	f := l.av_frame_alloc()

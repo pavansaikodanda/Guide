@@ -122,7 +122,7 @@ func TestEmulatorRecording(t *testing.T) {
 			}
 		}
 	}()
-	s := g.OpenSession(AgentInfo{Name: "Pinky emulator test"})
+	s := g.OpenSession(AgentInfo{Name: "Guide emulator test"})
 	defer s.Close()
 	res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: "Emulator recording test"})
 	if res.IsError() || res.Status != StatusSettled {
@@ -286,7 +286,7 @@ func TestEmulatorBackground(t *testing.T) {
 		t.Fatal(err)
 	}
 	g.SetRecording(true)
-	s := g.OpenSession(AgentInfo{Name: "Pinky emulator test"})
+	s := g.OpenSession(AgentInfo{Name: "Guide emulator test"})
 	defer s.Close()
 	start := time.Now()
 	res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: "Background display test"})
@@ -483,7 +483,7 @@ func TestEmulatorOwnScreen(t *testing.T) {
 	if err := g.SetBackground(id, true); err != nil {
 		t.Fatal(err)
 	}
-	s := g.OpenSession(AgentInfo{Name: "Pinky emulator test"})
+	s := g.OpenSession(AgentInfo{Name: "Guide emulator test"})
 	defer s.Close()
 	const task = "Home screen test"
 	res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: task})

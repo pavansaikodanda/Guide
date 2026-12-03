@@ -44,7 +44,7 @@ type place struct {
 
 // errExtension says Pinky is an extension of the agent's app, which only
 // the app removes.
-var errExtension = errors.New("Pinky is an extension of this app: remove it in the app's settings")
+var errExtension = errors.New("Guide is an extension of this app: remove it in the app's settings")
 
 // active is the place that holds Pinky's entry, or the one Pinky would
 // add it to; a settings file Pinky cannot read stops it, since that file
@@ -75,7 +75,7 @@ func (a *agent) connect(ctx context.Context, s *Setup) (Result, error) {
 		return res, err
 	}
 	if pl.file == "" {
-		return res, fmt.Errorf("Pinky does not know where %s keeps its settings here", a.name(s.Env))
+		return res, fmt.Errorf("Guide does not know where %s keeps its settings here", a.name(s.Env))
 	}
 	if !ok && a.bundle != nil {
 		path, byHand, err := s.openBundle(ctx, a.bundle)
@@ -107,7 +107,7 @@ func (a *agent) connectWith(ctx context.Context, s *Setup, path string, pl place
 	} else if existed && len(data) > 0 {
 		b, err := backup(s.backups(), a.id, pl.file, data, s.now())
 		if err != nil {
-			return nil, fmt.Errorf("Pinky did not change %s: it could not keep a copy of its settings: %w", a.name(s.Env), err)
+			return nil, fmt.Errorf("Guide did not change %s: it could not keep a copy of its settings: %w", a.name(s.Env), err)
 		}
 		backups = append(backups, b)
 	}
@@ -181,7 +181,7 @@ func (a *agent) removeWith(ctx context.Context, s *Setup, path string, pl place)
 	} else if existed && len(data) > 0 {
 		b, err := backup(s.backups(), a.id, pl.file, data, s.now())
 		if err != nil {
-			return nil, fmt.Errorf("Pinky did not change %s: it could not keep a copy of its settings: %w", a.name(s.Env), err)
+			return nil, fmt.Errorf("Guide did not change %s: it could not keep a copy of its settings: %w", a.name(s.Env), err)
 		}
 		backups = append(backups, b)
 	}

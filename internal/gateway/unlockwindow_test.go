@@ -798,7 +798,7 @@ func TestUnlockWindowKeepsThePINOut(t *testing.T) {
 		t.Fatalf("steps %+v", steps)
 	}
 	for i, w := range []struct{ text, status string }{
-		{"Unlocking without asking failed: Pinky could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"},
+		{"Unlocking without asking failed: Guide could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"},
 		{"Unlocking without asking failed. Unlock without asking has ended", string(ErrInternal)},
 	} {
 		if st := steps[i+1]; st.Text != w.text || st.Status != w.status {

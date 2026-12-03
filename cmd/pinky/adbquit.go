@@ -24,7 +24,7 @@ func stopADBAtQuit(on, fake, restarting bool, log *slog.Logger) {
 		return
 	}
 	if restarting {
-		log.Info("android: kept the adb server for the Pinky that starts next")
+		log.Info("android: kept the adb server for the Guide that starts next")
 		return
 	}
 	// Quitting stays quick: the checks take tens of milliseconds, the
@@ -35,12 +35,12 @@ func stopADBAtQuit(on, fake, restarting bool, log *slog.Logger) {
 	err := (&adb.Client{}).StopPinkyADB(ctx)
 	switch {
 	case err == nil:
-		log.Info("android: stopped Pinky's adb server", "took", time.Since(start).Round(time.Millisecond))
+		log.Info("android: stopped Guide's adb server", "took", time.Since(start).Round(time.Millisecond))
 	case errors.Is(err, adb.ErrNotOwnServer):
 		// None runs, or another adb's: not Pinky's to stop.
 	case errors.Is(err, adb.ErrServerInUse):
-		log.Info("android: left Pinky's adb server running: another program uses it", "err", err)
+		log.Info("android: left Guide's adb server running: another program uses it", "err", err)
 	default:
-		log.Warn("android: stopping Pinky's adb server", "err", err)
+		log.Warn("android: stopping Guide's adb server", "err", err)
 	}
 }

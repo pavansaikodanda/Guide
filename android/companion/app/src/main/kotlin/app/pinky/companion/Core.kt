@@ -64,7 +64,7 @@ object Core {
         if (started) return
         started = true
         if (!available(context)) {
-            error = "the core library is missing: Pinky runs tasks on the phone only on 64-bit ARM phones"
+            error = "the core library is missing: Guide runs tasks on the phone only on 64-bit ARM phones"
             Log.e(TAG, "core did not start: $error")
             return
         }

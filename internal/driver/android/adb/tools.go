@@ -133,7 +133,7 @@ func startServer(ctx context.Context, list func() []Tool, opt ServerOptions) (To
 	}
 	host, _, err := net.SplitHostPort(c.addr())
 	if err == nil && !isLoopback(host) {
-		return Tool{}, fmt.Errorf("adb: the server address %s is not this computer's, so Pinky cannot start one there", c.addr())
+		return Tool{}, fmt.Errorf("adb: the server address %s is not this computer's, so Guide cannot start one there", c.addr())
 	}
 	var errs []string
 	var old []Tool // used only when no recent adb works
@@ -176,7 +176,7 @@ func startServer(ctx context.Context, list func() []Tool, opt ServerOptions) (To
 		}
 	}
 	if len(errs) == 0 {
-		return Tool{}, fmt.Errorf("adb: %w (Pinky looks in the Android SDK, Homebrew, PATH and its own folder; %s names one)", ErrNoADB, EnvADB)
+		return Tool{}, fmt.Errorf("adb: %w (Guide looks in the Android SDK, Homebrew, PATH and its own folder; %s names one)", ErrNoADB, EnvADB)
 	}
 	return Tool{}, fmt.Errorf("adb: could not start a server: %s", strings.Join(errs, "; "))
 }
@@ -208,7 +208,7 @@ func usable(ctx context.Context, tools []Tool) (Tool, error) {
 		return old[0], nil
 	}
 	if len(errs) == 0 {
-		return Tool{}, fmt.Errorf("adb: %w (Pinky looks in the Android SDK, Homebrew, PATH and its own folder; %s names one)", ErrNoADB, EnvADB)
+		return Tool{}, fmt.Errorf("adb: %w (Guide looks in the Android SDK, Homebrew, PATH and its own folder; %s names one)", ErrNoADB, EnvADB)
 	}
 	return Tool{}, fmt.Errorf("adb: no adb that works: %s", strings.Join(errs, "; "))
 }
@@ -521,7 +521,7 @@ func stage(src string) (string, error) {
 			continue
 		}
 		if err := copyFile(filepath.Join(dir, f), dst); err != nil {
-			return "", fmt.Errorf("copying Pinky's adb to %s: %w", into, err)
+			return "", fmt.Errorf("copying Guide's adb to %s: %w", into, err)
 		}
 	}
 	if entries, err := os.ReadDir(base); err == nil {

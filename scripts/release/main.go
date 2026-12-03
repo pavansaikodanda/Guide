@@ -70,7 +70,7 @@ func usage() {
                              print the Homebrew cask of a release
   zip <out.zip> <dir>        zip the files in dir
   mcpb -version <version> -out <file.mcpb>
-                             write the MCP bundle that installs Pinky in
+                             write the MCP bundle that installs Guide in
                              Claude Desktop
   newer <a> [<b>]            exit 0 when version a is newer than b (or b is
                              empty), 1 otherwise
@@ -141,7 +141,7 @@ func sourceRoot() (string, error) {
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			return "", errors.New("not in Pinky's source")
+			return "", errors.New("not in Guide's source")
 		}
 		dir = parent
 	}
@@ -331,7 +331,7 @@ func runTag(args []string) error {
 		return undo(err)
 	}
 	committed = true
-	if _, err := gitInput(root, "Pinky "+v.String()+"\n\n"+notes+"\n", "tag", "--annotate", "--file=-", v.Tag()); err != nil {
+	if _, err := gitInput(root, "Guide "+v.String()+"\n\n"+notes+"\n", "tag", "--annotate", "--file=-", v.Tag()); err != nil {
 		return undo(err)
 	}
 	pushArgs := []string{"push", "--atomic", *remote, "HEAD:refs/heads/" + *branch, "refs/tags/" + v.Tag()}

@@ -47,8 +47,8 @@ func TestRemovePhoneFromMenu(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	mustHave(t, tt, "Remove Pixel 9?", "It leaves Pinky's list, and agents can no longer use it.",
-		"Its saved PIN and its settings in Pinky are deleted.", "Claude Code's task on it stops: Reorder last week's lunch.",
+	mustHave(t, tt, "Remove Pixel 9?", "It leaves Guide's list, and agents can no longer use it.",
+		"Its saved PIN and its settings in Guide are deleted.", "Claude Code's task on it stops: Reorder last week's lunch.",
 		"Also delete its history: tasks, screenshots and recordings", "Its history stays in Activity.",
 		"It's connected with a cable. It stays off the list while it stays plugged in", "The phone keeps trusting this computer")
 	if err := tt.Click("Remove"); err != nil {
@@ -125,8 +125,8 @@ func TestRemovePhoneNotes(t *testing.T) {
 	ta.api.SetTransport("pixel-9", "wifi", true)
 	ta.sync()
 	for _, c := range []struct{ id, want string }{
-		{"pixel-9", "Pinky disconnects from it and won't connect to it again by itself. To add it back, pair it again in Add phone, or plug it in."},
-		{"iphone-17", "Pinky stops using it over Wi-Fi. To add it back, plug it in."},
+		{"pixel-9", "Guide disconnects from it and won't connect to it again by itself. To add it back, pair it again in Add phone, or plug it in."},
+		{"iphone-17", "Guide stops using it over Wi-Fi. To add it back, plug it in."},
 	} {
 		ta.askRemove(*ta.device(c.id))
 		tt := mg.NewTester(ta.view, 1280, 820)
@@ -200,7 +200,7 @@ func TestRemovePhoneChinese(t *testing.T) {
 	inLanguage(t, "zh-Hans", tt)
 	ta.askRemove(*ta.device("pixel-9"))
 	tt.Frame()
-	mustHave(t, tt, "移除 Pixel 9？", "它会从 Pinky 的手机列表里消失", "同时删除它的记录：任务、截图和录屏",
+	mustHave(t, tt, "移除 Pixel 9？", "它会从 Guide 的手机列表里消失", "同时删除它的记录：任务、截图和录屏",
 		"它用数据线连着", "手机仍然信任这台电脑", "取消", "移除")
 }
 

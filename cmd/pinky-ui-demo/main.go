@@ -49,7 +49,7 @@ func main() {
 	dev := flag.Bool("dev", false, "start with Developer mode on")
 	page := flag.String("page", "", `open "activity", "settings" or "add-phone" at start`)
 	gw := flag.Bool("gateway", false, "run the real gateway on internal/demo's phones, with scripted agents")
-	hidden := flag.Bool("hidden", false, "start with only the menu bar icon, as when an agent starts Pinky")
+	hidden := flag.Bool("hidden", false, "start with only the menu bar icon, as when an agent starts Guide")
 	withVideo := flag.Bool("video", true, "with -gateway, stream the demo phones' screens; false leaves them without video, as pinky --fake does")
 	flag.Parse()
 	if *gw {

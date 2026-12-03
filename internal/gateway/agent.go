@@ -598,13 +598,13 @@ func (g *Gateway) deviceListLocked() string {
 // on Wi-Fi (driver.SetupNotOnWiFi), as the Phone screen explains it.
 const notSeenHelp = "Not seen on Wi-Fi: the phone may be asleep (unlock it), on another Wi-Fi network than this computer, " +
 	"or on one that keeps devices apart, as guest networks and some routers do. " +
-	"A VPN on the computer or the phone can hide it too, and so can Pinky not being allowed on the local network " +
+	"A VPN on the computer or the phone can hide it too, and so can Guide not being allowed on the local network " +
 	"(System Settings › Privacy & Security › Local Network). Plugging it in works on any network."
 
 // NoPhoneMessage tells an agent that no phone is online, with the phones
 // of devs that are offline and what their status lines say.
 func NoPhoneMessage(devs []DeviceView) string {
-	msg, help := "No phone is connected to Pinky.", ""
+	msg, help := "No phone is connected to Guide.", ""
 	var known []string
 	for _, d := range devs {
 		if d.Status != DeviceOffline && d.Status != DeviceConnecting {
@@ -821,13 +821,13 @@ func setupResultLocked(d *device, first string) *Result {
 	case driver.SetupPreparing:
 		msg += " Nothing for the person to do: wait a few seconds, then call phone_observe."
 	case driver.SetupUpdate:
-		msg += " Pinky cannot use the phone until the person updates it: tell them, and end the task."
+		msg += " Guide cannot use the phone until the person updates it: tell them, and end the task."
 	case driver.SetupUSBDriver:
 		msg += " Ask the person to install the driver with phone_handoff. Afterwards the phone shows up under another device id: call phone_connect again."
 	case driver.SetupPasscode:
-		msg += " Pinky shows the person a card in Needs you asking for it, but iOS stops asking after a while: call phone_handoff now to wait until they entered it (say so in reason); the handoff ends by itself once the phone is ready."
+		msg += " Guide shows the person a card in Needs you asking for it, but iOS stops asking after a while: call phone_handoff now to wait until they entered it (say so in reason); the handoff ends by itself once the phone is ready."
 	case driver.SetupPhoneChanged:
-		msg += " Pinky will not use it until the person trusts it on its page in Pinky or plugs the phone in: tell them, and end the task."
+		msg += " Guide will not use it until the person trusts it on its page in Guide or plugs the phone in: tell them, and end the task."
 	case driver.SetupMediaInUse:
 		msg += " The person may be on a call: ask them with phone_handoff to end it or close that app when they can, saying why; the handoff ends by itself once the phone is ready."
 	case driver.SetupDeviceService:
@@ -849,12 +849,12 @@ func setupResultLocked(d *device, first string) *Result {
 // device service lost (driver.SetupDeviceService): only a person at the
 // computer can bring it back, with an administrator's password, so an agent
 // nobody watches must not wait for it.
-const deviceServiceHelp = "Only a person at this computer can fix it: they click Restart device service on the phone's page in Pinky " +
-	"and enter the computer's administrator password, which Pinky cannot do for them (Pinky shows them a card in Needs you and a notification). " +
+const deviceServiceHelp = "Only a person at this computer can fix it: they click Restart device service on the phone's page in Guide " +
+	"and enter the computer's administrator password, which Guide cannot do for them (Guide shows them a card in Needs you and a notification). " +
 	"If nobody is at the computer, as in a scheduled or unattended run, do not wait for it: release it with phone_release and use another phone, " +
 	"or end the task saying the phone needs the device service restarted. " +
 	"Otherwise ask them with phone_handoff; it ends by itself once the phone is back. " +
-	"To have Pinky restart it by itself next time, without the password, they can turn on Restart device service without a password in Settings › Phones."
+	"To have Guide restart it by itself next time, without the password, they can turn on Restart device service without a password in Settings › Phones."
 
 // ownHotspotHelp is what an agent can do about a phone the computer's
 // device service does not reach because the computer is on the phone's own
@@ -862,7 +862,7 @@ const deviceServiceHelp = "Only a person at this computer can fix it: they click
 // (driver.SetupOwnHotspot): restarting the service does not help, and only
 // a person can bring the phone back.
 const ownHotspotHelp = "This computer is on the phone's own Personal Hotspot, where the computer's device service does not reach the phone, " +
-	"and the phone does not answer Pinky over the hotspot either; restarting the service does not help. " +
+	"and the phone does not answer Guide over the hotspot either; restarting the service does not help. " +
 	"Ask the person with phone_handoff to plug the phone in with a cable, " +
 	"or to put the computer and the phone on the same other Wi-Fi network, saying why; the handoff ends by itself once the phone is ready. " +
 	"If nobody is at the computer, as in a scheduled or unattended run, do not wait for it: release it with phone_release and use another phone, or end the task."
@@ -1030,7 +1030,7 @@ const PersonStep = "person_message"
 // youQuoted is the Text of the step of a message from the person that
 // only quotes Pinky's reply, with no words of their own
 // (PersonSaidQuoting).
-const youQuoted = "You quoted Pinky's reply"
+const youQuoted = "You quoted Guide's reply"
 
 // quotesOf are the passages a step of the person's message quoted, read
 // from its Args (PersonSaidQuoting): nil for any other step.
@@ -1049,7 +1049,7 @@ func quotesOf(tool, args string) []string {
 
 // ErrNoTask is PersonSaid's for a phone where Pinky's own agent runs no
 // task.
-var ErrNoTask = errors.New("gateway: Pinky runs no task on this phone")
+var ErrNoTask = errors.New("gateway: Guide runs no task on this phone")
 
 func appendUniq(list []string, s string) []string {
 	for _, x := range list {
@@ -1138,7 +1138,7 @@ func (g *Gateway) firstScreen(ctx context.Context, l *lease) *Result {
 	g.recoverLost(ctx, l)
 	g.mu.Lock()
 	if waitingLocked(l.dev) {
-		res := setupResultLocked(l.dev, fmt.Sprintf("Connected to %s for “%s”. The phone is connected but waits for a step before Pinky can use it.",
+		res := setupResultLocked(l.dev, fmt.Sprintf("Connected to %s for “%s”. The phone is connected but waits for a step before Guide can use it.",
 			l.dev.name(), l.task.title))
 		res.Task = l.task.id
 		g.mu.Unlock()
@@ -1241,13 +1241,13 @@ func (s *Session) approveAgent(ctx context.Context, c Call, title string, readOn
 	switch {
 	case out.State == approval.Open:
 		return &Result{Status: StatusPending, ApprovalID: id, Rule: "New agent",
-			Message: fmt.Sprintf("This is %s's first connection, and the person must allow it in Pinky. Repeat phone_connect with approval_id %q.", s.agent.Name, id)}
+			Message: fmt.Sprintf("This is %s's first connection, and the person must allow it in Guide. Repeat phone_connect with approval_id %q.", s.agent.Name, id)}
 	case out.State == approval.Used && out.Decision.Allows():
 		g.allowAgent(s.agent)
 		return nil
 	}
 	return &Result{Status: StatusDenied, Rule: "New agent", Note: denyNote(out),
-		Message: "The person did not allow this agent to use Pinky."}
+		Message: "The person did not allow this agent to use Guide."}
 }
 
 func denyNote(out approval.Outcome) string {
@@ -1380,7 +1380,7 @@ func (s *Session) Release(ctx context.Context, req ReleaseRequest) *Result {
 		outcome = "cancelled"
 	}
 	if req.Export && g.opt.DataDir == "" {
-		return errResult(ErrUnsupported, "This Pinky keeps no data folder, so it cannot save the task's report. Release without export.")
+		return errResult(ErrUnsupported, "This Guide keeps no data folder, so it cannot save the task's report. Release without export.")
 	}
 	g.mu.Lock()
 	var ls []*lease
@@ -1495,10 +1495,10 @@ func (s *Session) Observe(ctx context.Context, req ObserveRequest) *Result {
 	if strings.TrimSpace(req.Save) != "" {
 		name, why := shotName(req.Save)
 		if why != "" {
-			return errResult(ErrInvalidArgument, "%q cannot be a file name in the phone's folder on Pinky's computer: %s.", req.Save, why)
+			return errResult(ErrInvalidArgument, "%q cannot be a file name in the phone's folder on Guide's computer: %s.", req.Save, why)
 		}
 		if s.g.opt.DataDir == "" {
-			return errResult(ErrUnsupported, "This Pinky keeps no data folder, so it cannot save files.")
+			return errResult(ErrUnsupported, "This Guide keeps no data folder, so it cannot save files.")
 		}
 		save = name
 	}
@@ -2205,7 +2205,7 @@ func (s *Session) Handoff(ctx context.Context, req HandoffRequest) *Result {
 func (g *Gateway) handedBackResult(ctx context.Context, l *lease, note string) *Result {
 	g.mu.Lock()
 	if waitingLocked(l.dev) {
-		res := setupResultLocked(l.dev, fmt.Sprintf("The person handed control back, but %s still waits for a step before Pinky can use it.", l.dev.name()))
+		res := setupResultLocked(l.dev, fmt.Sprintf("The person handed control back, but %s still waits for a step before Guide can use it.", l.dev.name()))
 		res.Note = note
 		g.mu.Unlock()
 		return g.finish(l, res)
@@ -2246,13 +2246,13 @@ func (g *Gateway) unlockedHandoffResult(ctx context.Context, l *lease, r windowR
 	res := g.screenResult(l, cur, true)
 	g.startShot(l.dev, cur)
 	res.Status = StatusSettled
-	res.Message = "Pinky unlocked the phone with its saved PIN, as the person allows for now. Nobody was asked; go on with the task."
+	res.Message = "Guide unlocked the phone with its saved PIN, as the person allows for now. Nobody was asked; go on with the task."
 	if r == windowNoNeed {
 		res.Message = "The phone is no longer locked. Nobody was asked; go on with the task."
 	}
 	if cur.Locked {
 		res.Status = StatusLocked
-		res.Message = "Pinky unlocked the phone with its saved PIN, but it is locked again. Call phone_handoff so the person can unlock it."
+		res.Message = "Guide unlocked the phone with its saved PIN, but it is locked again. Call phone_handoff so the person can unlock it."
 	}
 	return g.finish(l, res)
 }

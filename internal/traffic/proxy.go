@@ -403,7 +403,7 @@ func (p *Proxy) serve(c net.Conn, at string) {
 	}
 	cx, ok := p.take(remoteAddr(c), setupOnly)
 	if !ok {
-		p.refusedLog("not a phone Pinky captures now", remoteAddr(c))
+		p.refusedLog("not a phone Guide captures now", remoteAddr(c))
 		return
 	}
 	ic := &idleConn{Conn: c, idle: p.idle()}
@@ -413,7 +413,7 @@ func (p *Proxy) serve(c net.Conn, at string) {
 		req, err := readRequest(br, lim)
 		if err != nil {
 			if errors.Is(err, errHeaderTooLarge) {
-				writeError(c, http.StatusRequestHeaderFieldsTooLarge, "The request's headers are too large for Pinky's proxy.")
+				writeError(c, http.StatusRequestHeaderFieldsTooLarge, "The request's headers are too large for Guide's proxy.")
 			}
 			return
 		}
@@ -423,7 +423,7 @@ func (p *Proxy) serve(c net.Conn, at string) {
 		switch {
 		case setupOnly && (req.Method == http.MethodConnect || (req.URL.IsAbs() && !p.isSelf(hostPort(req.URL.Host, "80")))):
 			// Outside a task this address hands out the setup files only.
-			writeError(c, http.StatusForbidden, "Pinky's proxy runs only during an agent's task; this address serves only Pinky's setup files.")
+			writeError(c, http.StatusForbidden, "Guide's proxy runs only during an agent's task; this address serves only Guide's setup files.")
 			return
 		case req.Method == http.MethodConnect:
 			p.connect(ic, br, req, cx)
@@ -535,11 +535,11 @@ func PAC(proxy string) string {
 
 const caPage = `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinky</title>
+<title>Guide</title>
 <style>body{font:17px -apple-system,system-ui,sans-serif;margin:2em auto;max-width:34em;padding:0 1em;line-height:1.5}a.b{display:inline-block;padding:.7em 1.2em;border-radius:.6em;background:#e8457a;color:#fff;text-decoration:none}code{word-break:break-all;font-size:13px}</style>
 </head><body>
-<h1>Pinky</h1>
-<p>Install this certificate so that Pinky can read the web requests this phone makes during an agent's task. Pinky's window on the computer shows the steps.</p>
+<h1>Guide</h1>
+<p>Install this certificate so that Guide can read the web requests this phone makes during an agent's task. Guide's window on the computer shows the steps.</p>
 <p><a class="b" href="%[2]s">Download “%[1]s”</a></p>
 <p>SHA-256: <code>%[3]s</code></p>
 </body></html>
@@ -575,8 +575,8 @@ func (p *Proxy) forward(w io.Writer, req *http.Request, cx conn, target string, 
 	r.URL = displayURL(req, decrypted)
 	r.Headers = headerList(req.Header)
 	if req.Header.Get("Upgrade") != "" {
-		r.End, r.Failed, r.Note = time.Now(), true, "a WebSocket or other upgrade, which Pinky's proxy does not pass on yet"
-		writeError(w, http.StatusNotImplemented, "Pinky's proxy does not pass WebSocket connections on yet.")
+		r.End, r.Failed, r.Note = time.Now(), true, "a WebSocket or other upgrade, which Guide's proxy does not pass on yet"
+		writeError(w, http.StatusNotImplemented, "Guide's proxy does not pass WebSocket connections on yet.")
 		p.keep(keep, gen, r, Bodies{})
 		return false
 	}
@@ -599,7 +599,7 @@ func (p *Proxy) forward(w io.Writer, req *http.Request, cx conn, target string, 
 	if err != nil {
 		r.End, r.Failed, r.Note = time.Now(), true, shortErr(err)
 		r.Sent = reqBody.n
-		writeError(w, http.StatusBadGateway, "Pinky's proxy could not reach the server: "+shortErr(err))
+		writeError(w, http.StatusBadGateway, "Guide's proxy could not reach the server: "+shortErr(err))
 		p.keep(keep, gen, r, Bodies{Request: reqBody.bytes(), RequestCut: reqBody.cut(), RequestType: req.Header.Get("Content-Type"),
 			RequestEncoding: req.Header.Get("Content-Encoding")})
 		return false
@@ -637,7 +637,7 @@ func (p *Proxy) blocked(device, host string) bool {
 }
 
 // BlockedNote is the note of a blocked host's request.
-const BlockedNote = "blocked: Pinky never decrypts or records this host"
+const BlockedNote = "blocked: Guide never decrypts or records this host"
 
 // blockedRequest is all Pinky keeps of a request to a blocked host. It is
 // kept as the connection opens, not as it ends, so that it shows at once
@@ -820,11 +820,11 @@ func (p *Proxy) transport() http.RoundTripper {
 }
 
 // errRefusedAddr: the proxy does not connect there.
-var errRefusedAddr = errors.New("Pinky's proxy does not connect to this computer, or to link-local or multicast addresses")
+var errRefusedAddr = errors.New("Guide's proxy does not connect to this computer, or to link-local or multicast addresses")
 
 func (p *Proxy) dial(ctx context.Context, network, addr string) (net.Conn, error) {
 	if p.isSelf(addr) {
-		return nil, errors.New("the request points back at Pinky's proxy")
+		return nil, errors.New("the request points back at Guide's proxy")
 	}
 	if p.Dial != nil {
 		return p.Dial(ctx, network, addr)
@@ -892,7 +892,7 @@ func (p *Proxy) connect(c *idleConn, br *bufio.Reader, req *http.Request, cx con
 	target := hostPort(req.Host, "443")
 	host, port, _ := net.SplitHostPort(target)
 	if p.isSelf(target) {
-		writeError(c, http.StatusForbidden, "That is Pinky's proxy itself.")
+		writeError(c, http.StatusForbidden, "That is Guide's proxy itself.")
 		return
 	}
 	if _, err := io.WriteString(c, "HTTP/1.1 200 Connection Established\r\n\r\n"); err != nil {
@@ -907,7 +907,7 @@ func (p *Proxy) connect(c *idleConn, br *bufio.Reader, req *http.Request, cx con
 		return
 	}
 	if p.isPinned(host) {
-		p.tunnel(c, br, target, host, cx, start, keep, "passed through: this host refused Pinky's certificate earlier", gen)
+		p.tunnel(c, br, target, host, cx, start, keep, "passed through: this host refused Guide's certificate earlier", gen)
 		return
 	}
 	c.wait = handshakeTimeout
@@ -976,7 +976,7 @@ func (p *Proxy) connect(c *idleConn, br *bufio.Reader, req *http.Request, cx con
 			URL: "https://" + target, Host: host, Failed: true, Note: why}, Bodies{})
 	}
 	if err != nil {
-		refused("the phone refused Pinky's certificate (it is not trusted there, or the app pins its own); this host passes through without decryption for a while")
+		refused("the phone refused Guide's certificate (it is not trusted there, or the app pins its own); this host passes through without decryption for a while")
 		return
 	}
 	name := host
@@ -991,7 +991,7 @@ func (p *Proxy) connect(c *idleConn, br *bufio.Reader, req *http.Request, cx con
 		r, err := readRequest(tbr, lim)
 		if err != nil {
 			if errors.Is(err, errHeaderTooLarge) {
-				writeError(tc, http.StatusRequestHeaderFieldsTooLarge, "The request's headers are too large for Pinky's proxy.")
+				writeError(tc, http.StatusRequestHeaderFieldsTooLarge, "The request's headers are too large for Guide's proxy.")
 			} else if served == 0 && !errors.Is(err, net.ErrClosed) && !isTimeout(err) {
 				// An app that checks the certificate itself after the
 				// handshake hangs up without a request.

@@ -21,15 +21,15 @@ func TestPhoneTasksCard(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the companion state", func() bool { tt.Frame(); return ta.comp.state["pixel-9"] == driver.CompanionMissing })
 	tt.Frame()
-	if hasText(tt, "Pinky on the phone can work by itself") {
+	if hasText(tt, "Guide on the phone can work by itself") {
 		t.Errorf("the card shows before the app is installed: %q", tt.Texts())
 	}
-	if err := tt.Click("Install Pinky on Pixel 9"); err != nil {
+	if err := tt.Click("Install Guide on Pixel 9"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the install", func() bool { return ta.comp.state["pixel-9"] == driver.CompanionReady })
 	tt.Frame()
-	for _, want := range []string{"Pinky on the phone can work by itself", "Open Pinky on Pixel 9", "How to set it up", "Got it"} {
+	for _, want := range []string{"Guide on the phone can work by itself", "Open Guide on Pixel 9", "How to set it up", "Got it"} {
 		if !hasText(tt, want) {
 			t.Errorf("no %q in %q", want, tt.Texts())
 		}
@@ -38,12 +38,12 @@ func TestPhoneTasksCard(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if hasText(tt, "Pinky on the phone can work by itself") || !ta.tasksTip.seen {
+	if hasText(tt, "Guide on the phone can work by itself") || !ta.tasksTip.seen {
 		t.Errorf("after Got it: %q", tt.Texts())
 	}
 	ta.page, ta.set.sec = pageSettings, secPhones
 	tt.Frame()
-	if !hasText(tt, "Tasks on the phone") || !hasText(tt, "Open Pinky on Pixel 9") || !hasText(tt, "How to set it up") {
+	if !hasText(tt, "Tasks on the phone") || !hasText(tt, "Open Guide on Pixel 9") || !hasText(tt, "How to set it up") {
 		t.Errorf("Settings › Phones: %q", tt.Texts())
 	}
 }
@@ -61,7 +61,7 @@ func TestPhoneTasksScreenshots(t *testing.T) {
 	tt := mg.NewTester(ta.view, 1280, 820)
 	ta.waitFor(t, "the companion state", func() bool { tt.Frame(); return ta.comp.state["pixel-9"] == driver.CompanionMissing })
 	tt.Frame()
-	if err := tt.Click("Install Pinky on Pixel 9"); err != nil {
+	if err := tt.Click("Install Guide on Pixel 9"); err != nil {
 		t.Fatal(err)
 	}
 	ta.waitFor(t, "the install", func() bool { return ta.comp.state["pixel-9"] == driver.CompanionReady })

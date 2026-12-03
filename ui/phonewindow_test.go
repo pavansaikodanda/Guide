@@ -276,7 +276,7 @@ func TestPhoneWindowStates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if ta.sel != "galaxy-s25" || ta.page != pagePhones {
-		t.Errorf("Show in Pinky chose %q on page %v", ta.sel, ta.page)
+		t.Errorf("Show in Guide chose %q on page %v", ta.sel, ta.page)
 	}
 	if err := wt.Click(locales.PhoneWindowClose()); err != nil {
 		t.Fatal(err)

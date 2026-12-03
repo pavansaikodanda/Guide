@@ -46,7 +46,7 @@ func TestHelperBundleID(t *testing.T) {
 	}
 	// Pinky's own id is the one it prefers among several runners.
 	if !strings.Contains(strings.ToLower(helperBundleID("", "ABCDE12345", wdaRunner{})), "pinky") {
-		t.Error("Pinky's bundle id does not say pinky")
+		t.Error("Guide's bundle id does not say pinky")
 	}
 	for in, want := range map[string]string{
 		"ABCDE12345.com.me.x": "ABCDE12345",
@@ -229,7 +229,7 @@ func TestParseDeviceApps(t *testing.T) {
 	// A branded one shows as Pinky Helper; its folder still names it, and
 	// Pinky's own wins.
 	branded := strings.Replace(devicectlApps, `]}}`, `,
- {"bundleIdentifier":"pinky.abcde12345.WebDriverAgentRunner.xctrunner","name":"Pinky Helper","url":"file:///private/var/containers/Bundle/Application/D/WebDriverAgentRunner-Runner.app/"}]}}`, 1)
+ {"bundleIdentifier":"pinky.abcde12345.WebDriverAgentRunner.xctrunner","name":"Guide Helper","url":"file:///private/var/containers/Bundle/Application/D/WebDriverAgentRunner-Runner.app/"}]}}`, 1)
 	if r, err := parseDeviceApps([]byte(branded)); err != nil || r.BundleID != "pinky.abcde12345.WebDriverAgentRunner.xctrunner" {
 		t.Errorf("branded: %+v, %v", r, err)
 	}

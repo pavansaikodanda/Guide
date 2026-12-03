@@ -70,7 +70,7 @@ func (g *gitHub) serveAPI(w http.ResponseWriter, r *http.Request) {
 	g.apiCalls = append(g.apiCalls, r.URL.Path)
 	g.mu.Unlock()
 	if !strings.HasPrefix(r.UserAgent(), "Pinky/") {
-		g.t.Errorf("API request without Pinky's User-Agent: %q", r.UserAgent())
+		g.t.Errorf("API request without Guide's User-Agent: %q", r.UserAgent())
 	}
 	release := fmt.Sprintf(`{"tag_name": "v%s", "assets": [
 		{"name": "latest.json", "url": "%s/repos/pavansaikodanda/Guide/releases/assets/1"},

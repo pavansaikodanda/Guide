@@ -171,9 +171,9 @@ func appendUnique(list []string, s string) []string {
 	return append(list, s)
 }
 
-var appsTemplate = []byte(`# App categories for Pinky's rules.
+var appsTemplate = []byte(`# App categories for Guide's rules.
 #
-# Pinky ships a table of apps by category (finance, passwords, messaging,
+# Guide ships a table of apps by category (finance, passwords, messaging,
 # social, stores, browsers, phone, settings, system). This file adds to it
 # and takes entries out; the bundled table keeps getting updates.
 #

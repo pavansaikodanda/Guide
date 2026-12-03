@@ -38,7 +38,7 @@ func Idle(now time.Time, a Activity) (bool, string) {
 	case len(a.Busy) > 0:
 		return false, strings.Join(a.Busy, ", ")
 	case !a.LastInput.IsZero() && now.Sub(a.LastInput) < QuietFor:
-		return false, "you used Pinky in the last " + QuietFor.String()
+		return false, "you used Guide in the last " + QuietFor.String()
 	case !a.LastTask.IsZero() && now.Sub(a.LastTask) < QuietFor:
 		return false, "an agent worked in the last " + QuietFor.String()
 	}

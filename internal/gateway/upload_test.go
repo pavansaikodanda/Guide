@@ -149,7 +149,7 @@ func TestPhoneFilesUploadCheck(t *testing.T) {
 	}
 	mustStatus(t, upload(s, "Pictures/cat.png", "meow", false), StatusSettled)
 	res = s.Files(context.Background(), FilesRequest{Action: "upload", Paths: []string{"Pictures/cat.png"}, Check: true})
-	if res.Error != ErrInvalidArgument || !strings.Contains(res.Message, "already in the folder on Pinky's computer (4 B,") {
+	if res.Error != ErrInvalidArgument || !strings.Contains(res.Message, "already in the folder on Guide's computer (4 B,") {
 		t.Fatalf("check of a name that is taken: %+v", res)
 	}
 	res = s.Files(context.Background(), FilesRequest{Action: "upload", Paths: []string{"Pictures/cat.png"}, Check: true, Replace: true})
@@ -211,7 +211,7 @@ func TestPhoneFilesUploadLinks(t *testing.T) {
 	if err := os.Symlink(outside, filepath.Join(dir, "Pictures")); err != nil {
 		t.Fatal(err)
 	}
-	if res := upload(s, "notes.txt", "new", false); res.Error != ErrInvalidArgument || !strings.Contains(res.Message, "already in the folder on Pinky's computer") {
+	if res := upload(s, "notes.txt", "new", false); res.Error != ErrInvalidArgument || !strings.Contains(res.Message, "already in the folder on Guide's computer") {
 		t.Fatalf("upload over a link: %+v", res)
 	}
 	mustStatus(t, upload(s, "notes.txt", "new", true), StatusSettled)
@@ -259,7 +259,7 @@ func TestPhoneFilesUploadRules(t *testing.T) {
 	ig := newIPhoneGateway(t)
 	is, _ := connect(t, ig, "Files")
 	res := is.Files(context.Background(), FilesRequest{Action: "upload", Paths: []string{"cat.png"}, Body: bytes.NewReader([]byte("meow"))})
-	if res.Status != StatusSettled || !strings.HasSuffix(res.Message, "iPhone 17 has no Pinky folder, so it stays on the computer.") {
+	if res.Status != StatusSettled || !strings.HasSuffix(res.Message, "iPhone 17 has no Guide folder, so it stays on the computer.") {
 		t.Fatalf("upload for an iPhone: %+v", res)
 	}
 	res = is.Files(context.Background(), FilesRequest{Action: "upload", Paths: []string{"build/Tool.ipa"}, Body: bytes.NewReader([]byte("PK"))})

@@ -62,11 +62,11 @@ const windowActWait = 10 * time.Second
 
 // windowFailedNote tells the agent why it got device_locked although an
 // unlock window was open.
-const windowFailedNote = "Pinky could not unlock the phone with its saved PIN, so unlocking without asking has ended."
+const windowFailedNote = "Guide could not unlock the phone with its saved PIN, so unlocking without asking has ended."
 
 // windowStaleMessage answers an action that was about to run when the
 // phone locked, and that an unlock window unlocked (windowStale).
-const windowStaleMessage = "The phone locked just before the action, and Pinky unlocked it with its saved PIN, as the person allows for now. Nothing was done. Look at the screen and decide again."
+const windowStaleMessage = "The phone locked just before the action, and Guide unlocked it with its saved PIN, as the person allows for now. Nothing was done. Look at the screen and decide again."
 
 // unlockWindow is a phone's open unlock window. Guarded by g.mu.
 type unlockWindow struct {
@@ -382,7 +382,7 @@ func (g *Gateway) recordWindowUnlock(l *lease, start, until time.Time, err error
 	case errors.Is(err, driver.ErrLocked):
 		st.Text, st.Status = "Unlocking without asking failed: the phone did not accept the saved PIN. Unlock without asking has ended", "wrong_pin"
 	case errors.Is(err, driver.ErrPINNotEntered):
-		st.Text, st.Status = "Unlocking without asking failed: Pinky could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"
+		st.Text, st.Status = "Unlocking without asking failed: Guide could not get to the passcode screen and entered nothing. Unlock without asking has ended", "pin_not_entered"
 	case err != nil:
 		st.Text, st.Status = "Unlocking without asking failed. Unlock without asking has ended", string(ErrInternal)
 	}

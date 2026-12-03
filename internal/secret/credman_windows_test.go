@@ -48,7 +48,7 @@ func TestCredentialSaveHasDelete(t *testing.T) {
 		t.Fatalf("read = %q, %v", got, err)
 	}
 	if System().Has(account) {
-		t.Errorf("Pinky's own service sees the test credential")
+		t.Errorf("Guide's own service sees the test credential")
 	}
 	if err := s.Delete(account); err != nil {
 		t.Fatal(err)

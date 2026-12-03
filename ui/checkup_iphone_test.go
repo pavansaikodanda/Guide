@@ -253,7 +253,7 @@ func TestCheckupRefusedImage(t *testing.T) {
 	d.Info.DiskImage = &driver.DiskImage{Source: driver.DiskImageFromFolder, Build: "17B48", Version: "17.2.48.0", Dir: `C:\Users\me\AppData\Local\Pinky\DeveloperDiskImages\iOS_DDI\Restore`}
 	w, _ = a.iphoneCheckWords(d, ck)
 	if w.note != locales.CheckDiskImageRefusedNote() || !strings.Contains(w.text, `Pinky\DeveloperDiskImages`) {
-		t.Errorf("an image in Pinky's folder refused: %+v", w)
+		t.Errorf("an image in Guide's folder refused: %+v", w)
 	}
 	for _, source := range []string{driver.DiskImageFromMirror, driver.DiskImageFromEnv} {
 		d.Info.DiskImage = &driver.DiskImage{Source: source, Build: "27A5228h", Version: "27.1.5228.8"}

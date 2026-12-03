@@ -93,7 +93,7 @@ func TestCompanionBusy(t *testing.T) {
 	defer func(r time.Duration) { claimRetry = r }(claimRetry)
 	claimRetry = 100 * time.Millisecond
 	p, cl := claimPhone(t)
-	cl.busy(&companion.Error{Code: companion.CodeBusy, Message: "Pinky on the phone is using the phone",
+	cl.busy(&companion.Error{Code: companion.CodeBusy, Message: "Guide on the phone is using the phone",
 		Claim: companion.Claim{By: companion.ByPhone, Task: "Set a timer"}})
 	d, _ := quietDevice(t, p, "")
 	d.AgentWorking(true)
@@ -172,7 +172,7 @@ func TestCompanionOnPhoneStaysOn(t *testing.T) {
 	d.AgentWorking(false)
 	waitFor(t, "it says why", func() bool {
 		return slices.ContainsFunc(logs(), func(l string) bool {
-			return l == "android: phone: Pinky on the phone keeps the companion on (on-phone mode); leaving its service on"
+			return l == "android: phone: Guide on the phone keeps the companion on (on-phone mode); leaving its service on"
 		})
 	})
 	if !p.listed() {

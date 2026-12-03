@@ -48,7 +48,7 @@ func NewInstaller(l Location, logFile string, log *slog.Logger) (Installer, erro
 		if l.Problem != "" {
 			return nil, errors.New(l.Problem)
 		}
-		return nil, errors.New("this copy of Pinky wasn't unpacked from Pinky's archive, so it can't replace itself")
+		return nil, errors.New("this copy of Guide wasn't unpacked from Guide's archive, so it can't replace itself")
 	}
 	return &ArchiveInstaller{Dir: l.App, Exe: l.Exe, Log: logFile, Logger: log}, nil
 }
@@ -120,7 +120,7 @@ func (st *stagedArchive) Swap(opt StartOptions) error {
 		return fmt.Errorf("start the update helper: %w", err)
 	}
 	if s.Logger != nil {
-		s.Logger.Info("update: staged; installing once Pinky exits", "from", from, "to", st.version, "work", st.work, "helper", cmd.Process.Pid)
+		s.Logger.Info("update: staged; installing once Guide exits", "from", from, "to", st.version, "work", st.work, "helper", cmd.Process.Pid)
 	}
 	return cmd.Process.Release()
 }

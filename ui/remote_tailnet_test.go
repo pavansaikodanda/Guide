@@ -63,14 +63,14 @@ func TestRemoteAgentsTailnet(t *testing.T) {
 
 	set(RemoteTailnet{Name: "macbook.tail1234.ts.net"})
 	ta.waitFor(t, "the serve command", func() bool { tt.Frame(); return hasText(tt, "Agents on your tailnet") })
-	if !hasText(tt, "Command to serve Pinky on your tailnet") || !hasText(tt, "https://macbook.tail1234.ts.net/mcp") || hasText(tt, "Tailnet URL") {
+	if !hasText(tt, "Command to serve Guide on your tailnet") || !hasText(tt, "https://macbook.tail1234.ts.net/mcp") || hasText(tt, "Tailnet URL") {
 		t.Errorf("the serve command: %q", tt.Texts())
 	}
 
 	set(RemoteTailnet{Name: "macbook.tail1234.ts.net", URL: "https://macbook.tail1234.ts.net/mcp"})
 	ta.waitFor(t, "the tailnet URL", func() bool { tt.Frame(); return hasText(tt, "Tailnet URL") })
-	if hasText(tt, "Agents on your tailnet") || hasText(tt, "Command to serve Pinky on your tailnet") {
-		t.Errorf("the serve command stays once Tailscale serves Pinky: %q", tt.Texts())
+	if hasText(tt, "Agents on your tailnet") || hasText(tt, "Command to serve Guide on your tailnet") {
+		t.Errorf("the serve command stays once Tailscale serves Guide: %q", tt.Texts())
 	}
 	if err := tt.Click("Copy the tailnet url"); err != nil {
 		t.Fatal(err)

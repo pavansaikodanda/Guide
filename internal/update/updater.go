@@ -68,7 +68,7 @@ func (u *Updater) Where() Location {
 			u.mu.Lock()
 			u.Location = l
 			u.mu.Unlock()
-			u.logger().Info("update: where Pinky runs", "app", l.App, "updates", l.Method, "problem", l.Problem)
+			u.logger().Info("update: where Guide runs", "app", l.App, "updates", l.Method, "problem", l.Problem)
 		}
 	})
 	u.mu.Lock()
@@ -169,7 +169,7 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 	}
 	a, ok := f.Asset(u.platform())
 	if !ok {
-		return nil, fmt.Errorf("Pinky %s is out, but %w (%s)", f.Version, ErrNoAsset, u.platform())
+		return nil, fmt.Errorf("Guide %s is out, but %w (%s)", f.Version, ErrNoAsset, u.platform())
 	}
 	return &Release{Feed: f, Asset: a}, nil
 }
@@ -210,7 +210,7 @@ func (u *Updater) Prepare(ctx context.Context, r Release, progress func(done, to
 	loc := u.Where()
 	m := u.MethodFor(r)
 	if m == MethodManager {
-		return nil, fmt.Errorf("%s updates this Pinky: %s", loc.Manager, loc.Command)
+		return nil, fmt.Errorf("%s updates this Guide: %s", loc.Manager, loc.Command)
 	}
 	dir := u.Cache
 	if m == MethodDownload && u.Downloads != "" {

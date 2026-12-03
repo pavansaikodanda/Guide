@@ -69,7 +69,7 @@ func (l Location) CanReplace() bool { return l.Method == MethodSelf && l.Problem
 func Locate() Location {
 	exe, err := os.Executable()
 	if err != nil {
-		return Location{Method: MethodDownload, Problem: "Pinky could not find where it is installed."}
+		return Location{Method: MethodDownload, Problem: "Guide could not find where it is installed."}
 	}
 	if real, err := filepath.EvalSymlinks(exe); err == nil {
 		exe = real
@@ -114,7 +114,7 @@ func archiveLocation(exe string, writable func(dir string) error) Location {
 func folderProblem(dir string, writable func(dir string) error) string {
 	for _, d := range []string{dir, filepath.Dir(dir)} {
 		if writable(d) != nil {
-			return "Pinky can't write to " + d + ", where it is installed."
+			return "Guide can't write to " + d + ", where it is installed."
 		}
 	}
 	return ""

@@ -43,8 +43,8 @@ func TestCheckImage(t *testing.T) {
 	// With an image in Pinky's folder.
 	own := t.TempDir()
 	writeDiskImage(t, own, "27B52", "27.2.52.0")
-	if c := checkImage(ctx, l, own, true); c.Status != driver.CheckPass || !strings.Contains(c.Detail, "Pinky's folder 27B52") {
-		t.Errorf("an image in Pinky's folder: %+v", c)
+	if c := checkImage(ctx, l, own, true); c.Status != driver.CheckPass || !strings.Contains(c.Detail, "Guide's folder 27B52") {
+		t.Errorf("an image in Guide's folder: %+v", c)
 	}
 	// Below iOS 27 the screen and HID services are not asked for, but one
 	// of the image's own: iOS lists instruments with no image mounted.

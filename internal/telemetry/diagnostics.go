@@ -95,7 +95,7 @@ func (c *Client) Diagnostics(phones []driver.Info, extra ...string) Diagnostics 
 	if c != nil && c.opt.Version != "" {
 		version = c.opt.Version
 	}
-	fmt.Fprintf(&b, "Pinky %s · %s %s · %s · %s\n", version, OSName(sys.OS), sys.OSVersion, sys.Arch, sys.GoVersion)
+	fmt.Fprintf(&b, "Guide %s · %s %s · %s · %s\n", version, OSName(sys.OS), sys.OSVersion, sys.Arch, sys.GoVersion)
 	if c != nil {
 		stats := "off"
 		switch {
@@ -107,7 +107,7 @@ func (c *Client) Diagnostics(phones []driver.Info, extra ...string) Diagnostics 
 		fmt.Fprintf(&b, "Usage statistics and crash reports: %s\n", stats)
 		if crashes := c.Crashes(); len(crashes) > 0 {
 			r := crashes[0]
-			fmt.Fprintf(&b, "Last crash: %s (%s, Pinky %s): %s\n", r.Crashed.UTC().Format(time.DateTime), r.Process, r.Version, r.Reason)
+			fmt.Fprintf(&b, "Last crash: %s (%s, Guide %s): %s\n", r.Crashed.UTC().Format(time.DateTime), r.Process, r.Version, r.Reason)
 		}
 	}
 	for _, line := range extra {

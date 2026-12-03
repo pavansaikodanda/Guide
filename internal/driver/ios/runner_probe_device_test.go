@@ -42,7 +42,7 @@ func TestFindRunnerProbe(t *testing.T) {
 			t.Logf("runner %s name %q exe %q version %q signer %q", id, name, exe, ver, signer)
 		}
 	}
-	t.Logf("Pinky would use: %q", pickWDARunner(apps))
+	t.Logf("Guide would use: %q", pickWDARunner(apps))
 }
 
 // TestWDAStatusProbe asks WDA's /status on the phone's port 8100, through

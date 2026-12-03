@@ -440,7 +440,7 @@ func TestIdentityNewPhoneWaitsForThePerson(t *testing.T) {
 	p := s.provider(file)
 	in := listedAs(t, p, markSerial)
 	if in.State != driver.StateNeedsSetup || in.Setup != driver.SetupConfirmWiFi {
-		t.Fatalf("a phone Pinky never used: %s/%s, want needs setup/%s", in.State, in.Setup, driver.SetupConfirmWiFi)
+		t.Fatalf("a phone Guide never used: %s/%s, want needs setup/%s", in.State, in.Setup, driver.SetupConfirmWiFi)
 	}
 	if _, err := p.OpenDevice(context.Background(), markSerial); !errors.Is(err, driver.ErrOffline) {
 		t.Fatalf("OpenDevice = %v, want ErrOffline", err)

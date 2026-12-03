@@ -40,7 +40,7 @@ func TestCheckupOfXiaomiPhone(t *testing.T) {
 	ta.frameUntil(t, tt, "the checkup", func() bool { r := ta.checkupOf("redmi-k80"); return r != nil && r.have })
 	for _, want := range []string{"Checkup: Redmi K80", "2 items to fix", "System: HyperOS 2.0",
 		"Tapping and typing", locales.CheckInputRefused(), locales.CheckInputXiaomi(), locales.CheckInputXiaomiNote(),
-		"Pinky on the phone", locales.CheckCompanionMissing(), "Seeing the screen", "Working in the background", "Wi-Fi"} {
+		"Guide on the phone", locales.CheckCompanionMissing(), "Seeing the screen", "Working in the background", "Wi-Fi"} {
 		if !hasText(tt, want) {
 			t.Errorf("the checkup lacks %q: %q", want, tt.Texts())
 		}
@@ -99,7 +99,7 @@ func TestXiaomiThatRefusesUSBInstalls(t *testing.T) {
 	ta.sync()
 	ta.sel = "redmi-k80"
 	tt := mg.NewTester(ta.view, 1280, 820)
-	ta.frameUntil(t, tt, "the companion card", func() bool { return hasText(tt, "Install Pinky on the phone") })
+	ta.frameUntil(t, tt, "the companion card", func() bool { return hasText(tt, "Install Guide on the phone") })
 	if hasText(tt, locales.CompanionShowAPK()) || hasText(tt, locales.CompanionByHandHow()) {
 		t.Errorf("the APK shows before an install failed: %q", tt.Texts())
 	}
@@ -139,12 +139,12 @@ func TestXiaomiThatRefusesUSBInstalls(t *testing.T) {
 		t.Errorf("the card after the refusal: %q", tt.Texts())
 	}
 	ta.api.SetInstallError("redmi-k80", nil)
-	if err := tt.Click("Install Pinky on Redmi K80"); err != nil {
+	if err := tt.Click("Install Guide on Redmi K80"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if hasText(tt, locales.CompanionShowAPK()) {
-		t.Errorf("the APK shows while Pinky installs: %q", tt.Texts())
+		t.Errorf("the APK shows while Guide installs: %q", tt.Texts())
 	}
 	ta.frameUntil(t, tt, "the install", func() bool { return ta.comp.installing["redmi-k80"].IsZero() })
 	if _, ok := ta.comp.byHand["redmi-k80"]; ta.comp.err["redmi-k80"] != "" || ok || hasText(tt, locales.CompanionShowAPK()) {
@@ -259,7 +259,7 @@ func TestAddAndroidSteps(t *testing.T) {
 	if ta.droid.brand != "xiaomi" {
 		t.Errorf("the steps did not switch to Xiaomi's: %q", ta.droid.brand)
 	}
-	for _, want := range []string{"Pinky recognized HyperOS 2.0 on Redmi K80: these are its steps.", "Check the phone",
+	for _, want := range []string{"Guide recognized HyperOS 2.0 on Redmi K80: these are its steps.", "Check the phone",
 		locales.CheckInputXiaomi(), "Done", "Check again"} {
 		if !hasText(tt, want) {
 			t.Errorf("after the phone came online, no %q: %q", want, tt.Texts())
@@ -429,7 +429,7 @@ func TestAddAndroidOtherServer(t *testing.T) {
 	inLanguage(t, "zh-Hans")
 	ta := newTestAppWith(t, fakeapi.Options{Scenario: fakeapi.NoPhones, Speed: 50, HoldSetup: true})
 	ta.app.api = hostAPI{ta.api, driver.HostCheck{Missing: "adb_other_server",
-		Detail: "Another program's adb server, on port 5049, holds Redmi K70 over USB, so the adb server Pinky uses cannot reach it."}}
+		Detail: "Another program's adb server, on port 5049, holds Redmi K70 over USB, so the adb server Guide uses cannot reach it."}}
 	ta.sync()
 	ta.page = pageAddPhone
 	ta.add.reset(ta.app)
@@ -458,7 +458,7 @@ func TestCheckupHostWords(t *testing.T) {
 	// the words, and first among the steps of an Android phone that is not
 	// connected.
 	held := driver.Check{ID: driver.CheckHost, Status: driver.CheckFail, Fix: "adb_other_server",
-		Detail: "Another program's adb server, on port 5049, holds Redmi K70 over USB, so the adb server Pinky uses cannot reach it."}
+		Detail: "Another program's adb server, on port 5049, holds Redmi K70 over USB, so the adb server Guide uses cannot reach it."}
 	w = ta.checkWords(android, gateway.CheckupView{}, held)
 	if w.title != locales.CheckADBTitle() || w.text != locales.CheckHostADBOtherServer("5049") || !strings.Contains(w.text, "adb -P 5049 kill-server") || !w.detail {
 		t.Errorf("another adb server: %+v", w)

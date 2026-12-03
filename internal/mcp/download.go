@@ -46,10 +46,10 @@ func (s *Server) result(req *sdk.CallToolRequest, remote bool, res *gateway.Resu
 	if !remote || len(res.Saved) == 0 {
 		return render(res)
 	}
-	base, where := "", " at the address you reach Pinky's /mcp at"
+	base, where := "", " at the address you reach Guide's /mcp at"
 	if req != nil && req.Extra != nil {
 		if b := req.Extra.Header.Get(linkBaseHeader); b != "" {
-			base, where = b, " (if this address does not reach Pinky from your machine, use the one you reach its /mcp at, with the same path)"
+			base, where = b, " (if this address does not reach Guide from your machine, use the one you reach its /mcp at, with the same path)"
 		}
 	}
 	it := "it"
@@ -58,7 +58,7 @@ func (s *Server) result(req *sdk.CallToolRequest, remote bool, res *gateway.Resu
 	}
 	var b strings.Builder
 	b.WriteString(res.Message)
-	fmt.Fprintf(&b, "\nPinky keeps the files on its own computer. Download %s from your own shell%s within %s; each link works once:",
+	fmt.Fprintf(&b, "\nGuide keeps the files on its own computer. Download %s from your own shell%s within %s; each link works once:",
 		it, where, approxMinutes(downloadTTL))
 	for _, f := range res.Saved {
 		fmt.Fprintf(&b, "\ncurl -fsS -o %s '%s'", shellQuote(path.Base(f.Name)), base+DownloadPath+s.newDownload(f.Path))
@@ -124,7 +124,7 @@ func (s *Server) serveDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	f, size, err := openRegular(d.path)
 	if err != nil {
-		reply(http.StatusNotFound, "The file is no longer on Pinky's computer.")
+		reply(http.StatusNotFound, "The file is no longer on Guide's computer.")
 		return
 	}
 	defer f.Close()

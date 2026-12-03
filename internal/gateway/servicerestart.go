@@ -216,10 +216,10 @@ func (g *Gateway) noteRestartLocked(p driver.Platform, at time.Time) {
 // for its phone, which the service had lost (lost), or for another one.
 func restartedNote(name string, lost bool) string {
 	if lost {
-		return fmt.Sprintf("This computer's device service (usbmuxd) had lost %s on Wi-Fi, so Pinky restarted it without a password, as the person allowed in Settings › Phones. "+
+		return fmt.Sprintf("This computer's device service (usbmuxd) had lost %s on Wi-Fi, so Guide restarted it without a password, as the person allowed in Settings › Phones. "+
 			"Every iPhone and iPad on this computer disconnected for a second or two.", name)
 	}
-	return fmt.Sprintf("Pinky restarted this computer's device service (usbmuxd), which had lost another phone on Wi-Fi, so %s disconnected for a second or two: "+
+	return fmt.Sprintf("Guide restarted this computer's device service (usbmuxd), which had lost another phone on Wi-Fi, so %s disconnected for a second or two: "+
 		"if your last action seemed to fail, observe before you repeat it.", name)
 }
 
@@ -271,19 +271,19 @@ func (g *Gateway) recoverLost(ctx context.Context, l *lease) {
 // holds g.mu.
 func deviceServiceHelpLocked(d *device) string {
 	if restartInVainLocked(d) {
-		return "Pinky restarted the device service without a password, as the person allowed in Settings › Phones, but that did not bring the phone back, " +
-			"and Pinky will not restart it again by itself for this phone. Only a person can help now: by plugging the phone in with a cable, " +
+		return "Guide restarted the device service without a password, as the person allowed in Settings › Phones, but that did not bring the phone back, " +
+			"and Guide will not restart it again by itself for this phone. Only a person can help now: by plugging the phone in with a cable, " +
 			"or by checking its network (the same Wi-Fi as this computer, no VPN in the way). " +
 			"If nobody is at the computer, as in a scheduled or unattended run, do not wait for it: release it with phone_release and use another phone, " +
 			"or end the task. Otherwise ask them with phone_handoff; it ends by itself once the phone is back."
 	}
 	if r := d.serviceRestarted; !r.IsZero() && time.Since(r) < quietRestartEvery {
-		return fmt.Sprintf("Pinky restarted the device service without a password %s ago, as the person allowed in Settings › Phones, but the phone is not back yet. "+
+		return fmt.Sprintf("Guide restarted the device service without a password %s ago, as the person allowed in Settings › Phones, but the phone is not back yet. "+
 			"It may take a minute: call phone_observe again in a little while. If it stays lost, release it with phone_release and use another phone, "+
 			"or end the task saying the phone needs the device service restarted.", approval.Human(time.Since(r)))
 	}
 	if d.quietRestart {
-		return fmt.Sprintf("The person allowed Pinky to restart the device service without a password (Settings › Phones), and Pinky does so by itself "+
+		return fmt.Sprintf("The person allowed Guide to restart the device service without a password (Settings › Phones), and Guide does so by itself "+
 			"once no iPhone or iPad on this computer is in the middle of an action, at most once every %s: call phone_observe again in a minute. "+
 			"If it stays lost, release it with phone_release and use another phone, or end the task.", approval.Human(quietRestartEvery))
 	}

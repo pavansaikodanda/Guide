@@ -239,7 +239,7 @@ func TestReleaseExportRecordingAllowed(t *testing.T) {
 		mp4.Name != base+"-"+id+".mp4" || filepath.Dir(mp4.Path) != dir || mp4.Size == 0 {
 		t.Fatalf("names %+v", res.Saved)
 	}
-	if !strings.Contains(res.Message, "Released Pixel 9. Saved the report as "+html.Name+" (its steps, with the screenshots Pinky kept, and its screen recording), "+
+	if !strings.Contains(res.Message, "Released Pixel 9. Saved the report as "+html.Name+" (its steps, with the screenshots Guide kept, and its screen recording), "+
 		js.Name+" (the same as data) and "+mp4.Name+" (the recording, which the person allowed you).") || res.Note != "" {
 		t.Fatalf("message %q", res.Message)
 	}
@@ -275,7 +275,7 @@ func TestReleaseExportRecordingDeclined(t *testing.T) {
 	res := s.Release(ctx, ReleaseRequest{Summary: "Done.", Export: true})
 	mustStatus(t, res, StatusSettled)
 	if len(res.Saved) != 2 || res.Note != "Not this one." ||
-		!strings.HasSuffix(res.Message, " You did not get the screen recording: the person declined, and it stays on Pinky's computer.") {
+		!strings.HasSuffix(res.Message, " You did not get the screen recording: the person declined, and it stays on Guide's computer.") {
 		t.Fatalf("%+v", res)
 	}
 	page, task := readExport(t, res)

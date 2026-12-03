@@ -113,7 +113,7 @@ func (p *Provider) scanOthers() {
 	held = p.stillHeld(held, o.listed)
 	for _, h := range held {
 		if !slices.Contains(o.held, h) {
-			p.cfg.infof("android: another program's adb server, on port %d, holds %s over USB, which the adb server Pinky uses cannot reach; Pinky leaves it running", h.port, nonEmptyModel(h.model))
+			p.cfg.infof("android: another program's adb server, on port %d, holds %s over USB, which the adb server Guide uses cannot reach; Guide leaves it running", h.port, nonEmptyModel(h.model))
 		}
 	}
 	o.held = held
@@ -167,7 +167,7 @@ func (p *Provider) checkOthers() driver.HostCheck {
 	}
 	phones := strings.Join(models, " and ")
 	return driver.HostCheck{Missing: hostADBOtherServer,
-		Detail: fmt.Sprintf("Another program's adb server, on port %d, holds %s over USB, so the adb server Pinky uses cannot reach it. Quit the program that started it, or, once you are sure nothing else uses it, run `adb -P %d kill-server`: Pinky then gets the phone.", port, phones, port)}
+		Detail: fmt.Sprintf("Another program's adb server, on port %d, holds %s over USB, so the adb server Guide uses cannot reach it. Quit the program that started it, or, once you are sure nothing else uses it, run `adb -P %d kill-server`: Guide then gets the phone.", port, phones, port)}
 }
 
 func nonEmptyModel(model string) string {

@@ -24,7 +24,7 @@ func (a *API) FindOnWiFi() string {
 	d := &device{
 		info: driver.Info{ID: id, Platform: driver.IOS, Name: "Sam's iPad", Model: "iPad Pro 11-inch (3rd generation)", OSVersion: "27.0.1",
 			Connection: "wifi", Backend: "coredevice", State: driver.StateNeedsSetup, Setup: driver.SetupConfirmWiFi,
-			Detail: "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and Pinky has not used it. Pinky leaves it alone until you choose Use in Pinky."},
+			Detail: "Found on Wi-Fi: this iPhone or iPad was paired with this computer before, in Finder or Xcode, and Guide has not used it. Guide leaves it alone until you choose Use in Guide."},
 		width: 1668, height: 2388, codec: driver.HEVC, source: "testsrc",
 	}
 	if !a.wifiOff {
@@ -121,7 +121,7 @@ func (a *API) LoseOnOwnHotspot(deviceID string) {
 		d.info.Connection = "wifi"
 		setStep(&d.info, driver.Info{State: driver.StateNeedsSetup, Setup: driver.SetupOwnHotspot,
 			Detail: "This Mac is on the iPhone's own Personal Hotspot, where macOS's device service (usbmuxd) does not reach the iPhone over the network, " +
-				"and the iPhone does not answer Pinky over the hotspot either. " +
+				"and the iPhone does not answer Guide over the hotspot either. " +
 				"A cable brings it back, or the Mac and the iPhone on the same other Wi-Fi network. Restarting the service does not help."})
 	}
 	a.mu.Unlock()
@@ -172,7 +172,7 @@ func (a *API) ChangeOnWiFi(deviceID string) {
 	if d := a.device(deviceID); d != nil {
 		d.info.Connection = "wifi"
 		setStep(&d.info, driver.Info{State: driver.StateNeedsSetup, Setup: driver.SetupPhoneChanged,
-			Detail: "This is not the phone Pinky set up under this name: it lacks the mark Pinky left on it. Trust it if you reset it or paired it again, or plug it in."})
+			Detail: "This is not the phone Guide set up under this name: it lacks the mark Guide left on it. Trust it if you reset it or paired it again, or plug it in."})
 	}
 	a.mu.Unlock()
 	a.emit(gateway.Event{Kind: gateway.EventDevices, DeviceID: deviceID})

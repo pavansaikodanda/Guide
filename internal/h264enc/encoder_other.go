@@ -41,5 +41,5 @@ func (e *Encoder) Close() {}
 
 // Available says that this system has no H.264 encoder Pinky can call.
 func Available() error {
-	return fmt.Errorf("encoding H.264 needs VideoToolbox on macOS or FFmpeg's encoders on Windows, and this system has none Pinky can call: %w", driver.ErrUnsupported)
+	return fmt.Errorf("encoding H.264 needs VideoToolbox on macOS or FFmpeg's encoders on Windows, and this system has none Guide can call: %w", driver.ErrUnsupported)
 }

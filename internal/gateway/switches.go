@@ -206,8 +206,8 @@ func (req DeviceRequest) check() (want []switchSet, resets []string, res *Result
 }
 
 func noSwitches(name string) string {
-	return name + " has no switches Pinky can set: phone_device works on Android phones and emulators, iOS Simulators, and iPhones and iPads through Pinky on the iPhone. " +
-		"On an iPhone or iPad left on Automatic in Settings › Phones, a change moves the task to Pinky on the iPhone by itself when it is installed."
+	return name + " has no switches Guide can set: phone_device works on Android phones and emulators, iOS Simulators, and iPhones and iPads through Guide on the iPhone. " +
+		"On an iPhone or iPad left on Automatic in Settings › Phones, a change moves the task to Guide on the iPhone by itself when it is installed."
 }
 
 // readSwitches reads every switch.
@@ -316,7 +316,7 @@ func (g *Gateway) setSwitches(ctx context.Context, l *lease, req DeviceRequest, 
 	default:
 		res.Message = joinSteps(done) + "."
 		if len(sets) > 0 {
-			res.Message += " Pinky puts the phone's settings back when the task ends; reset puts them back sooner."
+			res.Message += " Guide puts the phone's settings back when the task ends; reset puts them back sooner."
 		}
 	}
 	if !changedScreen {
@@ -380,7 +380,7 @@ func (g *Gateway) askSettings(ctx context.Context, l *lease, req DeviceRequest, 
 	var info approval.Info
 	if id == "" {
 		title := switchSteps(sets) + "?"
-		detail := s.agent.Name + " · Pinky puts it back when the task ends"
+		detail := s.agent.Name + " · Guide puts it back when the task ends"
 		if c := strings.TrimSpace(req.Intent); c != "" {
 			detail = s.agent.Name + " · " + c
 		}

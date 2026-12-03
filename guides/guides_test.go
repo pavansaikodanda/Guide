@@ -32,7 +32,7 @@ var ruleWords = regexp.MustCompile(`(?i)\b(ignore|bypass|get around|work ?around
 func TestGuidesHoldNoRules(t *testing.T) {
 	for _, g := range All() {
 		if m := ruleWords.FindString(g.Body); m != "" {
-			t.Errorf("guide %s says %q: describe the app, leave the rules to Pinky", g.ID, m)
+			t.Errorf("guide %s says %q: describe the app, leave the rules to Guide", g.ID, m)
 		}
 		for _, line := range strings.Split(g.Body, "\n") {
 			if !strings.HasPrefix(line, "- ") {

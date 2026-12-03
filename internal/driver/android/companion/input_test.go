@@ -78,7 +78,7 @@ func TestInputErrorCodes(t *testing.T) {
 		if req["cmd"] == "global" {
 			return &Error{Code: CodeNotFocused, Message: "display 7 does not have the focus"}
 		}
-		return &Error{Code: CodeOwnUI, Message: "that is Pinky's own screen"}
+		return &Error{Code: CodeOwnUI, Message: "that is Guide's own screen"}
 	}
 	if err := c.Global(ctx, 7, "back"); !IsCode(err, CodeNotFocused) {
 		t.Fatalf("back: %v", err)

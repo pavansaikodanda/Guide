@@ -171,11 +171,11 @@ func (h *helper) mark(name, content string) {
 func runHelper(j helperJob, ops helperOps) error {
 	h := &helper{job: j, ops: ops}
 	exe := filepath.Join(j.Dir, j.Exe)
-	h.say("waiting for Pinky (pid %d) to quit, to install %s", j.PID, j.Version)
+	h.say("waiting for Guide (pid %d) to quit, to install %s", j.PID, j.Version)
 	if !ops.exited(j.PID, helperAppWait) {
-		h.say("Pinky (pid %d) still runs after %s; not updating", j.PID, helperAppWait)
+		h.say("Guide (pid %d) still runs after %s; not updating", j.PID, helperAppWait)
 		h.mark("done", "")
-		return errors.New("Pinky did not quit")
+		return errors.New("Guide did not quit")
 	}
 	old := h.path("old")
 	ours, err := entries(j.Dir)
@@ -291,7 +291,7 @@ func (h *helper) waitUp(p helperProc) (helperProc, string) {
 // version, which learns why from rolled-back.
 func (h *helper) rollBack(why string, procs ...helperProc) error {
 	j := h.job
-	h.say("Pinky %s %s; putting the old version back", j.Version, why)
+	h.say("Guide %s %s; putting the old version back", j.Version, why)
 	for _, p := range procs {
 		if p == nil {
 			continue

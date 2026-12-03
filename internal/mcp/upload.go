@@ -141,17 +141,17 @@ func (s *Server) newUploadLink(ctx context.Context, req *sdk.CallToolRequest, gs
 	s.uploads[token] = &uploadLink{gs: gs, device: res.Device, path: name, replace: fr.Replace, expires: now.Add(uploadTTL)}
 	s.mu.Unlock()
 
-	url, where := UploadPath+token, " at the address you reach Pinky's /mcp at"
+	url, where := UploadPath+token, " at the address you reach Guide's /mcp at"
 	if req.Extra != nil {
 		if base := req.Extra.Header.Get(linkBaseHeader); base != "" {
 			// Through a tunnel or proxy, this may be Pinky's own address.
-			url, where = base+UploadPath+token, " (if this address does not reach Pinky from your machine, use the one you reach its /mcp at, with the same path)"
+			url, where = base+UploadPath+token, " (if this address does not reach Guide from your machine, use the one you reach its /mcp at, with the same path)"
 		}
 	}
 	return render(&gateway.Result{Status: gateway.StatusSettled, DeviceName: res.DeviceName, Message: fmt.Sprintf(
 		"Send the file to this link%s within %s, once, as the request body (up to %s), from your own shell:\n"+
 			"curl --upload-file <your file> '%s'\n"+
-			"Pinky saves it as %s in its folder for the phone, on its own computer, and answers with how it went. %s",
+			"Guide saves it as %s in its folder for the phone, on its own computer, and answers with how it went. %s",
 		where, approxMinutes(uploadTTL), gateway.SizeText(gateway.MaxUpload), url, name, res.Message)})
 }
 
@@ -201,7 +201,7 @@ func (s *Server) serveUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.ContentLength > gateway.MaxUpload {
-		reply(http.StatusRequestEntityTooLarge, fmt.Sprintf("The file is larger than %s, more than Pinky takes. Nothing was saved.", gateway.SizeText(gateway.MaxUpload)))
+		reply(http.StatusRequestEntityTooLarge, fmt.Sprintf("The file is larger than %s, more than Guide takes. Nothing was saved.", gateway.SizeText(gateway.MaxUpload)))
 		return
 	}
 	u := s.takeUpload(strings.TrimPrefix(r.URL.Path, UploadPath))

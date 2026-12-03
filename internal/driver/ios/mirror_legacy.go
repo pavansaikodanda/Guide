@@ -65,7 +65,7 @@ func (p *Provider) LegacyDiskImageMirror(version string) (driver.DiskImageMirror
 // folder, checking both files before they can be used to mount a phone.
 func (p *Provider) DownloadLegacyDiskImage(ctx context.Context, version string, progress func(done, total int64)) error {
 	if p.DiskImageDir == "" {
-		return errors.New("Pinky has no folder to keep the developer disk image in")
+		return errors.New("Guide has no folder to keep the developer disk image in")
 	}
 	minor, err := legacyMirrorVersion(version)
 	if err != nil {

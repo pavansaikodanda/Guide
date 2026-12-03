@@ -386,7 +386,7 @@ func (a fakeProperties) Get(msg dbus.Message, iface, name string) (dbus.Variant,
 
 func TestSecretServiceSaveRevealDelete(t *testing.T) {
 	f := startFakeService(t, startBus(t))
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 
@@ -463,7 +463,7 @@ func TestSecretServiceSaveRevealDelete(t *testing.T) {
 // already; Reveal still unlocks it, asking the person.
 func TestSecretServiceLockRefusedWhenLocked(t *testing.T) {
 	f := startFakeService(t, startBus(t))
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 	if err := s.Save("pin:a", "1234"); err != nil {
@@ -497,7 +497,7 @@ func TestSecretServiceLockRefusedWhenLocked(t *testing.T) {
 // revealed without asking.
 func TestSecretServiceLockRefusedWhenOpen(t *testing.T) {
 	f := startFakeService(t, startBus(t))
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 	if err := s.Save("pin:a", "1234"); err != nil {
@@ -517,7 +517,7 @@ func TestSecretServiceLockRefusedWhenOpen(t *testing.T) {
 func TestSecretServiceCancelCreate(t *testing.T) {
 	f := startFakeService(t, startBus(t))
 	f.set("dismiss")
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	if err := s.Save("pin:a", "1234"); !errors.Is(err, ErrCancelled) {
 		t.Fatalf("Save with the keyring's creation dismissed = %v, want ErrCancelled", err)
 	}
@@ -528,7 +528,7 @@ func TestSecretServiceCancelCreate(t *testing.T) {
 
 func TestSecretServiceMissing(t *testing.T) {
 	startBus(t) // a bus without a Secret Service
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	if s.Has("pin:a") {
 		t.Fatal("Has without a Secret Service")
 	}
@@ -543,7 +543,7 @@ func TestSecretServiceNoBus(t *testing.T) {
 	// says, so on a Linux desktop this test reached the person's own
 	// session bus and their real keyring.
 	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path="+filepath.Join(t.TempDir(), "bus"))
-	s := newSecretService("app.pinky.desktop.test", "Pinky test")
+	s := newSecretService("app.pinky.desktop.test", "Guide test")
 	if s.Has("pin:a") {
 		t.Fatal("Has without a session bus")
 	}

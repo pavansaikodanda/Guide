@@ -757,11 +757,11 @@ func tailnetDiagnostics(ctx context.Context, tn tailnetter, phones []driver.Info
 		}
 		switch m, known := model[ph.ID]; {
 		case known:
-			parts = append(parts, "Pinky's "+m)
+			parts = append(parts, "Guide's "+m)
 		case ph.ID != "":
-			parts = append(parts, "a phone Pinky has seen")
+			parts = append(parts, "a phone Guide has seen")
 		default:
-			parts = append(parts, "not one of Pinky's phones")
+			parts = append(parts, "not one of Guide's phones")
 		}
 		switch {
 		case ph.Connected && ph.Relayed:

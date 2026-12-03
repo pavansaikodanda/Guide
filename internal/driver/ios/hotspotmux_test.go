@@ -171,7 +171,7 @@ func (h *hotspotTest) waitPhones(t *testing.T, want string) {
 		time.Sleep(5 * time.Millisecond)
 	}
 	if got != want {
-		t.Fatalf("Pinky's usbmuxd lists %q, want %q", got, want)
+		t.Fatalf("Guide's usbmuxd lists %q, want %q", got, want)
 	}
 }
 
@@ -225,7 +225,7 @@ func TestHotspotMux(t *testing.T) {
 	}
 	h.waitPhones(t, "IPHONE@172.20.10.1")
 	if got := listed(t, h.Provider)["IPHONE"]; got.State != driver.StateOnline || got.Connection != "wifi" {
-		t.Fatalf("through Pinky's usbmuxd: %+v; want online over Wi-Fi", got)
+		t.Fatalf("through Guide's usbmuxd: %+v; want online over Wi-Fi", got)
 	}
 	h.after(lostAfter)
 	if got := listed(t, h.Provider)["IPHONE"]; got.State != driver.StateOnline {
@@ -291,7 +291,7 @@ func TestHotspotMuxNoAnswer(t *testing.T) {
 		t.Fatalf("not answering on its hotspot either: %+v", got)
 	}
 	if got := h.phones(); got != "" {
-		t.Errorf("Pinky's usbmuxd lists %q", got)
+		t.Errorf("Guide's usbmuxd lists %q", got)
 	}
 }
 

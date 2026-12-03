@@ -114,8 +114,8 @@ func TestKilledPinkyEndsItsRun(t *testing.T) {
 
 	pinky.Process.Kill()
 	pinky.Wait()
-	waitGone(t, "xcodebuild outlived Pinky", func() bool { return !alive(xcodebuild) && !alive(child) })
-	waitGone(t, "the run's folder outlived Pinky", func() bool {
+	waitGone(t, "xcodebuild outlived Guide", func() bool { return !alive(xcodebuild) && !alive(child) })
+	waitGone(t, "the run's folder outlived Guide", func() bool {
 		_, err := os.Stat(dir)
 		return os.IsNotExist(err)
 	})

@@ -223,7 +223,7 @@ func (p *Provider) hotspotMux(ids []string, local netip.Addr) {
 		}
 	}
 	if len(added) > 0 {
-		p.logger().Info("iphone: this Mac is on the phone's Personal Hotspot, where usbmuxd does not reach it; looking for it there with Pinky's own usbmuxd",
+		p.logger().Info("iphone: this Mac is on the phone's Personal Hotspot, where usbmuxd does not reach it; looking for it there with Guide's own usbmuxd",
 			"devices", added, "addr", hotspotPhone, "local", local)
 	}
 	if m.stop == nil {

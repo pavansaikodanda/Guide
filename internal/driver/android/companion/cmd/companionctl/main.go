@@ -31,9 +31,9 @@ commands:
   installed            print the installed version
   enable               turn the accessibility service on and leave it on
   keepon               turn it on and keep it on until it is turned off
-                       (idle_disable_ms 0), as Pinky's Install did until
+                       (idle_disable_ms 0), as Guide's Install did until
                        2026-11-08, to put a phone back as it was
-  disable              remove Pinky's entry from the setting
+  disable              remove Guide's entry from the setting
   status               show whether the service is listed and answering
   ping                 print the ping result
   tree [-raw] [-ime] [-display N]
@@ -42,8 +42,8 @@ commands:
                        write TEXT into the focused (or chosen) field
   events [KIND...]     print events until interrupted; without "claim"
                        among the kinds, the phone counts it as a desktop
-                       Pinky's implicit claim
-  claim [-task T]      claim the phone as desktop Pinky does while its
+                       Guide's implicit claim
+  claim [-task T]      claim the phone as desktop Guide does while its
                        agent works, print claim events, and give it back
                        when interrupted; Stop on the phone ends it sooner
   idle [MAX_MS]        wait for the screen to settle
@@ -57,7 +57,7 @@ commands:
 
 Commands from ping on turn the service on for their run and restore
 enabled_accessibility_services afterwards; -keep leaves it on. "enable"
-leaves it on; "disable" removes Pinky's entry whoever added it;
+leaves it on; "disable" removes Guide's entry whoever added it;
 "coldstart" leaves the service as it found it. -dev talks to the
 development build (app.pinky.companion.dev, what make companion builds)
 instead of the release build.`
@@ -219,7 +219,7 @@ func tree(ctx context.Context, c *companion.Client, args []string) error {
 	raw := fs.Bool("raw", false, "print the raw JSON tree")
 	ime := fs.Bool("ime", false, "include the keyboard")
 	bars := fs.Bool("bars", false, "include the status and navigation bars")
-	display := fs.Int("display", 0, "the display to read, such as Pinky's background display")
+	display := fs.Int("display", 0, "the display to read, such as Guide's background display")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}

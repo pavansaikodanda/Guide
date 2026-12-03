@@ -32,7 +32,7 @@ var (
 // computer still sleeps when idle; keepAwake stops that while tasks run.
 // Other systems do not slow down apps out of sight.
 func keepRunning() {
-	runningOnce.Do(func() { mygo.Power.KeepRunning("Pinky is connected to phones") })
+	runningOnce.Do(func() { mygo.Power.KeepRunning("Guide is connected to phones") })
 }
 
 // keepAwake keeps the computer from sleeping when idle while on, as while

@@ -149,7 +149,7 @@ func TestLimitEmulators(t *testing.T) {
 		t.Errorf("listed %+v", infos)
 	}
 	if v := avdNamed(t, p, "pinky-api36"); !v.Running || v.DeviceID != "emulator-5558" {
-		t.Errorf("Pinky's emulator: %+v", v)
+		t.Errorf("Guide's emulator: %+v", v)
 	}
 
 	// It quits: no longer Pinky's, even should another take its port.
@@ -165,7 +165,7 @@ func TestLimitEmulators(t *testing.T) {
 	emulators("emulator-5554", "pinky-api29")
 	fx.portErr = errors.New("the emulator quit: ERROR | port used")
 	if err := p.StartVirtual(ctx, "pinky-api36"); err == nil {
-		t.Error("started on a port Pinky did not pick")
+		t.Error("started on a port Guide did not pick")
 	}
 	fx.mu.Lock()
 	ports := slices.Clone(fx.ports)

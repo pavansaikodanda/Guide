@@ -52,7 +52,7 @@ type StartOptions struct {
 }
 
 // ErrSignature means a downloaded Pinky.app is not signed by Pinky's team.
-var ErrSignature = errors.New("the update is not signed by Pinky's developer")
+var ErrSignature = errors.New("the update is not signed by Guide's developer")
 
 // ErrNotarized means a downloaded Pinky.app, signed by Pinky's team, has
 // no notarization ticket from Apple.

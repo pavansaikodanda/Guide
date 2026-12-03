@@ -234,7 +234,7 @@ func TestAlwaysAllowPerAgentAndPhone(t *testing.T) {
 	install := gateway.NeedView{Rule: "Installing from the computer", Agent: "Claude Code", DeviceName: "Pixel 9", App: "Tool"}
 	for n, want := range map[*gateway.NeedView][2]string{
 		&settings: {"Always allow Claude Code to change settings on Pixel 9",
-			"Claude Code no longer asks to change settings on Pixel 9. Pinky still puts them back when each task ends. Change it in Settings."},
+			"Claude Code no longer asks to change settings on Pixel 9. Guide still puts them back when each task ends. Change it in Settings."},
 		&logs: {"Always allow Claude Code to read the logs of Crash Test on Pixel 9",
 			"Claude Code no longer asks to read the logs of Crash Test on Pixel 9. Change it in Settings."},
 		&install: {"Always allow Claude Code to install Tool from this signer on Pixel 9",

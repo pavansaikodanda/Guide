@@ -83,7 +83,7 @@ func TestProbe(t *testing.T) {
 			// Pinky; the development build's, Pinky (dev), is not it.
 			name: "bound, renamed", app: Release,
 			sections: with(probeUIAutomation, map[string]string{"a11y": `User state[attributes:{id=0, installedServiceCount=2, Ui Automation[eventTypes=TYPES_ALL_MASK, notificationTimeout=0]
-     Bound services:{Service[label=Pinky (dev), feedbackType[FEEDBACK_GENERIC]], Service[label=Pinky, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=TYPES_ALL_MASK, notificationTimeout=0]}
+     Bound services:{Service[label=Guide (dev), feedbackType[FEEDBACK_GENERIC]], Service[label=Guide, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=TYPES_ALL_MASK, notificationTimeout=0]}
      Enabled services:{{app.pinky.companion/app.pinky.companion.PinkyAccessibilityService}}
      Binding services:{}]
 `, "socket": "1\n"}),
@@ -92,7 +92,7 @@ func TestProbe(t *testing.T) {
 		{
 			name: "renamed development build bound, release not", app: Release,
 			sections: with(probeUIAutomation, map[string]string{"a11y": `User state[attributes:{id=0, installedServiceCount=1}
-     Bound services:{Service[label=Pinky (dev), feedbackType[FEEDBACK_GENERIC]]}
+     Bound services:{Service[label=Guide (dev), feedbackType[FEEDBACK_GENERIC]]}
      Enabled services:{{app.pinky.companion/app.pinky.companion.PinkyAccessibilityService}}
      Binding services:{}]
 `}),

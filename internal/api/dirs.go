@@ -239,7 +239,7 @@ func readToken(path string) (string, error) {
 			return tok, nil
 		}
 		if wait == 50 {
-			return "", fmt.Errorf("agent token %s is empty; delete it and restart Pinky", path)
+			return "", fmt.Errorf("agent token %s is empty; delete it and restart Guide", path)
 		}
 		time.Sleep(20 * time.Millisecond)
 	}

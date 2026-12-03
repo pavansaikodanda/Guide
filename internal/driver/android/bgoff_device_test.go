@@ -49,7 +49,7 @@ func openOff(t *testing.T, ctx context.Context) *Device {
 		t.Skip("the phone's screen is on: someone may be using it; let it time out first")
 	}
 	if !p.locked {
-		t.Skip("the phone is not locked: Pinky turns its screen on, dark, only on a locked phone")
+		t.Skip("the phone is not locked: Guide turns its screen on, dark, only on a locked phone")
 	}
 	return d
 }
@@ -315,7 +315,7 @@ func TestDeviceBackgroundPerson(t *testing.T) {
 	wait("after the power key", 5*time.Second, func(p phonePower) bool { return !p.interactive })
 	time.Sleep(2 * darkPoll)
 	if p := phonePowerOf(t, ctx, d); p.interactive {
-		t.Errorf("Pinky woke the phone after the person turned it off: %+v", p)
+		t.Errorf("Guide woke the phone after the person turned it off: %+v", p)
 	}
 	_, err = b.Observe(ctx, driver.ObserveOptions{})
 	if !errors.Is(err, driver.ErrLocked) {

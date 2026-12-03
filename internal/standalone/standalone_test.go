@@ -285,7 +285,7 @@ func TestTaskThroughTheControlSocket(t *testing.T) {
 		},
 		func(last string, _ *http.Request) map[string]any {
 			if !strings.HasPrefix(last, "blocked_by_policy") {
-				t.Errorf("opening Pinky:\n%s", last)
+				t.Errorf("opening Guide:\n%s", last)
 			}
 			return call("t3", "finish", map[string]any{"outcome": "done", "summary": "Ordered."})
 		},
@@ -335,7 +335,7 @@ func TestTaskThroughTheControlSocket(t *testing.T) {
 		blocked = blocked || s.Status == "blocked_by_policy"
 	}
 	if !blocked {
-		t.Fatalf("opening Pinky was not blocked: %+v", st.Task.Steps)
+		t.Fatalf("opening Guide was not blocked: %+v", st.Task.Steps)
 	}
 	eventually(t, "the key is gone with the task", func() bool { return h.key() == "" })
 

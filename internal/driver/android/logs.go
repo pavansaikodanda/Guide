@@ -523,7 +523,7 @@ func (d *Device) appUID(ctx context.Context, app driver.App) (pkg string, uid in
 		pkg, user = p, u
 	}
 	if pkg == companion.Release.Package || pkg == companion.Dev.Package {
-		return "", 0, fmt.Errorf("%w: Pinky does not read its own app's logs", driver.ErrNotFound)
+		return "", 0, fmt.Errorf("%w: Guide does not read its own app's logs", driver.ErrNotFound)
 	}
 	out, err := d.client.Shell(ctx, d.info.ID, "pm list packages -U")
 	if err != nil {

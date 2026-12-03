@@ -205,7 +205,7 @@ func TestRemovePhoneInTheApp(t *testing.T) {
 	app.phonesSettings(t, win)
 	app.pressLabel(t, win, "Remove iPhone 17 (fake)")
 	app.waitText(t, win, "Remove iPhone 17 (fake)?")
-	for _, want := range []string{"It leaves Pinky's list", "Its history stays in Activity.",
+	for _, want := range []string{"It leaves Guide's list", "Its history stays in Activity.",
 		"It's connected with a cable. It stays off the list while it stays plugged in", "The phone keeps trusting this computer"} {
 		if !app.hasText(t, win, want) {
 			t.Errorf("the dialog lacks %q", want)
@@ -275,12 +275,12 @@ func TestRemovePhoneOnEmulator(t *testing.T) {
 	app.phonesSettings(t, win)
 	app.pressLabel(t, win, "Remove "+name)
 	app.waitText(t, win, "Remove "+name+"?")
-	if !app.hasText(t, win, "Pinky disconnects from it and won't connect to it again by itself.") {
+	if !app.hasText(t, win, "Guide disconnects from it and won't connect to it again by itself.") {
 		t.Error("the dialog lacks the Wi-Fi note")
 	}
 	app.pressRole(t, win, "button", "Remove")
 	waitFor(t, "the emulator to leave the list", 30*time.Second, func() bool { _, ok := gw.device(hardware); return !ok })
-	waitFor(t, "Pinky to drop the connection", 15*time.Second, func() bool { _, ok := adb.serials(t)[addr]; return !ok })
+	waitFor(t, "Guide to drop the connection", 15*time.Second, func() bool { _, ok := adb.serials(t)[addr]; return !ok })
 
 	// The connection comes back, as adb or another tool would make it:
 	// Pinky keeps the phone off its list.
@@ -298,7 +298,7 @@ func TestRemovePhoneOnEmulator(t *testing.T) {
 		t.Fatal("the removed emulator came back after a restart")
 	}
 	if adb.serials(t)[addr] != "device" {
-		t.Errorf("Pinky dropped a connection it did not make, at start: %v", adb.serials(t))
+		t.Errorf("Guide dropped a connection it did not make, at start: %v", adb.serials(t))
 	}
 	run(t, bin, home, "quit")
 	app.wait(t)

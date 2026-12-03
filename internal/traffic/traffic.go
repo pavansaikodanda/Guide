@@ -81,7 +81,7 @@ type Bodies struct {
 }
 
 // ErrGone is returned for a request the store no longer holds.
-var ErrGone = errors.New("Pinky no longer holds this request")
+var ErrGone = errors.New("Guide no longer holds this request")
 
 // Query selects a phone's requests.
 type Query struct {

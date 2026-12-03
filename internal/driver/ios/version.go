@@ -85,8 +85,8 @@ func pathFor(v osVersion) (pathKind, string) {
 	case v.Major == 16:
 		return pathLockdownWDA, ""
 	case v.Major == 0:
-		return pathUnsupported, "Pinky could not read this iPhone's iOS version."
+		return pathUnsupported, "Guide could not read this iPhone's iOS version."
 	default:
-		return pathUnsupported, fmt.Sprintf("Pinky needs iOS 16 or later; this iPhone runs iOS %s. Update it in Settings > General > Software Update.", v)
+		return pathUnsupported, fmt.Sprintf("Guide needs iOS 16 or later; this iPhone runs iOS %s. Update it in Settings > General > Software Update.", v)
 	}
 }

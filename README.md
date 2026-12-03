@@ -8,11 +8,12 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 
 **Booking a bike, auto or cab** in Rapido, Uber and Ola:
 
-- Compares the ride apps on the phone for the same pickup and drop, and picks the cheapest (or the quicker one when fares are close).
-- Asks before booking, on a card that names the ride and its fare: "Book “Bike” for ₹45?". Booking and cancelling always ask, whatever else the person allowed.
+- Compares the ride apps on the phone for the same pickup and drop, then shows every ride and fare on one card, cheapest first, read aloud. The person picks one; "None of these" ends the task.
+- Asks before booking, on a card that names the ride and its fare: "Book “Bike” for ₹45?".
+- When no driver comes, asks once whether to book in more apps under a fare cap. With a yes, it keeps the first driver who accepts (the cheapest if several do), cancels the others while cancelling is free, and books again if a driver cancels, at most twice. A cancel that shows a fee still asks.
 - Never pays. Buttons that pay or add money in a ride app are refused, and bank, UPI and wallet apps (YONO SBI, BHIM, Google Pay, PhonePe, Paytm, CRED and others) are blocked. The rider pays the driver.
 - Reads back the trip's OTP or PIN, the vehicle, its number plate and the driver's name once a driver accepts.
-- Understands buttons in Hindi and Telugu as well as English.
+- Understands buttons in Hindi and Telugu as well as English, and takes voice requests in Telugu or English.
 
 ## Demo
 
@@ -24,4 +25,4 @@ Guide is Go (the core, `internal/`) and Kotlin (the Android app, `android/compan
 
 ## Credits
 
-Guide is based on [Pinky](https://github.com/DIYgod/pinky) by DIYgod, under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Guide is based on [Pinky](https://github.com/DIYgod/pinky) by DIYgod, under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The app shows the name Guide; Pinky's internal names (the Android package `app.pinky.companion`, the `cmd/pinky` command, file and log names) are unchanged.

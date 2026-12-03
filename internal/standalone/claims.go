@@ -30,7 +30,7 @@ type Claims interface {
 
 // ErrComputer: Pinky on a computer is using the phone, so the core starts
 // no task until it is done.
-var ErrComputer = errors.New("standalone: Pinky on a computer is using the phone")
+var ErrComputer = errors.New("standalone: Guide on a computer is using the phone")
 
 // claimWait bounds a claim request; the subscription it goes over may take
 // a few seconds to open after the service starts.

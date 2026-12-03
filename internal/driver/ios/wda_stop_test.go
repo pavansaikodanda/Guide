@@ -318,7 +318,7 @@ func TestWDACloseEndsLeftover(t *testing.T) {
 	d = &WDADevice{c: newWDAURL(srv.URL, ""), entry: goios.DeviceEntry{Address: "usb"}}
 	d.Close()
 	if len(f.opened) != 0 || !f.running(300) {
-		t.Fatal("ended a runner Pinky did not start")
+		t.Fatal("ended a runner Guide did not start")
 	}
 }
 

@@ -82,7 +82,7 @@ func (p *Provider) Disconnect(ctx context.Context, id string) error {
 			continue
 		}
 		if !isAddr(e.Serial) {
-			p.cfg.logf("android: %s stays connected to the adb server through %s, which the server made by itself; Pinky no longer uses it", id, e.Serial)
+			p.cfg.logf("android: %s stays connected to the adb server through %s, which the server made by itself; Guide no longer uses it", id, e.Serial)
 			continue
 		}
 		if err := p.cfg.Client.Disconnect(ctx, e.Serial); err != nil && !errors.Is(err, adb.ErrDeviceNotFound) {

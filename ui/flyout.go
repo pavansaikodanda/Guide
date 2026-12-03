@@ -65,7 +65,7 @@ func (a *app) updateTray() {
 		return
 	}
 	n := len(a.needs)
-	tip := "Pinky"
+	tip := "Guide"
 	title := ""
 	if n > 0 {
 		tip = locales.FlyoutTrayTooltip(n)

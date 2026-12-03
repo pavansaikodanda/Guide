@@ -41,7 +41,7 @@ var ErrOwnUI error = ownUIError{}
 type ownUIError struct{}
 
 func (ownUIError) Error() string {
-	return "it would press Pinky's own controls, which only the person may use"
+	return "it would press Guide's own controls, which only the person may use"
 }
 
 func (ownUIError) Is(target error) bool { return target == driver.ErrUnsupported }
@@ -72,7 +72,7 @@ func (p *Provider) List(ctx context.Context) ([]driver.Info, error) {
 	if err != nil {
 		return []driver.Info{{
 			ID: ID, Platform: driver.Android, Name: "This phone", Backend: "accessibility",
-			State: driver.StateNeedsSetup, Detail: "Turn on Pinky in Accessibility settings.",
+			State: driver.StateNeedsSetup, Detail: "Turn on Guide in Accessibility settings.",
 		}}, nil
 	}
 	return []driver.Info{d.Info()}, nil

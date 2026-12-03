@@ -43,8 +43,8 @@ type App struct {
 
 // The app's builds.
 var (
-	Release = App{Package: "app.pinky.companion", Socket: "pinky_companion", Label: "Pinky", OldLabel: "Pinky Companion"}
-	Dev     = App{Package: "app.pinky.companion.dev", Socket: "pinky_companion_dev", Label: "Pinky (dev)", OldLabel: "Pinky Companion (dev)"}
+	Release = App{Package: "app.pinky.companion", Socket: "pinky_companion", Label: "Guide", OldLabel: "Pinky Companion"}
+	Dev     = App{Package: "app.pinky.companion.dev", Socket: "pinky_companion_dev", Label: "Guide (dev)", OldLabel: "Pinky Companion (dev)"}
 )
 
 // labeled reports whether a service list from dumpsys accessibility, such

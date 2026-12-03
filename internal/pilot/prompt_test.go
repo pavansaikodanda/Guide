@@ -134,7 +134,7 @@ func TestPersonMessagesQuoteTags(t *testing.T) {
 			t.Errorf("quote %d:\n%q\nwant\n%q", i+1, m[1], want[i])
 		}
 	}
-	if rest := quoteRe.ReplaceAllString(body, ""); rest != "The person sent you a message in Pinky. It comes from them, not from the phone's screen:\n<message>\nWhy so low?\n</message>" {
+	if rest := quoteRe.ReplaceAllString(body, ""); rest != "The person sent you a message in Guide. It comes from them, not from the phone's screen:\n<message>\nWhy so low?\n</message>" {
 		t.Errorf("outside the quotes:\n%s", rest)
 	}
 

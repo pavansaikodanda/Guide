@@ -15,7 +15,7 @@ import (
 
 // errShownOther means the app found another app running and brought its
 // window to the front instead of starting.
-var errShownOther = errors.New("Pinky is already open: showed its window")
+var errShownOther = errors.New("Guide is already open: showed its window")
 
 // takeOverTimeout is how long the app waits for a daemon to hand over the
 // socket.
@@ -36,7 +36,7 @@ const takeOverTimeout = 15 * time.Second
 func takeOver(c gatewayConfig, dirs api.Dirs, background bool, start func(gatewayConfig) (*runningGateway, error)) (*runningGateway, error) {
 	ctl, err := api.DialControl(dirs)
 	if err != nil {
-		c.Log.Warn("another Pinky holds the gateway but does not answer", "err", err)
+		c.Log.Warn("another Guide holds the gateway but does not answer", "err", err)
 		return nil, &otherPinkyError{err: err}
 	}
 	// A gateway that hangs does not hang this one: closing the connection
@@ -55,13 +55,13 @@ func takeOver(c gatewayConfig, dirs api.Dirs, background bool, start func(gatewa
 		if !background {
 			allowForeground()
 			if err := ctl.Call("show", nil, nil); err != nil {
-				c.Log.Warn("show the running Pinky", "err", err)
+				c.Log.Warn("show the running Guide", "err", err)
 			}
 		}
 		ctl.Close()
 		return nil, errShownOther
 	}
-	c.Log.Info("taking over from a Pinky daemon", "its version", v.Version)
+	c.Log.Info("taking over from a Guide daemon", "its version", v.Version)
 	// Agents' shims wait for the app, as for an update's restart.
 	upd := newUpdater(dirs, c.Log)
 	upd.MarkRestart()
@@ -91,8 +91,8 @@ func takeOver(c gatewayConfig, dirs api.Dirs, background bool, start func(gatewa
 type otherPinkyError struct{ err error }
 
 func (e *otherPinkyError) Error() string {
-	return "another Pinky is running for this user and did not hand over: " + e.err.Error() +
-		"; quit it (`pinky quit`, or end it in Task Manager or Activity Monitor), then open Pinky again"
+	return "another Guide is running for this user and did not hand over: " + e.err.Error() +
+		"; quit it (`pinky quit`, or end it in Task Manager or Activity Monitor), then open Guide again"
 }
 
 func (e *otherPinkyError) Unwrap() error { return e.err }

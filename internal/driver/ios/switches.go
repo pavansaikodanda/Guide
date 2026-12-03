@@ -129,7 +129,7 @@ func (d *WDADevice) setOrientation(ctx context.Context, value string) error {
 	o, ok := wdaSetOrientations[value]
 	if !ok {
 		if value == driver.RotationAuto {
-			return fmt.Errorf("an iPhone turns with how it is held unless its rotation lock is on, which only the person can change in Control Center; Pinky turns it to portrait, landscape, upside_down or reverse_landscape: %w", driver.ErrUnsupported)
+			return fmt.Errorf("an iPhone turns with how it is held unless its rotation lock is on, which only the person can change in Control Center; Guide turns it to portrait, landscape, upside_down or reverse_landscape: %w", driver.ErrUnsupported)
 		}
 		return fmt.Errorf("no rotation %q: %w", value, driver.ErrUnsupported)
 	}

@@ -82,7 +82,7 @@ func (p *Provider) allowWiFi(entries []goios.DeviceEntry, infos []driver.Info, l
 		case !p.wifi.on:
 			a.result, a.detail = driver.WiFiConnectionsOff, "Use iPhones and iPads over Wi-Fi is off"
 		case p.wifi.forgot[id]:
-			a.result, a.detail = driver.WiFiConnectionsUnknown, "the person removed the phone from Pinky"
+			a.result, a.detail = driver.WiFiConnectionsUnknown, "the person removed the phone from Guide"
 		case info.State == driver.StateUnauthorized:
 			a.result, a.detail = driver.WiFiConnectionsUnknown, "the phone does not trust this computer yet"
 		case info.Name == "":
@@ -161,7 +161,7 @@ func (p *Provider) wifiConnection(id string, seen bool) driver.WiFiConnection {
 		p.wifi.allowed = map[string]wifiAllowed{}
 	}
 	if !known {
-		a = wifiAllowed{result: driver.WiFiConnectionsUnknown, detail: "not plugged in since Pinky started"}
+		a = wifiAllowed{result: driver.WiFiConnectionsUnknown, detail: "not plugged in since Guide started"}
 		if seen {
 			p.logger().Info("iphone: listed over Wi-Fi", "device", id)
 		}

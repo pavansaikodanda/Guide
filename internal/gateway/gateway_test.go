@@ -660,7 +660,7 @@ func TestCallsWaitWhileConnecting(t *testing.T) {
 	p.delay = 400 * time.Millisecond
 	p.mu.Unlock()
 	dev.SetOffline(false)
-	waitUntil(t, "Pinky to open it", func() bool { return g.Devices()[0].Status == DeviceConnecting })
+	waitUntil(t, "Guide to open it", func() bool { return g.Devices()[0].Status == DeviceConnecting })
 	start := time.Now()
 	mustStatus(t, s.Observe(context.Background(), ObserveRequest{}), StatusSettled)
 	if st := g.Devices()[0].Status; st == DeviceOffline || st == DeviceConnecting {
@@ -1279,7 +1279,7 @@ func (p *notingPhone) leave(note string) {
 }
 
 func (p *notingPhone) Type(ctx context.Context, text string, opt driver.TypeOptions) error {
-	p.leave("Pinky could not read the field back to check the text.")
+	p.leave("Guide could not read the field back to check the text.")
 	return p.Device.Type(ctx, text, opt)
 }
 
@@ -1310,7 +1310,7 @@ func TestKeyNote(t *testing.T) {
 	s, _ := connect(t, g, "Chat")
 	dev.Show("chats")
 	tap(s, ref(t, s.Observe(context.Background(), ObserveRequest{}), "Sam"))
-	opened.Load().leave("Pinky could not read the field back to check the text.")
+	opened.Load().leave("Guide could not read the field back to check the text.")
 	res := s.Act(context.Background(), Call{}, Action{Tool: "key", Key: "tab"})
 	mustStatus(t, res, StatusSettled)
 	if strings.Contains(res.Message, "could not read") {

@@ -59,7 +59,7 @@ const (
 var wdaSourceURL = "https://github.com/appium/WebDriverAgent/archive/" + wdaCommit + ".tar.gz"
 
 // errSourceMismatch is a download whose files are not the release's.
-var errSourceMismatch = errors.New("the downloaded WebDriverAgent source is not the release Pinky expects")
+var errSourceMismatch = errors.New("the downloaded WebDriverAgent source is not the release Guide expects")
 
 // wdaBuildTimeout bounds building WebDriverAgent; it takes 20 s to a few
 // minutes, the first time Xcode compiles for the Simulator the longest.

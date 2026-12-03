@@ -228,6 +228,6 @@ func (g *Gateway) pollCapture() {
 
 // pausedResult is what an agent gets for a phone the person paused.
 func pausedResult(name string) *Result {
-	return errResult(ErrDevicePaused, "The person paused Pinky's connection to %s in Pinky, so Pinky cannot see or use it. "+
+	return errResult(ErrDevicePaused, "The person paused Guide's connection to %s in Guide, so Guide cannot see or use it. "+
 		"Nothing was done. Ask the person to resume it (or plug it in by cable), or use another phone; then call phone_connect again.", name)
 }

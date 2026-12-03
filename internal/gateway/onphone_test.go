@@ -84,7 +84,7 @@ func TestBusyOnPhone(t *testing.T) {
 
 	dev.set(&driver.BusyError{By: "phone", Task: "Water the plants"}, false)
 	res := s.Observe(ctx, ObserveRequest{})
-	if res.Error != ErrDeviceBusy || !strings.Contains(res.Message, "Pinky on the phone") || !strings.Contains(res.Message, "Water the plants") || !strings.Contains(res.Message, "Nothing was done") {
+	if res.Error != ErrDeviceBusy || !strings.Contains(res.Message, "Guide on the phone") || !strings.Contains(res.Message, "Water the plants") || !strings.Contains(res.Message, "Nothing was done") {
 		t.Fatalf("a read while the phone is busy: %q %q", res.Error, res.Message)
 	}
 	if st, line := statusLineOf(t, g); st != DeviceWorking || line != busyLinePhone {

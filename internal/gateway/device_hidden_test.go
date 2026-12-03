@@ -86,7 +86,7 @@ func TestDeviceBlockedHidden(t *testing.T) {
 		}
 	}
 	ctx := context.Background()
-	s := g.OpenSession(AgentInfo{Name: "Pinky blocked-app check"})
+	s := g.OpenSession(AgentInfo{Name: "Guide blocked-app check"})
 	defer s.Close()
 	res := s.Connect(ctx, ConnectRequest{Call: Call{Device: id}, Task: "Check that a blocked app is hidden", ReadOnly: true})
 	if res.Status == StatusLocked || screenOf(res).Locked {

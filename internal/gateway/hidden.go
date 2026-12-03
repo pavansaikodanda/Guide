@@ -46,13 +46,13 @@ import (
 
 // Labels of the hidden elements, which agents read.
 const (
-	hiddenNotification = "Hidden by Pinky: a notification from a blocked app"
-	hiddenCard         = "Hidden by Pinky: a blocked app's card"
+	hiddenNotification = "Hidden by Guide: a notification from a blocked app"
+	hiddenCard         = "Hidden by Guide: a blocked app's card"
 )
 
 // errHiddenShot means a blocked app's card is on the screen and Pinky could
 // not tell where to cover it.
-var errHiddenShot = errors.New("a blocked app's card is on the screen, and Pinky could not tell where to cover it")
+var errHiddenShot = errors.New("a blocked app's card is on the screen, and Guide could not tell where to cover it")
 
 // hideHints are what hideParts knows of the blocked apps.
 type hideHints struct {

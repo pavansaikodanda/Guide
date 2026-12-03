@@ -87,10 +87,10 @@ func TestStartPinky(t *testing.T) {
 	}
 	flags, show, line := recorded(t, out)
 	if flags&windows.STARTF_USESHOWWINDOW != 0 && show == windows.SW_HIDE {
-		t.Error("Pinky was started hidden: its window would not show")
+		t.Error("Guide was started hidden: its window would not show")
 	}
 	if !strings.HasSuffix(line, " --background") {
-		t.Errorf("Pinky's command line: %s", line)
+		t.Errorf("Guide's command line: %s", line)
 	}
 }
 
