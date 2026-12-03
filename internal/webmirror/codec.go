@@ -9,8 +9,8 @@ import (
 	"github.com/Eyevinn/mp4ff/avc"
 	"github.com/Eyevinn/mp4ff/hevc"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 // Browsers decode the phone's stream with WebCodecs' VideoDecoder, which

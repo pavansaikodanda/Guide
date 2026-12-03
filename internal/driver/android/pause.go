@@ -1,6 +1,6 @@
 package android
 
-import "github.com/DIYgod/pinky/internal/driver"
+import "github.com/pavansaikodanda/Guide/internal/driver"
 
 // Phones the person paused in Pinky (driver.Pauser). The gateway does not
 // open them, so no scrcpy session or companion connection runs; the driver

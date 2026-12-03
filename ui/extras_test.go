@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // The gateway's step texts, as the client words them.

@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/history"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/history"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // History screenshots are taken in the background, so the agent never

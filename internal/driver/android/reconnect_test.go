@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 const (

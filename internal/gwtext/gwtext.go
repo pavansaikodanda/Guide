@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/i18n"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // The gateway words steps, approvals and status lines in English as it

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Input on a phone with several displays (the iPhone Duo, GitHub issue #32

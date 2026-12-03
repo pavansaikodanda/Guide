@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // workDevice is a demo phone that hears whether an agent works on it, as

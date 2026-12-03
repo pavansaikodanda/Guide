@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // A stuck accessibility daemon (GitHub issue #248, 2026-11-27). An iPhone

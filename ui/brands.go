@@ -3,7 +3,7 @@ package ui
 import (
 	"strings"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
 )
 
 // Android phones by maker: where each one keeps Developer options and the

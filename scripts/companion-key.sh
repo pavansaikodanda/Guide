@@ -17,7 +17,7 @@
 # its signer.
 #
 # OP_ACCOUNT (rsshub) and OP_VAULT (Employee) say where 1Password keeps the
-# copy, REPO (DIYgod/pinky) the repository. A new key replaces the one in
+# copy, REPO (pavansaikodanda/Guide) the repository. A new key replaces the one in
 # the secrets: copies of Pinky for Android signed with the old one cannot
 # be updated by releases signed with the new one, so Pinky replaces each of
 # them once.
@@ -25,7 +25,7 @@ set -eu -o pipefail
 cd "${0:A:h}/.."
 account=${OP_ACCOUNT:-rsshub}
 vault=${OP_VAULT:-Employee}
-repo=${REPO:-DIYgod/pinky}
+repo=${REPO:-pavansaikodanda/Guide}
 title="Pinky release: Companion signing key (Android) for GitHub Actions"
 die() {
 	print -u2 "companion-key: $*"

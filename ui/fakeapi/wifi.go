@@ -6,8 +6,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // iPhones and iPads over Wi-Fi, as the gateway's (gateway.SetWiFi,

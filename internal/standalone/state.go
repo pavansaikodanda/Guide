@@ -3,8 +3,8 @@ package standalone
 import (
 	"time"
 
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
 )
 
 // State is what Pinky's screens show: the phone, the agent's task with its

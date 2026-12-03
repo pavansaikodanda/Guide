@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/recording/recordingtest"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/recording/recordingtest"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 // The test streams are ffmpeg test patterns (recordingtest): 30 frames at

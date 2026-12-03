@@ -9,7 +9,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // TestPanelScreenshots renders the approval panel in light and dark into

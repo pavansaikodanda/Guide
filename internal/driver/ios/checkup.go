@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/ios/cryptex"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/imagemounter"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios/cryptex"
 )
 
 // An iPhone's checkup (driver.Checker): Developer Mode, the developer disk

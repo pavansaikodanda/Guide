@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
 )
 
 // App logs and crash reports (driver.AppLogger, docs/notes/app-logs.md).

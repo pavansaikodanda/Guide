@@ -8,8 +8,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Phones are never kept awake (round three, decision 3): their own screen

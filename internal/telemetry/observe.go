@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Observe counts what the gateway's views show, until ctx ends: the phones

@@ -6,8 +6,8 @@ import (
 	"github.com/egoist/mygo"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Hand edits of the rules files. The gateway takes in edits of rules.yaml

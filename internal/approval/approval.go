@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Decision is the person's answer.

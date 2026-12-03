@@ -25,13 +25,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/pilot"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/schedule"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/schedule"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Options set up a Core.

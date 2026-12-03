@@ -28,9 +28,9 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/secret"
 )
 
 // Providers: the API a model is reached through.

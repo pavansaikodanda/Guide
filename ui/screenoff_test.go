@@ -3,9 +3,9 @@ package ui
 import (
 	"testing"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/ui/fakeapi"
 	mg "github.com/egoist/mygo/ui"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // TestScreenOffMirror: an idle phone whose own screen is off without a

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Naming the app of a read that has no tree. When remoteAXService fails, a

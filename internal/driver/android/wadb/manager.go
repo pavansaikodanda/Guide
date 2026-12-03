@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // Manager keeps the app's one connection to its own phone's adbd for the

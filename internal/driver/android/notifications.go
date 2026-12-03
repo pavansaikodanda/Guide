@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // The notifications the phone holds, from the notification service's dump.

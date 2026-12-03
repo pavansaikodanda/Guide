@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // Two rows of Settings › Safety share the name "Trust" (Trust Bank's

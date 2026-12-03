@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestVideoFrame: over Wi-Fi a read takes the screen from a frame of the

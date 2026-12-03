@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // runningDirs returns dirs under a short folder: Unix socket paths must

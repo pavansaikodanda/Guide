@@ -8,7 +8,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Encoder encodes NV12 pictures of one size to Annex B H.264 with

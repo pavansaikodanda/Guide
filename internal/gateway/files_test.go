@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 func writeLocal(t *testing.T, dir, rel, data string, mtime time.Time) {

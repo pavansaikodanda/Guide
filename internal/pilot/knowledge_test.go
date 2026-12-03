@@ -13,11 +13,11 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/guides"
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/guides"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 func TestMemories(t *testing.T) {

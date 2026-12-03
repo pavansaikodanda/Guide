@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // The server jar is pushed to a phone once per Pinky version, to a path

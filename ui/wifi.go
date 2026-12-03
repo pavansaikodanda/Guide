@@ -7,9 +7,9 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // iPhones and iPads over Wi-Fi: Settings › Phones' switch, and the phones

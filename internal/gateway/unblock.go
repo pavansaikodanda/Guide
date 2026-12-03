@@ -6,9 +6,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // A blocked app can be allowed for one task (field test #18). When an

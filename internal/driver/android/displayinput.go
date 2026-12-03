@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // How a background display's taps, swipes, drags, pinches and keys reach
@@ -16,7 +16,7 @@ import (
 //
 // Pinky sends them through scrcpy, as on the main display. Xiaomi's MIUI
 // and HyperOS drop what adb injects into a display other than the main
-// one, while text set through the companion still lands (DIYgod/pinky#48,
+// one, while text set through the companion still lands (pavansaikodanda/Guide#48,
 // HyperOS 1.0.9.0 on Android 13). There they go through the companion's
 // accessibility service instead: taps, swipes, drags and pinches as
 // gestures Android plays on that display (dispatchGesture with

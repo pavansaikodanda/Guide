@@ -1,4 +1,4 @@
-module github.com/DIYgod/pinky
+module github.com/pavansaikodanda/Guide
 
 go 1.27.3
 

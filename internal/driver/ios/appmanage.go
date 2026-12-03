@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/apppkg"
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/installationproxy"
 	"github.com/danielpaulus/go-ios/ios/zipconduit"
+	"github.com/pavansaikodanda/Guide/internal/apppkg"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 var (

@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Idle phones through the WebDriverAgent helper (see rest.go). The helper's

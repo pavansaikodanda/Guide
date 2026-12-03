@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/policy"
 )
 
 // deviceSteps returns the texts of a task's phone_device steps, without

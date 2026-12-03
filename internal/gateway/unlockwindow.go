@@ -7,9 +7,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Unlock without asking (issue #231). Unlocking from the computer (wake.go)

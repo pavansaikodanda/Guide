@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // loadPolicy loads the rules and apps files from dir, as the app does, with

@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/tailnet"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/tailnet"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // remoteAgents serves MCP over Streamable HTTP while the person has remote

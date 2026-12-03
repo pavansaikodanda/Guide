@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

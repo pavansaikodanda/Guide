@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // A read takes a picture of the screen (a screenshot, or a frame of the

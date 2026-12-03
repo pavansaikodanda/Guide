@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // HID usages on the consumer page (0x0C) that iOS maps to hardware buttons.

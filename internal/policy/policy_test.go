@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // private reports whether a file is the user's alone. Windows has no Unix

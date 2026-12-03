@@ -12,14 +12,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 func TestSettingsReachTheGateway(t *testing.T) {

@@ -71,10 +71,10 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/ios"
-	"github.com/DIYgod/pinky/ios/onphone"
-	"github.com/DIYgod/pinky/ios/rppair"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/ios/onphone"
+	"github.com/pavansaikodanda/Guide/ios/rppair"
 )
 
 func main() {}

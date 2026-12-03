@@ -15,8 +15,8 @@ import (
 	"github.com/egoist/mygo"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/telemetry"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/telemetry"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // reports is a telemetry backend that keeps what it is sent.

@@ -10,10 +10,10 @@ import (
 	"github.com/egoist/mygo/i18n"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // Pinky on the phone (Pinky Companion before November 2026; the package is
@@ -53,8 +53,8 @@ type companionState struct {
 // companionByHandDocs is how to install the companion app by hand, in the
 // README, and companionByHandDocsZh in its Chinese version.
 const (
-	companionByHandDocs   = "https://github.com/DIYgod/pinky#install-companion-by-hand"
-	companionByHandDocsZh = "https://github.com/DIYgod/pinky/blob/main/README.zh-CN.md#install-companion-by-hand"
+	companionByHandDocs   = "https://github.com/pavansaikodanda/Guide#install-companion-by-hand"
+	companionByHandDocsZh = "https://github.com/pavansaikodanda/Guide/blob/main/README.zh-CN.md#install-companion-by-hand"
 )
 
 // refusedOverUSB reports whether an install failed because the phone

@@ -3,7 +3,7 @@ package android
 import (
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Phones without a driver. On Windows, a phone's USB debugging interface

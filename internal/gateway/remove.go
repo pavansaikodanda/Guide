@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Removing a phone from Pinky (the client's Remove this phone). The phone

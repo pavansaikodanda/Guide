@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
 )
 
 // connectWait bounds how long a claim waits for the subscription it goes

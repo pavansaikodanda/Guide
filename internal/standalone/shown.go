@@ -9,8 +9,8 @@ import (
 
 	"github.com/egoist/mygo/i18n"
 
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/gwtext"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gwtext"
 )
 
 // The gateway words steps, approvals and status lines in English, for

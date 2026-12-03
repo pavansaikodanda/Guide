@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 // PolicyApps returns the app categories the demo apps belong to, to add to

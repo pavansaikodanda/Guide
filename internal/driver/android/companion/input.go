@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Stroke is one finger's path in a gesture: it moves along Points at an

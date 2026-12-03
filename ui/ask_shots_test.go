@@ -10,7 +10,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
 )
 
 // TestAskScreenshots writes Ask Pinky's box (before a key is saved, ready,

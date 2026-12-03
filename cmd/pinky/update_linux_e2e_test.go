@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // TestLinuxUpdate updates a Pinky unpacked from the release's archive into

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
 )
 
 type fakeShell struct{ on bool }

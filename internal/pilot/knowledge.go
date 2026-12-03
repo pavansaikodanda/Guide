@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/guides"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/guides"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // What a task knows besides the screen: the person's notes (memory.go)

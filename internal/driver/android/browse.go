@@ -1,8 +1,8 @@
 package android
 
 import (
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
 )
 
 // Browser finds the phones' wireless debugging services on the network

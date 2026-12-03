@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // A phone's battery and storage (driver.VitalsReader) are read only when

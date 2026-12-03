@@ -10,12 +10,12 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/internal/pilot"
-	"github.com/DIYgod/pinky/internal/schedule"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/schedule"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // schedFakePilot is fakePilot with scheduled tasks.

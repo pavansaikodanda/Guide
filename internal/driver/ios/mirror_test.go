@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // fakeMirror serves a developer disk image made by writeDiskImage, and

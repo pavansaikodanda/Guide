@@ -12,10 +12,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/telemetry"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/telemetry"
 )
 
 // GitHub issue #258: an iPhone 11 Pro on iOS 27.2.1 with Messages in

@@ -3,7 +3,7 @@ package ios
 import (
 	goios "github.com/danielpaulus/go-ios/ios"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Phones the person paused in Pinky (driver.Pauser). The gateway neither

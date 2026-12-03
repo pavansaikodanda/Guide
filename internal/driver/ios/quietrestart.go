@@ -11,7 +11,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Restarting usbmuxd without a password (driver.QuietDeviceServiceRestarter).

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestDeviceStreamRecoversFromStalledReset stops the session's server with

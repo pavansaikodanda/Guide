@@ -36,11 +36,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/ios"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 type config struct {

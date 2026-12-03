@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/history"
-	"github.com/DIYgod/pinky/internal/recording"
+	"github.com/pavansaikodanda/Guide/internal/history"
+	"github.com/pavansaikodanda/Guide/internal/recording"
 )
 
 // History export (round three, decision 9): an HTML report that opens in

@@ -5,7 +5,7 @@
 // read. What goes to agents and logs stays the gateway's English.
 package gwtext
 
-import "github.com/DIYgod/pinky/internal/gateway"
+import "github.com/pavansaikodanda/Guide/internal/gateway"
 
 // Step says a step's first line.
 func Step(s string) string { return stepText(s) }

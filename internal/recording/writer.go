@@ -10,8 +10,8 @@ import (
 
 	"github.com/Eyevinn/mp4ff/mp4"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 // Writer remuxes a phone's video stream into a fragmented MP4 file. It is

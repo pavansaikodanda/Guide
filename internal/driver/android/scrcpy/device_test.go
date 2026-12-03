@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // Run with: scripts/devlock.sh <id> env PINKY_DEVICE=<id> go test -tags device ./internal/driver/android/scrcpy/

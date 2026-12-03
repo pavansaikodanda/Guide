@@ -8,8 +8,8 @@ import (
 	"image/png"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // AXDevice drives an iPhone on iOS 17.4 to 26 without anything installed on

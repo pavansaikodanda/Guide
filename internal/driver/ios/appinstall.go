@@ -15,7 +15,7 @@ import (
 
 	"howett.net/plist"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Installing Pinky's iPhone app as WebDriverAgent's host, in place of
@@ -51,7 +51,7 @@ const iphoneKitEnv = "PINKY_IPHONE_KIT"
 
 // iphoneKitURL is where a release's kit is; a var for tests.
 var iphoneKitURL = func(version string) string {
-	return "https://github.com/DIYgod/pinky/releases/download/v" + version + "/pinky-iphone-" + version + ".tar.gz"
+	return "https://github.com/pavansaikodanda/Guide/releases/download/v" + version + "/pinky-iphone-" + version + ".tar.gz"
 }
 
 // iphoneKitMax bounds an unpacked kit; the core alone is some 35 MB.

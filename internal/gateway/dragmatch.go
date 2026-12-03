@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Finding where a home screen's drop point went (dragfollow.go). Launchers

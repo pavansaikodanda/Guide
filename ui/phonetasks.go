@@ -6,10 +6,10 @@ import (
 	"github.com/egoist/mygo/i18n"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // Pinky's app on a phone (Pinky on the phone) also does simple tasks on
@@ -22,8 +22,8 @@ import (
 // phoneTasksDocs is how to set it up, in the README, and phoneTasksDocsZh
 // in its Chinese version.
 const (
-	phoneTasksDocs   = "https://github.com/DIYgod/pinky#pinky-on-the-phone"
-	phoneTasksDocsZh = "https://github.com/DIYgod/pinky/blob/main/README.zh-CN.md#pinky-on-the-phone"
+	phoneTasksDocs   = "https://github.com/pavansaikodanda/Guide#pinky-on-the-phone"
+	phoneTasksDocsZh = "https://github.com/pavansaikodanda/Guide/blob/main/README.zh-CN.md#pinky-on-the-phone"
 )
 
 // tasksTipState is whether the person put the card away, read from

@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/imagemounter"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // minIOS is the first iOS whose CoreDevice services stream the screen and

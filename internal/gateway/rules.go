@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/policy"
 )
 
 // RuleView is a policy rule, as Settings › Safety shows and edits it. An

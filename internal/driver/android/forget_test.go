@@ -44,7 +44,7 @@ func TestDisconnectRemovedPhone(t *testing.T) {
 			mi:                  "Mi 10 Pro\n17\n37\nMi 10 Pro\n" + mi + "\n",
 			"192.168.1.5:41234": "Mi 10 Pro\n17\n37\nMi 10 Pro\n" + mi + "\n",
 			"adb-" + mi + "-kIY2HE._adb-tls-connect._tcp": "Mi 10 Pro\n17\n37\nMi 10 Pro\n" + mi + "\n",
-			"192.168.1.9:5555": "Pixel 9\n16\n36\nPixel 9\nR5CN20ABC\n",
+			"192.168.1.9:5555":                            "Pixel 9\n16\n36\nPixel 9\nR5CN20ABC\n",
 		}
 	})
 	if err := p.Disconnect(ctx, mi); err != nil {

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/approval"
 )
 
 // Resuming sessions. A lease belongs to one session, and a session to one

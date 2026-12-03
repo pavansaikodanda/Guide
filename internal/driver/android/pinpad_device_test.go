@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestDeviceUnlockByTaps unlocks one of our emulators the way Pinky

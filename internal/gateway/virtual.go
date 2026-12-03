@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Virtual phones: the iOS Simulators and Android emulators on this

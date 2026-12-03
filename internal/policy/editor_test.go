@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 var chatter = screen.App{Name: "Chatter", ID: "com.chatter.app"}

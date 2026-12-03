@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // The logs diagnostics end with, in the data folder, and how much of each.

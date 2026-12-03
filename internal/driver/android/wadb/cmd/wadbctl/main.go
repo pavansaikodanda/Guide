@@ -26,9 +26,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/android/scrcpy"
-	"github.com/DIYgod/pinky/internal/driver/android/wadb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/scrcpy"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/wadb"
 )
 
 func main() {

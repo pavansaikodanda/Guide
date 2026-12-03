@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/apppkg"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/apppkg"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // driver.AppManager: installing APKs from the computer, uninstalling and

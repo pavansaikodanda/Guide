@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Restarting the device service without a password

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Line is one line of text OCR found, with a box normalized to 0..1 from

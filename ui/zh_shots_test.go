@@ -13,12 +13,12 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/internal/update"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/update"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // TestChineseScreenshots draws every screen in Simplified Chinese into

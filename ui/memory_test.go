@@ -7,7 +7,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
 )
 
 // clickSeen clicks name, first scrolling it into the window.

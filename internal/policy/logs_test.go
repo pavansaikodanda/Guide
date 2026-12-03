@@ -3,7 +3,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestLogsRefused: the logs of blocked apps, finance apps, password

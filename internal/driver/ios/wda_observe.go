@@ -5,7 +5,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // xcTypes maps XCUIElementType names, as WDA writes them, to their numbers.

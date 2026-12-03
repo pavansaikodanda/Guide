@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // usbmuxd lists a phone over the network only once Wi-Fi connections are on

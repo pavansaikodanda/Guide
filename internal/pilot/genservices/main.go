@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/DIYgod/pinky/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
 )
 
 func main() {

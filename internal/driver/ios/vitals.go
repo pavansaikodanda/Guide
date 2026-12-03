@@ -5,7 +5,7 @@ import (
 
 	goios "github.com/danielpaulus/go-ios/ios"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // The lockdown domains and keys Vitals reads. Each key is read on its own:

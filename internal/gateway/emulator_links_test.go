@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android"
-	"github.com/DIYgod/pinky/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android"
+	"github.com/pavansaikodanda/Guide/internal/policy"
 )
 
 // phone_launch with links on the background display: a web link and, with

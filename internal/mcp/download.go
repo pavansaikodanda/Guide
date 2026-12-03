@@ -16,7 +16,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Files a call saved for the agent on Pinky's computer (gateway.SavedFile:

@@ -7,9 +7,9 @@ import (
 	"image/draw"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/ocr"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/ocr"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // One-time codes in pictures of the screen, while "Hide codes from

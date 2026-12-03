@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
 )
 
 // helperUsage is how `pinky helper` is used.

@@ -16,15 +16,15 @@ import (
 	"github.com/egoist/mygo"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/pilot"
-	"github.com/DIYgod/pinky/internal/schedule"
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/internal/telemetry"
-	"github.com/DIYgod/pinky/internal/update"
-	"github.com/DIYgod/pinky/internal/video"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/schedule"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/telemetry"
+	"github.com/pavansaikodanda/Guide/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/video"
 )
 
 // Options configure the client.

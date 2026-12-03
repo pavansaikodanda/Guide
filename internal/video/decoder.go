@@ -9,7 +9,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // DecoderOptions tune a Decoder.

@@ -1,8 +1,8 @@
 package ios
 
 import (
-	"github.com/DIYgod/pinky/internal/ocr"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/ocr"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // OCR is the shared engine in internal/ocr: Vision on macOS,

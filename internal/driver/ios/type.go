@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Typing pastes: the person's pasteboard is saved, set to the text,

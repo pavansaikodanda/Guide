@@ -12,8 +12,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // The gateway's methods beyond gateway.API, which the client looks for:

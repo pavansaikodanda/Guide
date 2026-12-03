@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // Runner runs adb commands against one device. ExecRunner shells out to the

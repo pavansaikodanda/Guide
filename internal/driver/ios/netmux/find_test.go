@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
 )
 
 // The tag for a made-up HostID and identifier, worked out apart from this

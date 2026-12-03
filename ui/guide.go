@@ -5,7 +5,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
 )
 
 // A list of steps the person goes through, such as Add phone › iPhone's:

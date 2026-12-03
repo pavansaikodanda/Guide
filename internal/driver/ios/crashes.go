@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	"github.com/danielpaulus/go-ios/ios/afc"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Crash reports of one app, from the files crashreportcopymobile shows

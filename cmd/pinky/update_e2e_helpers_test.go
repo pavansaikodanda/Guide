@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // gatewayVersion is the version of the gateway that answers on the

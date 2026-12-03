@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // CheckupView is a phone's checkup, for the client's checkup page: what

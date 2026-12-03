@@ -15,13 +15,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/history"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/internal/tailnet"
-	"github.com/DIYgod/pinky/internal/traffic"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/history"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/tailnet"
+	"github.com/pavansaikodanda/Guide/internal/traffic"
 )
 
 // Options configure a Gateway. Zero durations take the defaults in

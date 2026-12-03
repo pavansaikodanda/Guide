@@ -43,10 +43,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	pios "github.com/DIYgod/pinky/internal/driver/ios"
-	"github.com/DIYgod/pinky/internal/screen"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	pios "github.com/pavansaikodanda/Guide/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 func main() {

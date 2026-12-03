@@ -13,11 +13,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
 )
 
 // providerFactories builds the real device providers. The gateway itself

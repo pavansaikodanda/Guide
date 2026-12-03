@@ -3,7 +3,7 @@ package standalone
 import (
 	"errors"
 
-	"github.com/DIYgod/pinky/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
 )
 
 // The notes the person keeps for Pinky on this phone (pilot.Memories):

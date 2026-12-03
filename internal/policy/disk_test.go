@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // loadIn loads the rules and apps files from a new folder, as the app

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestDeviceWiFiReads checks a new session over PINKY_CONN ("wifi" most

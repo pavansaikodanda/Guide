@@ -8,7 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
 )
 
 // Notes for the agent about typed text Pinky could not check

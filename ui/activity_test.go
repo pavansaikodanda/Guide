@@ -7,8 +7,8 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // TestDeleteTask deletes one task from its ⋯ menu in Activity: an alert

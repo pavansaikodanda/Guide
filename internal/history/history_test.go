@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 func TestStoreRoundTrip(t *testing.T) {

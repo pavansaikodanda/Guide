@@ -22,9 +22,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/ui"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/ui"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // demoToken is the agent token Settings › Agents shows in the demo; no

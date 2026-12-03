@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestXiaomiROMProp tells MIUI and HyperOS from other systems by their
-// version properties (DIYgod/pinky#48).
+// version properties (pavansaikodanda/Guide#48).
 func TestXiaomiROMProp(t *testing.T) {
 	for _, tc := range []struct {
 		name, out string

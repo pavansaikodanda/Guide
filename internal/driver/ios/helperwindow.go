@@ -12,7 +12,7 @@ import (
 
 	goios "github.com/danielpaulus/go-ios/ios"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Installing the helper from Pinky's window (driver.HelperInstaller): the

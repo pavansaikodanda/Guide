@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Unlock without asking (gateway/unlockwindow.go): for a while, Pinky

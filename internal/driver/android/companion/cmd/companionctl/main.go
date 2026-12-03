@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 const usage = `usage: companionctl -s SERIAL [-dev] [-keep] <command> [args]

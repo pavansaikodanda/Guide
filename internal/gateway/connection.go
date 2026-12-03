@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // How Pinky connects to each phone, for drivers that can do it more than

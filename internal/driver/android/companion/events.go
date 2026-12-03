@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // EventKind is the kind of a companion event.

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // TestUpdateEndToEnd updates a real Pinky.app against a local feed: it

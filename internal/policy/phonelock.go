@@ -3,7 +3,7 @@ package policy
 import (
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // The phone's own passcode is never typed, whatever the person allows:

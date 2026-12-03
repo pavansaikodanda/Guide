@@ -10,7 +10,7 @@ import (
 
 	goios "github.com/danielpaulus/go-ios/ios"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // The switches agents set with phone_device (docs/notes/device-switches.md).

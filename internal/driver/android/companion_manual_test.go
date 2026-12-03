@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
-	"github.com/DIYgod/pinky/internal/driver/android/companion/companiontest"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion/companiontest"
 )
 
 // ignoringRunner takes settings changes without an error and keeps nothing

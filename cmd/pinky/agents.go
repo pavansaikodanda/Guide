@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky"
-	"github.com/DIYgod/pinky/assets"
-	"github.com/DIYgod/pinky/internal/agents"
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/mcp"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide"
+	"github.com/pavansaikodanda/Guide/assets"
+	"github.com/pavansaikodanda/Guide/internal/agents"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // agentSetup finds the agents on this computer and adds this Pinky to them

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // TestVirtualSimulatorInTheApp starts an iOS Simulator from Add phone ›

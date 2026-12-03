@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/demo"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/recording/recordingtest"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/demo"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/recording/recordingtest"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // testPackets is a real H.264 stream (ffmpeg's test pattern, 96x64, a key

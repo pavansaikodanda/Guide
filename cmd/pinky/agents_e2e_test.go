@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky"
-	"github.com/DIYgod/pinky/internal/agents"
+	"github.com/pavansaikodanda/Guide"
+	"github.com/pavansaikodanda/Guide/internal/agents"
 )
 
 // fakeClaude stands in for Claude Code's command: it logs its arguments

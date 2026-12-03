@@ -3,8 +3,8 @@ package android
 import (
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Where the tree misses text. Some screens draw their text as pixels the

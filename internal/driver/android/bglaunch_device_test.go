@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // GitHub issue #30: an app launched cold on a background display read as

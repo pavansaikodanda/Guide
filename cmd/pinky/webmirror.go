@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/tailnet"
-	"github.com/DIYgod/pinky/internal/webapproval"
-	"github.com/DIYgod/pinky/internal/webmirror"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/tailnet"
+	"github.com/pavansaikodanda/Guide/internal/webapproval"
+	"github.com/pavansaikodanda/Guide/internal/webmirror"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // newWebMirror returns the web mirror of the gateway's phones, off until

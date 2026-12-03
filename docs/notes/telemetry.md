@@ -6,7 +6,7 @@ What people get and how to turn it off is in [docs/TELEMETRY.md](../TELEMETRY.md
 
 - Usage statistics and crash reports go to a Cloudflare Worker with D1 in the RSS3 account, https://pinky-telemetry.rss3.workers.dev (`telemetry.Endpoint`). Stored in D1 only; `worker/report.sh` reads them.
 - Usage statistics are on by default and the first run shows no note about them. Crash reports go out by themselves while they are on: Settings › Privacy has one switch, and `DO_NOT_TRACK` stops both.
-- Feedback goes to GitHub: Send Feedback opens a new issue in DIYgod/pinky with the Feedback form (`.github/ISSUE_TEMPLATE/feedback.yml`) filled in, and the person submits it with their own account. No e-mail field and no backend for it. The `feedback` label exists for the form.
+- Feedback goes to GitHub: Send Feedback opens a new issue in pavansaikodanda/Guide with the Feedback form (`.github/ISSUE_TEMPLATE/feedback.yml`) filled in, and the person submits it with their own account. No e-mail field and no backend for it. The `feedback` label exists for the form.
 
 ## How it fits together
 

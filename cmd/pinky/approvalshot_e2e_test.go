@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
 )
 
 // TestApprovalShotInTheApp drives the e2e build of the desktop app over

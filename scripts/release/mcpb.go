@@ -7,9 +7,9 @@ import (
 	"flag"
 	"os"
 
-	"github.com/DIYgod/pinky/assets"
-	"github.com/DIYgod/pinky/internal/agents"
-	"github.com/DIYgod/pinky/internal/mcp"
+	"github.com/pavansaikodanda/Guide/assets"
+	"github.com/pavansaikodanda/Guide/internal/agents"
+	"github.com/pavansaikodanda/Guide/internal/mcp"
 )
 
 // runMCPB writes Pinky's MCP bundle for Claude Desktop, pinky-<version>.mcpb:

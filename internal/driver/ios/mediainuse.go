@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // An app on the phone that uses the camera or microphone (a call or

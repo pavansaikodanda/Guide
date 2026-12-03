@@ -9,7 +9,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
 )
 
 // Remote agents: MCP over Streamable HTTP, for agents that cannot start

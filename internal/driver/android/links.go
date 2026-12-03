@@ -9,8 +9,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // Links: phone_launch opens web links and apps' own links ("myapp://…")

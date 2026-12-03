@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/telemetry"
+	"github.com/pavansaikodanda/Guide/internal/telemetry"
 )
 
 // TestTelemetryInTheApp drives the e2e build of the desktop app over MyGo's

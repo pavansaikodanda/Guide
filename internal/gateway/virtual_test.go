@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // virtProvider is a netProvider whose Pixel is an emulator: an AVD the

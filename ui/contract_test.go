@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // The client finds the gateway's extras with type assertions, which fail

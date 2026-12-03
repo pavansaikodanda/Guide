@@ -5,9 +5,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/history"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/history"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // What an agent types into a password or one-time-code field, and the keys

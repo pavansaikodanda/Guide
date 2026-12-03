@@ -12,7 +12,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // quitDirs points Pinky's folders at a new temporary home.

@@ -5,7 +5,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/DIYgod/pinky/internal/awake"
+	"github.com/pavansaikodanda/Guide/internal/awake"
 )
 
 // The reasons Pinky keeps the computer awake, as `pmset -g assertions`

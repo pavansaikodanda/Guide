@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // lastUser is the blocks of a Messages API request's last message, which

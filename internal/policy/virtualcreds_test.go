@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestVirtualCredentials: the credentials rule is lifted only for a

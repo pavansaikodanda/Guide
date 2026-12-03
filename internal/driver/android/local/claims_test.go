@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/companion"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/companion"
 )
 
 // fakeApp speaks the claims part of the companion protocol on TCP, as the

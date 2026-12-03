@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/secret"
 )
 
 // The certificate authority's files, in the folder LoadCA keeps them in

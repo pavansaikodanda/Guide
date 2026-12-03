@@ -191,5 +191,5 @@ Pinky's developers want to hear where it fell short. Keep note of anything in Pi
 
 - After the task (also when you give up), tell the person in a sentence or two and suggest reporting it. Help › Send Feedback… in Pinky opens a GitHub issue form with Pinky's version and diagnostics filled in. Offer them the text for it: what you tried, the call you made, the status or error line you got, and what you expected.
 - Issues are public. Leave out everything personal: what was on the screen (names, messages, amounts, accounts), screenshots, phone names and numbers. Write "the checkout page of a food delivery app", not what was in the cart.
-- Never post it yourself without the person's yes. If they say yes and you can use GitHub, show them the exact text first, then file it at https://github.com/DIYgod/pinky/issues (for example with `gh issue create --repo DIYgod/pinky`).
+- Never post it yourself without the person's yes. If they say yes and you can use GitHub, show them the exact text first, then file it at https://github.com/pavansaikodanda/Guide/issues (for example with `gh issue create --repo pavansaikodanda/Guide`).
 - Only problems with Pinky belong there, not problems with the phone's apps.

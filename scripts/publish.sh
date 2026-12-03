@@ -13,7 +13,7 @@
 # already keeps its files.
 #
 # Environment:
-#   RELEASES_REPO  the repository of the releases (DIYgod/pinky)
+#   RELEASES_REPO  the repository of the releases (pavansaikodanda/Guide)
 #   TAP_REPO       the Homebrew tap the release page names (DIYgod/homebrew-tap)
 #   GH_TOKEN       for gh, which must be able to write RELEASES_REPO
 #                  (default: gh's own login)
@@ -22,7 +22,7 @@ set -eu
 dir=${1:?usage: scripts/publish.sh <dir>}
 case $dir in /*) ;; *) dir=$(pwd)/$dir ;; esac
 cd "$(dirname "$0")/.."
-repo=${RELEASES_REPO:-DIYgod/pinky}
+repo=${RELEASES_REPO:-pavansaikodanda/Guide}
 tap=${TAP_REPO:-DIYgod/homebrew-tap}
 # brew's name of the tap: DIYgod/homebrew-tap is diygod/tap.
 tapname=$(printf '%s/%s' "${tap%%/*}" "${tap#*/homebrew-}" | tr '[:upper:]' '[:lower:]')

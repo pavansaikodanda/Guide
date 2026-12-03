@@ -3,7 +3,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestCredentialFieldIdentifiers checks how an input's identifier, which
@@ -86,7 +86,7 @@ func TestCredentialFieldContent(t *testing.T) {
 	}{
 		// Android shows a field's text in place of its hint.
 		{"I will bring the code review notes", "I will bring the code review notes", "com.google.android.apps.messaging:id/compose_message_text", false},
-		{"github.com/DIYgod/pinky/codes", "github.com/DIYgod/pinky/codes", "com.android.chrome:id/url_bar", false},
+		{"github.com/pavansaikodanda/Guide/codes", "github.com/pavansaikodanda/Guide/codes", "com.android.chrome:id/url_bar", false},
 		{"Remember the Wi-Fi password", "Remember the Wi-Fi password", "", false},
 		{"Pin the PIN to verify", "Pin the PIN to verify", "", false},
 		// iOS reads a field as its name, then its value.

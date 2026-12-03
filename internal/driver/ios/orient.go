@@ -5,7 +5,7 @@ import (
 	"image"
 	"image/draw"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Orientation. Pinky's coordinates on an iPhone or iPad are the screen as

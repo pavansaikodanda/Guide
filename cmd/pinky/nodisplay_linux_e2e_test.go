@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // TestAppWithoutDisplay starts `pinky mcp` where DISPLAY names a display

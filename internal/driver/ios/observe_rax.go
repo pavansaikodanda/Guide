@@ -11,8 +11,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // XCUIElementType values (XCTest), as the AutomationType attribute gives them.

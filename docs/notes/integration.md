@@ -175,7 +175,7 @@ What is checked where:
 | Samsung One UI | Taps, then OK; key events if its PIN field turns out to be a focused password field | Synthetic dump only (its ids are unknown) |
 | OPPO ColorOS, OnePlus OxygenOS, realme UI | Taps (the 0 key, which has no description, by its id); the pad checks the PIN itself | Synthetic dump only |
 | vivo FuntouchOS / OriginOS | Taps (keys described "One".."Zero") | Synthetic dump only |
-| vivo OriginOS opening on its fingerprint page (vivo V2172A, Android 15) | A tap on its 使用密码 / "Use password" link, then the PIN as on its pad | The problem is from a user's report (DIYgod/pinky#41): Pinky found no PIN pad until they tapped 使用密码 by hand, after which its unlock went through. The fix is checked on a synthetic dump made from their picture of the page only |
+| vivo OriginOS opening on its fingerprint page (vivo V2172A, Android 15) | A tap on its 使用密码 / "Use password" link, then the PIN as on its pad | The problem is from a user's report (pavansaikodanda/Guide#41): Pinky found no PIN pad until they tapped 使用密码 by hand, after which its unlock went through. The fix is checked on a synthetic dump made from their picture of the page only |
 | Huawei EMUI / HarmonyOS | Key events into `fixedPinEntry`, if it is a focused password field | Synthetic dump only |
 | Honor MagicOS | Taps; the pad checks the PIN itself | Synthetic dump only |
 | SystemUI's Compose bouncer (Android 15 and later, where turned on) | Taps, then Enter | Synthetic dump only: the emulators' Android 16 and 17 images still use the View bouncer |

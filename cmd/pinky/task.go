@@ -18,7 +18,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // pinky task hands Ask Pinky a task from a shell, through the phone_task_*

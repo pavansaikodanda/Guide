@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"image"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // errNone says why there is no OCR here: Linux has no recognizer built

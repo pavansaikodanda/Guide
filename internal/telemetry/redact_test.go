@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 func TestRedactor(t *testing.T) {
@@ -47,8 +47,8 @@ func TestRedactor(t *testing.T) {
 func TestRedactorKeepsPinkysModule(t *testing.T) {
 	r := &Redactor{phones: map[string]string{}}
 	r.add("DIYgod", "<user>", true)
-	out := r.String("github.com/DIYgod/pinky/internal/gateway.(*Gateway).Decide\nby DIYgod")
-	if out != "github.com/DIYgod/pinky/internal/gateway.(*Gateway).Decide\nby <user>" {
+	out := r.String("github.com/pavansaikodanda/Guide/internal/gateway.(*Gateway).Decide\nby DIYgod")
+	if out != "github.com/pavansaikodanda/Guide/internal/gateway.(*Gateway).Decide\nby <user>" {
 		t.Fatalf("got %q", out)
 	}
 }

@@ -23,7 +23,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // testFeed serves latest.json for the version it offers, and its file for

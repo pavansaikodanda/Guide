@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // TestVirtualCredentials: typing into a password field and tapping an

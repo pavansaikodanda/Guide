@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/appservice"
 	"github.com/danielpaulus/go-ios/ios/instruments"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 const (

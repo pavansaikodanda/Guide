@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // ErrNoDiskImageDownload is returned when no provider can download a

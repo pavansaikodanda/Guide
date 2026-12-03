@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/h264enc"
+	"github.com/pavansaikodanda/Guide/internal/h264enc"
 )
 
 func testPicture(w, h, shift int) image.Image {

@@ -22,7 +22,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/secret"
 )
 
 func main() {

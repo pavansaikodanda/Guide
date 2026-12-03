@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/traffic"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/traffic"
 )
 
 // phone_traffic (docs/notes/traffic-capture.md): the HTTP(S) requests the

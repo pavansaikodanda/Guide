@@ -3,7 +3,7 @@ name: Update the casks
 # Every 15 minutes, Casks/pinky.rb becomes the cask that Pinky's latest
 # release carries (pinky.rb, which its release workflow writes) when that
 # one is newer, so Pinky's workflow needs no token for this repository.
-# This file comes from scripts/release/homebrew-tap/ in DIYgod/pinky, which
+# This file comes from scripts/release/homebrew-tap/ in pavansaikodanda/Guide, which
 # `scripts/release.sh setup` copies here.
 #
 # GitHub turns off schedules after 60 days without a commit here: a release
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Take the cask of Pinky's latest release
         run: |
-          url=https://github.com/DIYgod/pinky/releases/latest/download/pinky.rb
+          url=https://github.com/pavansaikodanda/Guide/releases/latest/download/pinky.rb
           if ! curl -fsSL --retry 3 -o "$RUNNER_TEMP/pinky.rb" "$url"; then
             echo "No release with a cask at $url yet."
             exit 0

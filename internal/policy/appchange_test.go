@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 func appIn3(op Op, app screen.App) Input { return Input{Op: op, Launch: app, Device: "pixel"} }

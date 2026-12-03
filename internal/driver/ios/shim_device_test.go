@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	"github.com/danielpaulus/go-ios/ios/installationproxy"
 	"github.com/danielpaulus/go-ios/ios/springboard"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestDeviceShimDesktop checks the desktop path (usbmuxd, not tunnelOnly)

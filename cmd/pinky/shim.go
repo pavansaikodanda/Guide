@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // runMCP is the stdio shim agents launch. It forwards messages between

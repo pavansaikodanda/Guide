@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/DIYgod/pinky/internal/apppkg"
+	"github.com/pavansaikodanda/Guide/internal/apppkg"
 )
 
 // phone_files upload: a file an agent sends Pinky, saved in the phone's

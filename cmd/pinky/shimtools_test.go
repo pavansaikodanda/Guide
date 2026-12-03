@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // fakeToolsGateway is a gateway on the socket that speaks just enough MCP:

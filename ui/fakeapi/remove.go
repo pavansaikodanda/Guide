@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Removal is one RemoveDevice call the fake took.

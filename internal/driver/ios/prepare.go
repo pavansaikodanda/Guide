@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/amfi"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Preparing a phone for Pinky: the steps Xcode used to take. Pinky shows

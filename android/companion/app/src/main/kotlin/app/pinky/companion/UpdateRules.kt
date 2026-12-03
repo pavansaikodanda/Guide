@@ -11,7 +11,7 @@ import java.net.URI
 object UpdateRules {
 
     /** Pinky's releases; the feed and every APK come from here. */
-    const val RELEASES = "https://github.com/DIYgod/pinky/releases/"
+    const val RELEASES = "https://github.com/pavansaikodanda/Guide/releases/"
 
     /** The APK's name among a release's assets (scripts/release/manifest.go). */
     const val APK = "pinky-android.apk"
@@ -28,7 +28,7 @@ object UpdateRules {
 
     /**
      * Whether url is the APK of one of Pinky's releases:
-     * https://github.com/DIYgod/pinky/releases/download/<tag>/pinky-android.apk.
+     * https://github.com/pavansaikodanda/Guide/releases/download/<tag>/pinky-android.apk.
      */
     fun isReleaseApk(url: String): Boolean {
         val prefix = RELEASES + "download/"

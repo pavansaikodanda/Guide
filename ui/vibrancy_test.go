@@ -5,7 +5,7 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // TestSidebarVibrancy: where the window shows its material, the sidebar

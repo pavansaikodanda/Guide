@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/ios/netmux"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios/netmux"
 )
 
 // Phones over Wi-Fi on Linux and Windows. libimobiledevice's usbmuxd, the

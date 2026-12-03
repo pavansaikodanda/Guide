@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/adb"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/adb"
 )
 
 // Limiting the driver to some phones (PINKY_DEVICES, for development while

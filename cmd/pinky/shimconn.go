@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // shimSession forwards an agent's MCP session (newline-delimited JSON-RPC

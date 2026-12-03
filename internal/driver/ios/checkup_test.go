@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // fakeLink is a link whose phone offers services, with no tunnel behind it.

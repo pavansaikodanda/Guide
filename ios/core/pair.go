@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/ios/rppair"
+	"github.com/pavansaikodanda/Guide/ios/rppair"
 )
 
 // Pairing from the phone itself, iOS 27 and later (rppair.Respond): the app

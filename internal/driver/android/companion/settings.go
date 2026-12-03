@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // settingKey is the only setting Pinky changes on a phone, and only its own

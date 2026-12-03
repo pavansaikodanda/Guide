@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 	"howett.net/plist"
 )
 
@@ -119,8 +119,8 @@ func TestInstallErrorIOS(t *testing.T) {
 	for in, want := range map[string]string{
 		"your app is not properly signed for this device, check your codesigning and provisioningprofile. original error: 'ApplicationVerificationFailed' errorDescription:'Failed to verify code signature of /var/installd/Tool.app : 0xe8008015 (A valid provisioning profile for this executable was not found.)'": "does not let it run on this phone. Sign it with a development profile that lists the phone, then build again (ApplicationVerificationFailed: Failed to verify code signature",
 		"failed installing: 'DeviceOSVersionTooLow' errorDescription:'The system version is lower than the minimum OS version specified for bundle at path'":                                                                                                                                                           "“Tool” needs a newer iOS than this iPhone has (DeviceOSVersionTooLow",
-		"failed installing: 'MismatchedApplicationIdentifierEntitlement' errorDescription:''": "signed by another team. Uninstall it first, or sign this build with the same team (MismatchedApplicationIdentifierEntitlement).",
-		"failed installing: 'SomethingNew' errorDescription:'Odd things.'":                    "The iPhone did not install “Tool”: Odd things (SomethingNew).",
+		"failed installing: 'MismatchedApplicationIdentifierEntitlement' errorDescription:''":                                                                                                                                                                                                                          "signed by another team. Uninstall it first, or sign this build with the same team (MismatchedApplicationIdentifierEntitlement).",
+		"failed installing: 'SomethingNew' errorDescription:'Odd things.'":                                                                                                                                                                                                                                             "The iPhone did not install “Tool”: Odd things (SomethingNew).",
 	} {
 		err := installErrorIOS("Tool", errors.New(in))
 		if !errors.Is(err, driver.ErrPackage) || !strings.Contains(err.Error(), want) {

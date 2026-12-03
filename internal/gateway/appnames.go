@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Finding an app by the name an agent gives. Only a sure match is taken: the

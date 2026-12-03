@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // rawClient speaks MCP over HTTP by hand, as clients that are not built

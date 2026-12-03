@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/imagemounter"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 //go:embed legacywda/RunnerHost.m legacywda/package.sh

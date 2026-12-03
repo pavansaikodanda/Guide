@@ -10,7 +10,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/DIYgod/pinky/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/api"
 )
 
 // Quitting Pinky is how the person stops every agent, so a quit they chose

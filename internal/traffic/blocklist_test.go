@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/secret"
 )
 
 func TestBlocked(t *testing.T) {

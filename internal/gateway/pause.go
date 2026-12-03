@@ -3,8 +3,8 @@ package gateway
 import (
 	"context"
 
-	"github.com/DIYgod/pinky/internal/approval"
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/approval"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Pausing Pinky's connection to a phone (the client's Pause connection).

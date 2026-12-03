@@ -4,10 +4,10 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/telemetry"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/telemetry"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // Usage statistics, crash reports and feedback (docs/TELEMETRY.md). The app

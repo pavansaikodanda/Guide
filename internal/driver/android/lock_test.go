@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 func TestParseScreenOn(t *testing.T) {

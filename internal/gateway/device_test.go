@@ -30,10 +30,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android"
-	"github.com/DIYgod/pinky/internal/driver/ios"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Settings rows the tests may open, in English and Chinese.

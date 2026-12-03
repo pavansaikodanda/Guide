@@ -19,10 +19,10 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/update"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/update"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // fakeInstaller stands in for Pinky.app's installer: it records what it
@@ -272,7 +272,7 @@ func TestAutomaticUpdateWaitsUntilIdle(t *testing.T) {
 // asking, which the person turned on for as long as they chose, so an
 // automatic update waits while a phone has it on, and Update now asks
 // first and says it stops. Once it ends, the update installs by itself
-// (DIYgod/pinky#251).
+// (pavansaikodanda/Guide#251).
 func TestAutomaticUpdateWaitsForUnlockWindow(t *testing.T) {
 	ut := newUpdateTest(t, fakeapi.Companion)
 	ut.check(t)

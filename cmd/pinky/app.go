@@ -20,17 +20,17 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/DIYgod/pinky"
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
-	"github.com/DIYgod/pinky/internal/pilot"
-	"github.com/DIYgod/pinky/internal/policy"
-	"github.com/DIYgod/pinky/internal/schedule"
-	"github.com/DIYgod/pinky/internal/screen"
-	"github.com/DIYgod/pinky/internal/secret"
-	"github.com/DIYgod/pinky/internal/update"
-	"github.com/DIYgod/pinky/ui"
+	"github.com/pavansaikodanda/Guide"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/pilot"
+	"github.com/pavansaikodanda/Guide/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/schedule"
+	"github.com/pavansaikodanda/Guide/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/secret"
+	"github.com/pavansaikodanda/Guide/internal/update"
+	"github.com/pavansaikodanda/Guide/ui"
 )
 
 // runApp runs the desktop app: the gateway, the socket agents connect to,

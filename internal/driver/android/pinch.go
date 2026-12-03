@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/scrcpy"
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/scrcpy"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // A pinch goes through the scrcpy session like a swipe, with two pointers:

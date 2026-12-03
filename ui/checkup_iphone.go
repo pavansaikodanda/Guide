@@ -6,9 +6,9 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // The checkup's words for iPhones: what the computer lacks (usbmuxd), the
@@ -20,9 +20,9 @@ import (
 // helperDocs is how to install the WebDriverAgent helper, and
 // helperAgainDocs how to install it again when its signature runs out.
 const (
-	helperDocs      = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#installing-pinky-for-iphone"
-	helperAgainDocs = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#when-pinky-for-iphones-signature-runs-out"
-	legacyWDADocs   = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#iphones-on-ios-16-to-173"
+	helperDocs      = "https://github.com/pavansaikodanda/Guide/blob/main/docs/notes/ios.md#installing-pinky-for-iphone"
+	helperAgainDocs = "https://github.com/pavansaikodanda/Guide/blob/main/docs/notes/ios.md#when-pinky-for-iphones-signature-runs-out"
+	legacyWDADocs   = "https://github.com/pavansaikodanda/Guide/blob/main/docs/notes/ios.md#iphones-on-ios-16-to-173"
 )
 
 // helperLink is how to install an iPhone's helper: again, when Pinky knows

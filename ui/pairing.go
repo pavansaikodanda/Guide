@@ -12,9 +12,9 @@ import (
 	mg "github.com/egoist/mygo/ui"
 	"rsc.io/qr"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // Pairing an Android phone over Wi-Fi, by QR code or by pairing code

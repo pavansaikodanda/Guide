@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	"github.com/danielpaulus/go-ios/ios/nskeyedarchiver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestAXProbeDump dumps what the inspector sends for the first elements of

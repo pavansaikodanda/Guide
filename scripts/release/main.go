@@ -35,7 +35,7 @@ import (
 
 // The repository whose releases hold the files.
 const (
-	defaultReleasesRepo = "DIYgod/pinky"
+	defaultReleasesRepo = "pavansaikodanda/Guide"
 	changelogFile       = "CHANGELOG.md"
 	configFile          = "cmd/pinky/mygo.json"
 )

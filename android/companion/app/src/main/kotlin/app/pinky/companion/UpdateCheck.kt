@@ -36,7 +36,7 @@ object UpdateCheck {
     /** How often the app looks, at most. */
     const val INTERVAL_MS = 12 * 60 * 60 * 1000L
 
-    private const val FEED = "https://github.com/DIYgod/pinky/releases/latest/download/latest.json"
+    private const val FEED = "https://github.com/pavansaikodanda/Guide/releases/latest/download/latest.json"
     private const val ASSET = "android-arm64"
     private const val MAX_FEED = 1 shl 20
     private const val PREFS = "update"

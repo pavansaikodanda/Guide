@@ -8,9 +8,9 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/video"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/video"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // gatedStream hands over packets only when the test sends them, as a

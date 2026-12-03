@@ -3,7 +3,7 @@ package fakeapi
 import (
 	"fmt"
 
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // PauseDevice pauses Pinky's connection to a phone, as the gateway's does:

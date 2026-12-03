@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // TestFeedTheAppReads: the latest.json a release publishes is a feed that

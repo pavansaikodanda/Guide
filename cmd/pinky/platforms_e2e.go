@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // In the e2e build, PINKY_PLATFORMS ("android", "ios", or both, separated

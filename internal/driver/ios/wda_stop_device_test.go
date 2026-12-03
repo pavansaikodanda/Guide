@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	"github.com/danielpaulus/go-ios/ios/installationproxy"
 	"github.com/danielpaulus/go-ios/ios/syslog"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // TestIdleLogProbe reads the phone's syslog for PINKY_LOGSECS seconds and

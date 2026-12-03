@@ -14,7 +14,7 @@ import (
 // Clients that send no session id. Pinky is a stateful Streamable HTTP
 // server: initialize returns an Mcp-Session-Id, which the requests after
 // it carry. Some clients cannot keep it (Grok Bot's connector sends fixed
-// headers only, GitHub DIYgod/pinky#10): they initialize, then send every
+// headers only, GitHub pavansaikodanda/Guide#10): they initialize, then send every
 // request without an id, which the SDK would take as the start of a new
 // session and refuse ("invalid during session initialization").
 //

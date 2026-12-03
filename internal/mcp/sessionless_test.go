@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
-// idless sends what Grok Bot sends (GitHub DIYgod/pinky#10): fixed headers,
+// idless sends what Grok Bot sends (GitHub pavansaikodanda/Guide#10): fixed headers,
 // so no request after initialize carries the session id.
 type idless struct{ *rawClient }
 

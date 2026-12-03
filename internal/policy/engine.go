@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Engine evaluates actions against the rules. It is safe for concurrent use.

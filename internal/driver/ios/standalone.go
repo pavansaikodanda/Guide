@@ -11,7 +11,7 @@ import (
 
 	goios "github.com/danielpaulus/go-ios/ios"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // OpenOverTunnel opens a Device over a CoreDevice tunnel stream the caller

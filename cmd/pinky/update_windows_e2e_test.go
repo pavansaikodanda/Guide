@@ -14,8 +14,8 @@ import (
 
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/update"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/update"
 )
 
 // TestWindowsUpdate updates a Pinky that its installer installed, as on a

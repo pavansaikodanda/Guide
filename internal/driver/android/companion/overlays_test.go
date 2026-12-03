@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Pinky's own pill and card, known by title or package, cover what lies

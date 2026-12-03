@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // iPhones and iPads over Wi-Fi (driver.WiFiFinder). usbmuxd lists a phone

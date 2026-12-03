@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // Connections chosen for one task. An iPhone on iOS 27 left on Automatic

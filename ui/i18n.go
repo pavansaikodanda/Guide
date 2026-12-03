@@ -5,7 +5,7 @@ import (
 	"github.com/egoist/mygo/i18n"
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/cmd/pinky/locales"
+	"github.com/pavansaikodanda/Guide/cmd/pinky/locales"
 )
 
 // The client's words are in the catalogs of cmd/pinky/locales, one

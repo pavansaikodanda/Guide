@@ -11,34 +11,34 @@ class UpdateRulesTest {
     @Test
     fun takesOnlyPinkysReleaseApk() {
         val ok = listOf(
-            "https://github.com/DIYgod/pinky/releases/download/v2026.1112.9/pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/download/v2026.1107.2-rc_1/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v2026.1112.9/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v2026.1107.2-rc_1/pinky-android.apk",
         )
         for (u in ok) assertTrue(u, UpdateRules.isReleaseApk(u))
         val no = listOf(
             "",
-            "http://github.com/DIYgod/pinky/releases/download/v1/pinky-android.apk",
+            "http://github.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk",
             "https://github.com/someone/pinky/releases/download/v1/pinky-android.apk",
-            "https://github.com/DIYgod/pinky-fork/releases/download/v1/pinky-android.apk",
-            "https://example.com/DIYgod/pinky/releases/download/v1/pinky-android.apk",
-            "https://github.com.example.com/DIYgod/pinky/releases/download/v1/pinky-android.apk",
-            "https://github.com@example.com/DIYgod/pinky/releases/download/v1/pinky-android.apk",
-            "https://github.com:8443/DIYgod/pinky/releases/download/v1/pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/download/v1/other.apk",
-            "https://github.com/DIYgod/pinky/releases/download/v1/pinky-android.apk?x=1",
-            "https://github.com/DIYgod/pinky/releases/download/v1/pinky-android.apk#x",
-            "https://github.com/DIYgod/pinky/releases/download//pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/download/../pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/download/v1/x/pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/download/v1%2F..%2Fx/pinky-android.apk",
-            "https://github.com/DIYgod/pinky/releases/latest/download/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide-fork/releases/download/v1/pinky-android.apk",
+            "https://example.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk",
+            "https://github.com.example.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk",
+            "https://github.com@example.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk",
+            "https://github.com:8443/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v1/other.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk?x=1",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk#x",
+            "https://github.com/pavansaikodanda/Guide/releases/download//pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/../pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v1/x/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/download/v1%2F..%2Fx/pinky-android.apk",
+            "https://github.com/pavansaikodanda/Guide/releases/latest/download/pinky-android.apk",
         )
         for (u in no) assertFalse(u, UpdateRules.isReleaseApk(u))
     }
 
     @Test
     fun followsRedirectsOnlyToGitHubsFileHosts() {
-        assertTrue(UpdateRules.isReleaseHost("https://github.com/DIYgod/pinky/releases/download/v1/pinky-android.apk"))
+        assertTrue(UpdateRules.isReleaseHost("https://github.com/pavansaikodanda/Guide/releases/download/v1/pinky-android.apk"))
         assertTrue(UpdateRules.isReleaseHost("https://release-assets.githubusercontent.com/github-production-release-asset/1?sp=r"))
         assertTrue(UpdateRules.isReleaseHost("https://objects.githubusercontent.com/x"))
         assertFalse(UpdateRules.isReleaseHost("http://objects.githubusercontent.com/x"))

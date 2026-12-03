@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
-	"github.com/DIYgod/pinky/internal/driver/ios/netmux"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios/netmux"
 )
 
 // Phones macOS's usbmuxd lost on Wi-Fi (driver.SetupDeviceService).

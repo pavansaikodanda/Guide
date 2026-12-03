@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // sentTo returns the serials of the devices the fake server passed

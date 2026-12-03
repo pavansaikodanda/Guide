@@ -38,7 +38,7 @@ import (
 // Endpoint is the base URL of the backend that receives reports, the
 // Worker in worker/; the paths in backend.go follow it. Empty sends
 // nothing. A build may set it with
-// -ldflags "-X github.com/DIYgod/pinky/internal/telemetry.Endpoint=…".
+// -ldflags "-X github.com/pavansaikodanda/Guide/internal/telemetry.Endpoint=…".
 // Development builds never use it (endpoint).
 var Endpoint = "https://pinky-telemetry.rss3.workers.dev"
 

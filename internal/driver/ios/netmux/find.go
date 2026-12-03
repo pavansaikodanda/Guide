@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
 )
 
 // ServiceType is the service an iPhone or iPad advertises on the network

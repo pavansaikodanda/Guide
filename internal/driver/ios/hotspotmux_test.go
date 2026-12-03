@@ -16,10 +16,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
-	"github.com/DIYgod/pinky/internal/driver/ios/netmux"
 	goios "github.com/danielpaulus/go-ios/ios"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios/netmux"
 )
 
 // fakeHotspot is the network as a test has it: the phone's records, this

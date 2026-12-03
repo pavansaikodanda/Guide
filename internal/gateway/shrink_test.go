@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/recording"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/recording"
 )
 
 // recordTask records a task of n pictures and returns its id once its

@@ -11,11 +11,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
 	goios "github.com/danielpaulus/go-ios/ios"
 	"github.com/danielpaulus/go-ios/ios/afc"
 	"github.com/danielpaulus/go-ios/ios/instruments"
 	"github.com/danielpaulus/go-ios/ios/ostrace"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // App logs and crash reports (driver.AppLogger, docs/notes/app-logs.md).

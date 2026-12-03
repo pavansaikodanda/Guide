@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver"
 )
 
 // wdaDragStep is how far apart the moves of a drag through WebDriverAgent

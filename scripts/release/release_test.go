@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	pinky "github.com/DIYgod/pinky"
+	pinky "github.com/pavansaikodanda/Guide"
 )
 
 func TestParseVersion(t *testing.T) {
@@ -290,7 +290,7 @@ func TestManifestAndCask(t *testing.T) {
 		t.Fatal(err)
 	}
 	now := time.Date(2026, 11, 7, 8, 9, 10, 0, time.UTC)
-	m, _, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, false)
+	m, _, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -299,7 +299,7 @@ func TestManifestAndCask(t *testing.T) {
 	}
 	// The Android APK, under a name without the version, with its versionCode.
 	apk := m.Assets["android-arm64"]
-	if apk.URL != "https://github.com/DIYgod/pinky/releases/download/v2026.1107.1/pinky-android.apk" ||
+	if apk.URL != "https://github.com/pavansaikodanda/Guide/releases/download/v2026.1107.1/pinky-android.apk" ||
 		apk.VersionCode != 1070 || apk.Size == 0 || len(apk.SHA256) != 64 {
 		t.Errorf("android-arm64 = %+v", apk)
 	}
@@ -308,7 +308,7 @@ func TestManifestAndCask(t *testing.T) {
 	}
 	// SHA-256 of "darwin-arm64".
 	arm := m.Assets["darwin-arm64"]
-	if arm.URL != "https://github.com/DIYgod/pinky/releases/download/v2026.1107.1/pinky-2026.1107.1-darwin-arm64.zip" ||
+	if arm.URL != "https://github.com/pavansaikodanda/Guide/releases/download/v2026.1107.1/pinky-2026.1107.1-darwin-arm64.zip" ||
 		arm.Size != int64(len("darwin-arm64")) || arm.SHA256 != "1a349b12b50ad5b43740e0952adc33c7805ce06f091074be977624d09ed9d432" {
 		t.Errorf("darwin-arm64 = %+v", arm)
 	}
@@ -351,7 +351,7 @@ func TestManifestAndCask(t *testing.T) {
 		t.Errorf("SHA256SUMS = %s", sums)
 	}
 
-	cask, err := Cask(m, "DIYgod/pinky")
+	cask, err := Cask(m, "pavansaikodanda/Guide")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -359,7 +359,7 @@ func TestManifestAndCask(t *testing.T) {
 		`version "2026.1107.1"`,
 		`sha256 arm:   "` + m.Assets["darwin-arm64"].SHA256 + `",`,
 		`intel: "` + m.Assets["darwin-amd64"].SHA256 + `"`,
-		`url "https://github.com/DIYgod/pinky/releases/download/v#{version}/pinky-#{version}-darwin-#{arch}.zip"`,
+		`url "https://github.com/pavansaikodanda/Guide/releases/download/v#{version}/pinky-#{version}-darwin-#{arch}.zip"`,
 		"auto_updates true",
 		// Ventura or later, as the Go toolchain builds Pinky (macOS 13);
 		// Homebrew 7 deprecates the ">= :ventura" form.
@@ -379,10 +379,10 @@ func TestManifestAndCask(t *testing.T) {
 	}
 
 	os.Remove(filepath.Join(dir, archiveName("windows-amd64", "2026.1107.1")))
-	if _, _, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, false); err == nil {
+	if _, _, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, false); err == nil {
 		t.Error("BuildManifest without the Windows installer: no error")
 	}
-	m, missing, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, true)
+	m, missing, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, true)
 	if _, ok := m.Assets["windows-amd64"]; err != nil || ok || len(m.Assets) != 4 || len(missing) != 1 || missing[0] != "pinky-setup-2026.1107.1-amd64.exe" {
 		t.Errorf("partial BuildManifest without the Windows installer = %+v, %v, %v", m, missing, err)
 	}
@@ -391,20 +391,20 @@ func TestManifestAndCask(t *testing.T) {
 	// versionCode, or is no zip, there is no manifest at all.
 	writeArchives(t, dir, "2026.1107.1")
 	os.Remove(filepath.Join(dir, androidAPK))
-	if _, _, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, false); err == nil {
+	if _, _, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, false); err == nil {
 		t.Error("BuildManifest without the APK: no error")
 	}
-	if m, missing, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, true); err != nil || len(m.Assets) != 4 || len(missing) != 1 || missing[0] != androidAPK {
+	if m, missing, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, true); err != nil || len(m.Assets) != 4 || len(missing) != 1 || missing[0] != androidAPK {
 		t.Errorf("partial BuildManifest without the APK = %+v, %v, %v", m, missing, err)
 	}
 	writeAPK(t, filepath.Join(dir, androidAPK), `{"package":"app.pinky.companion"}`)
-	if _, _, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, true); err == nil || !strings.Contains(err.Error(), "version_code") {
+	if _, _, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, true); err == nil || !strings.Contains(err.Error(), "version_code") {
 		t.Errorf("BuildManifest with an APK without a versionCode: %v", err)
 	}
 	if err := os.WriteFile(filepath.Join(dir, androidAPK), []byte("apk"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := BuildManifest(dir, "2026.1107.1", "DIYgod/pinky", "- One.", now, true); err == nil {
+	if _, _, err := BuildManifest(dir, "2026.1107.1", "pavansaikodanda/Guide", "- One.", now, true); err == nil {
 		t.Error("BuildManifest with an APK that is no zip: no error")
 	}
 }
@@ -646,7 +646,7 @@ func TestManifestCommand(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Notes != "- One." || m.LocalizedNotes != nil || !strings.HasPrefix(m.Assets["linux-amd64"].URL, "https://github.com/DIYgod/pinky/releases/download/v2026.1107.1/") {
+	if m.Notes != "- One." || m.LocalizedNotes != nil || !strings.HasPrefix(m.Assets["linux-amd64"].URL, "https://github.com/pavansaikodanda/Guide/releases/download/v2026.1107.1/") {
 		t.Errorf("latest.json without a translation = %+v", m)
 	}
 	if page := PageNotes(m); page != "- One." {
@@ -669,7 +669,7 @@ func TestManifestCommand(t *testing.T) {
 		t.Errorf("the release page:\n%s", page)
 	}
 	cask, err := os.ReadFile(filepath.Join(dir, caskFile))
-	if err != nil || !strings.Contains(string(cask), `homepage "https://github.com/DIYgod/pinky"`) {
+	if err != nil || !strings.Contains(string(cask), `homepage "https://github.com/pavansaikodanda/Guide"`) {
 		t.Errorf("%s = %s, %v", caskFile, cask, err)
 	}
 	sums, _ := os.ReadFile(filepath.Join(dir, checksumsName))

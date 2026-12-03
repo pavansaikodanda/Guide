@@ -12,9 +12,9 @@ import (
 
 	mg "github.com/egoist/mygo/ui"
 
-	"github.com/DIYgod/pinky/internal/webapproval"
-	"github.com/DIYgod/pinky/internal/webmirror"
-	"github.com/DIYgod/pinky/ui/fakeapi"
+	"github.com/pavansaikodanda/Guide/internal/webapproval"
+	"github.com/pavansaikodanda/Guide/internal/webmirror"
+	"github.com/pavansaikodanda/Guide/ui/fakeapi"
 )
 
 // fakeMirror is a web mirror that Tailscale serves.

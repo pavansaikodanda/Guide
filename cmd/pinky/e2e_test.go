@@ -25,8 +25,8 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/DIYgod/pinky/internal/api"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/api"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // These tests build the pinky binary and run `pinky daemon --fake` and
@@ -465,7 +465,7 @@ func TestDaemonServesHTTP(t *testing.T) {
 	}
 
 	// A client that sends fixed headers only, as Grok Bot does (GitHub
-	// DIYgod/pinky#10): no request after initialize carries the session
+	// pavansaikodanda/Guide#10): no request after initialize carries the session
 	// id, and its GET stream has none either. It still works through a
 	// task on the iPhone.
 	idless := func(msg string) (int, string) {

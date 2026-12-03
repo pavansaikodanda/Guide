@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/screen"
+	"github.com/pavansaikodanda/Guide/internal/screen"
 )
 
 // Platform is a phone platform.

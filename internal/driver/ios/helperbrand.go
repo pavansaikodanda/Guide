@@ -13,7 +13,7 @@ import (
 
 	"howett.net/plist"
 
-	"github.com/DIYgod/pinky/assets"
+	"github.com/pavansaikodanda/Guide/assets"
 )
 
 // The WebDriverAgent helper's name and icon on the phone.

@@ -3,7 +3,7 @@ package webmirror
 import (
 	"testing"
 
-	"github.com/DIYgod/pinky/internal/tailnet"
+	"github.com/pavansaikodanda/Guide/internal/tailnet"
 )
 
 func TestServePort(t *testing.T) {

@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/awake"
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/gateway"
+	"github.com/pavansaikodanda/Guide/internal/awake"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/gateway"
 )
 
 // The daemon keeps the computer from sleeping when idle as the app does

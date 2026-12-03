@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/schedule"
+	"github.com/pavansaikodanda/Guide/internal/schedule"
 )
 
 // setNow moves the schedules' clock for the test.

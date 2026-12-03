@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver/android/mdns"
-	"github.com/DIYgod/pinky/internal/driver/ios/netmux"
+	"github.com/pavansaikodanda/Guide/internal/driver/android/mdns"
+	"github.com/pavansaikodanda/Guide/internal/driver/ios/netmux"
 )
 
 type staticSource []mdns.Service

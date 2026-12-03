@@ -798,7 +798,7 @@ Clients reach it through `driver.DiskImageDownloader` (the iOS provider) and the
 
 ### Images Apple no longer signs
 
-Field report, 2026-11-08: a person with iOS 27.3 (a developer beta then) stopped at Add phone's preparation step with `failed to get Cryptex1 ticket from Apple: unexpected status in response 94: "This device isn't eligible for the requested build."` (DIYgod/pinky#6 and on X, by the same person; macOS 27.3 and Pinky 2026.1108.14). The screen showed only that sentence, said Pinky would try again, and tried the same image every 10 minutes. The report did not say which image Pinky had used.
+Field report, 2026-11-08: a person with iOS 27.3 (a developer beta then) stopped at Add phone's preparation step with `failed to get Cryptex1 ticket from Apple: unexpected status in response 94: "This device isn't eligible for the requested build."` (pavansaikodanda/Guide#6 and on X, by the same person; macOS 27.3 and Pinky 2026.1108.14). The screen showed only that sentence, said Pinky would try again, and tried the same image every 10 minutes. The report did not say which image Pinky had used.
 
 The Cryptex1 ticket request (`cryptexTSSRequest`) carries the image's three digests (`Cryptex1,CryptexInfoPlist`, `GenericTrustCache`, `GenericVolume`), the identity's fixed fields (chip 0xFF10, type 3, product class 0xF2, version `39.999.999.0.0,0` in 27.x images), the phone's ECID and chip in `Cryptex1,UDID`, and its nonce. Nothing in it says which iOS the phone runs, so whether Apple signs depends on the image, not on the phone's iOS. Measured on 2026-11-08 from this Mac with requests built as the mount builds them, a made-up ECID and nonce, sent to gs.apple.com with curl:
 
@@ -854,8 +854,8 @@ The gateway puts the connection items first; for an iPhone that is not online, t
 | Downloading the mirror's image (`TestDownloadMirrorLive`) | This Mac, from GitHub | 32 MB in 37 s, every file matched its pin, the assembled image read as 27A5228h, cryptex version 27.1.5228.8 |
 | The Developer Mode switch | Not yet | The test phone has Developer Mode on, and turning it off is not allowed |
 | Pairing on Windows | Not yet | Unit tests only |
-| Pinky's own usbmuxd on Windows, on the cable and over Wi-Fi, with the heartbeat | iPhone 18 Pro Max, iOS 27.2, Windows 11 with Apple Devices, 2026-11-09, by the contributor (DIYgod/pinky#25) | On the cable listed on USB and found on Wi-Fi at its Wi-Fi address only; unplugged, online over Wi-Fi 1.5 s later, then `phone_connect` and a read of its screen. Without the heartbeat, AMFI, the image mounter and `CoreDeviceProxy` closed after TLS. The review's changes (the inherited address, pair records, timeouts) came after this check |
-| usbmuxd on Linux, on the cable and over Wi-Fi (Pinky's own usbmuxd, `netmux`) | iPhone 16 Pro and iPad Pro 11-inch, iOS 27.2, Arch Linux, 2026-11-09, by the contributor (DIYgod/pinky#20) | Found on Wi-Fi within 3 s, opened over it with the live picture, 12 minutes online; moved to USB in 0.4 to 0.5 s when plugged in, back to Wi-Fi 1.4 to 2.8 s after unplugging. See "On Linux" |
+| Pinky's own usbmuxd on Windows, on the cable and over Wi-Fi, with the heartbeat | iPhone 18 Pro Max, iOS 27.2, Windows 11 with Apple Devices, 2026-11-09, by the contributor (pavansaikodanda/Guide#25) | On the cable listed on USB and found on Wi-Fi at its Wi-Fi address only; unplugged, online over Wi-Fi 1.5 s later, then `phone_connect` and a read of its screen. Without the heartbeat, AMFI, the image mounter and `CoreDeviceProxy` closed after TLS. The review's changes (the inherited address, pair records, timeouts) came after this check |
+| usbmuxd on Linux, on the cable and over Wi-Fi (Pinky's own usbmuxd, `netmux`) | iPhone 16 Pro and iPad Pro 11-inch, iOS 27.2, Arch Linux, 2026-11-09, by the contributor (pavansaikodanda/Guide#20) | Found on Wi-Fi within 3 s, opened over it with the live picture, 12 minutes online; moved to USB in 0.4 to 0.5 s when plugged in, back to Wi-Fi 1.4 to 2.8 s after unplugging. See "On Linux" |
 | The steps in Add phone | The client's tester, light and dark, English and Chinese | Each step and each stuck case drawn and checked |
 
 ```sh
@@ -1260,7 +1260,7 @@ While an app on the iPhone uses the camera or microphone (a call or FaceTime, Ca
 
 ## WebDriverAgent builds with custom Xcode locations
 
-2026-11-11, issue [#86](https://github.com/DIYgod/pinky/issues/86).
+2026-11-11, issue [#86](https://github.com/pavansaikodanda/Guide/issues/86).
 
 Xcode's custom build locations can redirect products outside the directory
 passed with `-derivedDataPath`. Both the physical-device helper installer and
@@ -1278,7 +1278,7 @@ requested temporary directories. An unsigned `generic/platform=iOS`
 The full Simulator build was attempted but stopped because this Xcode
 installation lacks `iPhoneSimulator.platform/Developer/usr/lib/lib_TestingInterop.dylib`.
 Since 2026-11-27 Pinky leaves such files out (issue
-[#245](https://github.com/DIYgod/pinky/issues/245), "Files the Xcode lacks" under
+[#245](https://github.com/pavansaikodanda/Guide/issues/245), "Files the Xcode lacks" under
 "iOS Simulators").
 
 ## Resting an idle phone (GitHub issue #96, 2026-11-12)

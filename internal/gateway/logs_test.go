@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DIYgod/pinky/internal/driver"
-	"github.com/DIYgod/pinky/internal/driver/fake"
-	"github.com/DIYgod/pinky/internal/policy"
+	"github.com/pavansaikodanda/Guide/internal/driver"
+	"github.com/pavansaikodanda/Guide/internal/driver/fake"
+	"github.com/pavansaikodanda/Guide/internal/policy"
 )
 
 const crashTest = "dev.pinky.crashtest"
