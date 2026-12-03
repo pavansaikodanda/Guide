@@ -101,3 +101,37 @@ func TestOptions(t *testing.T) {
 		t.Errorf("pick %q", got)
 	}
 }
+
+// TestRidePlanRebookCap walks the plan an elder allows when no driver
+// comes: book on two apps, cancel the one still searching for free, then
+// rebook twice after drivers cancel; the next rebooking, and a cancel that
+// shows a fee, go back to the person.
+func TestRidePlanRebookCap(t *testing.T) {
+	rapido := screen.App{Name: "Rapido", ID: "com.rapido.passenger"}
+	uber := screen.App{Name: "Uber", ID: "com.ubercab"}
+	g := &Gateway{policy: policy.Default()}
+	plan, _ := RidePlan{Apps: []string{"Rapido", "Uber"}, MaxFare: 80, MaxBookings: 4}.clean()
+	l := &lease{ride: &plan}
+	for _, c := range []struct {
+		name   string
+		app    screen.App
+		label  string
+		others []string
+		want   bool
+	}{
+		{"book Rapido", rapido, "Book Bike ₹45", nil, true},
+		{"book Uber too", uber, "Confirm Moto ₹52", nil, true},
+		{"Rapido's driver accepted: cancel Uber, still searching", uber, "Cancel ride", []string{"Looking for nearby drivers"}, true},
+		{"rebook 1 after the driver cancelled", rapido, "Book Bike ₹48", nil, true},
+		{"rebook 2", rapido, "Book Bike ₹50", nil, true},
+		{"rebook 3 is over the cap", rapido, "Book Bike ₹50", nil, false},
+		{"cancelling an accepted ride with a fee", rapido, "Yes, cancel", []string{"Cancellation fee ₹20"}, false},
+	} {
+		if _, ok := rideStep(t, g, l, c.app, c.label, c.others...); ok != c.want {
+			t.Errorf("%s: plan let it through %v, want %v", c.name, ok, c.want)
+		}
+	}
+	if plan.booked != 4 {
+		t.Errorf("counted %d bookings, want 4", plan.booked)
+	}
+}

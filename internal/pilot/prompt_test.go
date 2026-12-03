@@ -163,3 +163,30 @@ func TestFirstMessageSummaryLanguage(t *testing.T) {
 		t.Errorf("first message does not end with the summary's language:\n%s", msg)
 	}
 }
+
+// TestRidePrompt: the system prompt tells the agent how to read a Telugu
+// ride request and what the elder decides, and a Telugu task in English
+// letters gets its summary, read aloud on the phone, in Telugu script.
+func TestRidePrompt(t *testing.T) {
+	p := systemPrompt(Config{}.Normalize(), false)
+	for _, want := range []string{
+		"KPHB ki cab book cheyyi", "కేపీహెచ్‌బీ is KPHB", "ikkada", // reading the request
+		"Never guess between places",           // an unclear drop asks
+		"phone_request_approval with options",  // the elder picks
+		"more than ₹5 above the picked option", // fare rechecked
+		"ride_plan", "max_bookings",            // one consent for more apps
+		"cancel every other booking still looking for a driver", // free cancels first
+		"keep the cheapest accepted",                            // cheapest kept
+		"at most twice",                                         // capped rebooking
+		"Never open a payment, UPI, wallet or bank app",         // payment stays with the person
+		"the OTP or PIN",                                        // read back
+	} {
+		if !strings.Contains(p, want) {
+			t.Errorf("system prompt lacks %q", want)
+		}
+	}
+	m := firstMessage("KPHB ki cab book cheyyi", "pixel", "Rapido is on the screen.", time.Now(), "", "")
+	if !strings.Contains(m, "Telugu script") {
+		t.Errorf("first message: %s", m)
+	}
+}
