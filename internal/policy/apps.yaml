@@ -33,6 +33,15 @@ finance:
     - com.transferwise.Transferwise
     - com.revolut.revolut
     - com.wise.android
+    # India: UPI apps and wallets (Google Pay, PhonePe and Paytm are above)
+    - in.org.npci.upiapp                # BHIM
+    - com.sbi.upi                       # BHIM SBI Pay
+    - com.dreamplug.androidapp          # CRED
+    - com.mobikwik_new                  # MobiKwik
+    - com.hdfcbank.payzapp              # PayZapp
+    - money.super.payments              # super.money
+    - com.paytm.business                # Paytm for Business
+    - com.paytmmoney                    # Paytm Money
     # Banks
     - com.chase.sig.android
     - com.chase
@@ -117,6 +126,23 @@ finance:
     - com.icbc.elife                    # 工银e生活, ICBC
     - com.yitong.mbank.psbc.creditcard  # 邮储信用卡, Postal Savings Bank of China
     - com.psbc.creditcard
+    # Indian banks and neobanks
+    - com.sbi.lotusintouch              # YONO SBI
+    - com.sbi.SBIFreedomPlus            # YONO Lite SBI
+    - com.snapwork.hdfc                 # HDFC Bank
+    - com.csam.icici.bank.imobile       # ICICI iMobile Pay
+    - com.axis.mobile                   # Axis Mobile
+    - com.msf.kbank.mobile              # Kotak
+    - com.bankofbaroda.mconnect         # bob World
+    - com.Version1                      # PNB ONE
+    - com.canarabank.mobility           # Canara ai1
+    - com.idfcfirstbank.optimus         # IDFC FIRST Bank
+    - com.fedmobile                     # FedMobile
+    - com.fss.indus                     # IndusInd
+    - money.jupiter                     # Jupiter
+    - com.epifi.paisa                   # Fi
+    - indwin.c3.shareapp                # slice
+    - com.naviapp                       # Navi
     - jp.co.smbc.*
     - jp.co.mufg.*
     - jp.co.rakuten_bank.*
@@ -137,6 +163,8 @@ finance:
     - com.ibkr.*
     - cn.futu.trader
     - com.tigerbrokers.stock
+    - com.zerodha.kite3                 # Kite by Zerodha
+    - com.nextbillion.groww             # Groww
     - com.coinbase.android
     - com.coinbase.Coinbase
     - org.toshi
@@ -212,6 +240,27 @@ finance:
     - Ethena
     - Plasma One
     - Panda Remit
+    - Google Pay
+    - GPay
+    - PhonePe
+    - Paytm
+    - BHIM
+    - CRED
+    - MobiKwik
+    - PayZapp
+    - YONO SBI
+    - YONO Lite SBI
+    - iMobile Pay
+    - Axis Mobile
+    - Kotak
+    - Kotak811
+    - bob World
+    - PNB ONE
+    - Canara ai1
+    - IDFC FIRST Bank
+    - FedMobile
+    - IndusMobile
+    - Groww
 
 passwords:
   ids:
@@ -245,6 +294,19 @@ passwords:
     - Authenticator
     - Authy
     - Singpass
+
+# Ride-hailing apps. A ride's OTP or PIN, which the rider reads out to the
+# driver, is not hidden from agents on these apps' screens; booking a ride
+# always asks, and paying in them is denied (presets.go).
+rides:
+  ids:
+    - com.rapido.passenger
+    - com.ubercab
+    - com.olacabs.customer
+  names:
+    - Rapido
+    - Uber
+    - Ola
 
 messaging:
   ids:

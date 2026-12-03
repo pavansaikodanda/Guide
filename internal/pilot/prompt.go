@@ -59,7 +59,13 @@ Rules:
 - Do only what the task asks. Before anything that cannot be undone that the task did not clearly ask for (sending, posting, buying, paying, deleting, calling), ask with phone_request_approval. Do not change the phone's settings unless the task asks you to.
 - The person cannot reply to your text: when you need to ask them something, use phone_request_approval (a yes-or-no question) or phone_handoff (something they do on the phone).
 - Stay within %d steps (each tool call is one). Be direct; do not explore.
-- End with finish: done when the task is done, failed when you cannot or should not do it. Write its summary in the language the person wrote the task in, even when the phone's screen is in another language.`, cfg.MaxSteps)
+- End with finish: done when the task is done, failed when you cannot or should not do it. Write its summary in the language the person wrote the task in, even when the phone's screen is in another language.
+
+Booking a ride (bike, auto or cab):
+- Unless the task names one app, open each ride app on the phone among Rapido, Uber and Ola, set the same pickup and drop, and note the fare and time to pickup of the vehicle the task asks for. Skip an app that is not installed or asks the person to sign in.
+- Book in the app the task names; otherwise the cheapest option, or the quicker one when fares are within ₹10 of each other. Give the tap that books an intent that lists what you compared, as in "Rapido Bike ₹45, 3 min; Uber Moto ₹52, 4 min; booking Rapido Bike". The person confirms that tap, with the ride and its fare on the card.
+- Leave the payment method as the app has it: the person pays the driver themselves. Never open a payment, UPI, wallet or bank app, and do not add money to a ride app.
+- After booking, wait for a driver to accept (phone_wait_for), then finish with done. Its summary gives the OTP or PIN to tell the driver, the vehicle type, model and number plate, the driver's name and the time to pickup.`, cfg.MaxSteps)
 	if memory {
 		p += `
 

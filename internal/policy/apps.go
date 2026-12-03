@@ -23,6 +23,9 @@ const (
 	CatBrowsers  = "browsers"
 	CatPhone     = "phone"
 	CatSettings  = "settings"
+	// CatRides holds ride-hailing apps (Rapido, Uber, Ola): their trip
+	// OTPs stay readable, booking asks and paying in them is denied.
+	CatRides = "rides"
 	// CatSystem holds launchers and system UI. They are inside every app
 	// scope and allow-list, so agents can always navigate.
 	CatSystem = "system"

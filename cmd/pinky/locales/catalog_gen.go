@@ -29061,6 +29061,22 @@ func (msgs Messages) SettingsSafetyKindFinance() string {
 	return Catalog.Format(msgs.locale, "settingsSafetyKindFinance", nil)
 }
 
+// SettingsSafetyKindRides says "Rides"
+// in the language the app shows.
+//
+// Settings › Safety › Rules: an app category a rule may match:
+// ride-hailing apps such as Rapido, Uber and Ola.
+func SettingsSafetyKindRides() string { return In(i18n.Locale()).SettingsSafetyKindRides() }
+
+// SettingsSafetyKindRides says "Rides"
+// in the language of msgs.
+//
+// Settings › Safety › Rules: an app category a rule may match:
+// ride-hailing apps such as Rapido, Uber and Ola.
+func (msgs Messages) SettingsSafetyKindRides() string {
+	return Catalog.Format(msgs.locale, "settingsSafetyKindRides", nil)
+}
+
 // SettingsSafetyKindMessaging says "Messaging"
 // in the language the app shows.
 //

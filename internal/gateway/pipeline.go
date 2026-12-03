@@ -1462,8 +1462,15 @@ func (g *Gateway) ask(ctx context.Context, l *lease, c Call, a Action, p *prep, 
 	if p.unblock {
 		app = appLabel(p.input.Launch) // the card is about the app to open
 	}
+	title := approvalTitle(sa, p, v)
+	if g.policy.IsRideApp(cur.App) && !p.unblock {
+		// What is being booked and its fare (rides.go).
+		if t := rideTitle(cur, p, v); t != "" {
+			title = t
+		}
+	}
 	info := g.approvals.Open(approval.Request{
-		Kind: approval.KindAction, Binding: g.binding(l, a), Rule: v.Rule, Title: approvalTitle(sa, p, v),
+		Kind: approval.KindAction, Binding: g.binding(l, a), Rule: v.Rule, Title: title,
 		Detail: detail, App: app, Agent: l.session.agent.Name, TaskID: l.task.id,
 		DeviceName: l.dev.name(), Screenshot: shot, Target: target, Point: point, To: to, Point2: point2, To2: to2, Path: path, Data: takeSnapshot(cur, p, v),
 	})

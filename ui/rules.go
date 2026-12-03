@@ -51,6 +51,7 @@ var ruleCategoryNames = []named{
 	{"browsers", locales.SettingsSafetyKindBrowsers},
 	{"phone", locales.SettingsSafetyKindPhone},
 	{"settings", locales.SettingsSafetyKindSettings},
+	{"rides", locales.SettingsSafetyKindRides},
 	{"system", locales.SettingsSafetyKindSystem},
 	{"blocked", locales.RuleBlockedByYou},
 }

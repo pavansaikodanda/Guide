@@ -10656,6 +10656,10 @@
   "@settingsSafetyKindFinance": {
     "description": "Settings › Safety: why an app is blocked, at the end of its row: it is a finance app."
   },
+  "settingsSafetyKindRides": "Rides",
+  "@settingsSafetyKindRides": {
+    "description": "Settings › Safety › Rules: an app category a rule may match: ride-hailing apps such as Rapido, Uber and Ola."
+  },
   "settingsSafetyKindMessaging": "Messaging",
   "@settingsSafetyKindMessaging": {
     "description": "Settings › Safety: why an app is blocked, at the end of its row: it is a messaging app."

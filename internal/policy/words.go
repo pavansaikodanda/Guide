@@ -2,7 +2,11 @@ package policy
 
 // Word tables for commit detection, in the UI languages Pinky supports:
 // English, Chinese (Simplified and Traditional), Japanese, Korean, Spanish,
-// French, German, Portuguese, Italian and Russian.
+// French, German, Portuguese, Italian and Russian, and the commonest words
+// of Indian apps in Hindi and Telugu.
+//
+// Hindi and Telugu put the verb last ("भुगतान करें", pay; "బుక్ చేయండి",
+// book), so their tables hold the noun or verb that comes first.
 //
 // Latin and Cyrillic labels are split into lower-case words; a label is a
 // commit when its first word is a commit verb or it starts with a commit
@@ -41,6 +45,10 @@ var commitVerbs = words(
 	"отправить", "оплатить", "заказать", "купить", "забронировать", "подтвердить", "удалить",
 	"перевести", "опубликовать", "оформить", "подписаться", "пожертвовать", "вывести",
 	"продать", "обменять", "конвертировать", "погасить", "занять", "внести", "убрать",
+	// Hindi
+	"भुगतान", "चुकाएं", "बुक", "ऑर्डर", "पुष्टि", "भेजें",
+	// Telugu
+	"చెల్లించండి", "చెల్లించు", "చెల్లింపు", "బుక్", "ఆర్డర్", "నిర్ధారించండి", "పంపండి",
 )
 
 // commitPhrases are word sequences that make a label a commit when it starts
@@ -55,7 +63,7 @@ var commitPhrases = phrases(
 	"realizar pedido", "tramitar pedido", "hacer pedido", "fazer pedido", "cerrar sesión",
 	"finalizar compra", "finalizar pedido", "procedi all'acquisto", "esci dall'account",
 	"оформить заказ", "выйти из аккаунта", "move to bin", "move to trash", "sell all", "top up",
-	"cash out", "add funds", "send money",
+	"cash out", "add funds", "send money", "add money",
 )
 
 // slideVerbs start "slide to pay"-style labels on sliders and buttons.
@@ -98,12 +106,13 @@ var moneyWords = words(
 	"tilgen", "zahlungspflichtig", "kostenpflichtig",
 	"paga", "pagare", "acquista", "compra", "vendi", "vendere", "preleva", "deposita", "rimborsa",
 	"оплатить", "купить", "продать", "перевести", "вывести", "погасить",
+	"भुगतान", "चुकाएं", "చెల్లించండి", "చెల్లించు", "చెల్లింపు",
 )
 
 // moneyPhrases make a commit a payment wherever they are in its label.
 var moneyPhrases = phrases(
 	"place order", "place your order", "place my order", "check out", "complete purchase", "complete order",
-	"complete payment", "make payment", "make a payment", "top up", "cash out", "add funds", "send money",
+	"complete payment", "make payment", "make a payment", "top up", "cash out", "add funds", "send money", "add money",
 	"passer la commande", "passer commande", "finalizar compra", "оформить заказ",
 )
 
@@ -128,6 +137,7 @@ var negativeWords = words(
 	"historique", "détails", "paramètres", "aide", "verlauf", "einstellungen", "hilfe",
 	"cronologia", "dettagli", "impostazioni", "aiuto", "история", "детали", "настройки", "помощь",
 	"status", "statut",
+	"इतिहास", "विवरण", "विधि", "सेटिंग्स", "చరిత్ర", "వివరాలు", "పద్ధతి", "పద్ధతులు",
 )
 
 // cjkNegatives mark CJK labels that name a place rather than an action.

@@ -21,7 +21,8 @@ const maxCJKRunes = 14
 var excludedStarts = phrases("order by", "ordenar por", "sort by", "book mark", "post office", "send to back")
 
 // tokenize lower-cases s and splits it into words of letters and digits,
-// keeping in-word apostrophes and hyphens.
+// keeping in-word apostrophes and hyphens, and the vowel signs of Indian
+// scripts (marks, spacing or not), which are part of a word.
 func tokenize(s string) []string {
 	s = strings.ToLower(s)
 	var out []string
@@ -35,7 +36,7 @@ func tokenize(s string) []string {
 	rs := []rune(s)
 	for i, r := range rs {
 		switch {
-		case unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.Is(unicode.Mn, r):
+		case unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.Is(unicode.Mn, r) || unicode.Is(unicode.Mc, r):
 			b.WriteRune(r)
 		case (r == '\'' || r == '’' || r == '-') && b.Len() > 0 && i+1 < len(rs) && unicode.IsLetter(rs[i+1]):
 			if r == '’' {

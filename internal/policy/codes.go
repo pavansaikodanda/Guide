@@ -44,13 +44,57 @@ func MaskCodes(text string) string {
 // while "Hide codes from agents" is on, and marks those elements Masked. It
 // reports how many elements it masked. The screen gets a new element slice
 // when any is masked.
+//
+// A ride app's screen (CatRides) keeps its codes, but for those typed into
+// its fields: a trip's OTP or PIN is what the rider reads out to the
+// driver, and the agent reads it back to the person (ShowsRideCodes).
 func (e *Engine) MaskScreen(s *screen.Screen) int {
 	if s == nil || !e.HideCodes() {
 		return 0
 	}
+	if e.ShowsRideCodes(s.App) {
+		els, n := maskInputs(s.Elements)
+		s.Elements = els
+		return n
+	}
 	els, n := MaskElements(s.Elements)
 	s.Elements = els
 	return n
+}
+
+// ShowsRideCodes reports whether an app is a ride app, whose screens show
+// agents a trip's OTP or PIN while "Hide codes from agents" is on. Its
+// notifications, and the codes in its sign-in fields, stay masked.
+func (e *Engine) ShowsRideCodes(app screen.App) bool { return e.IsRideApp(app) }
+
+// IsRideApp reports whether an app is in the ride apps' category.
+func (e *Engine) IsRideApp(app screen.App) bool {
+	return contains(e.Categories(app), CatRides)
+}
+
+// maskInputs masks the one-time codes in the editable fields among els
+// alone, as MaskElements does.
+func maskInputs(els []screen.Element) ([]screen.Element, int) {
+	var out []screen.Element
+	n := 0
+	for i := range els {
+		if !isInput(&els[i]) || els[i].Label == "" {
+			continue
+		}
+		m, ok := maskNumbers(els[i].Label)
+		if !ok {
+			continue
+		}
+		if out == nil {
+			out = append([]screen.Element(nil), els...)
+		}
+		out[i].Label, out[i].Masked = m, true
+		n++
+	}
+	if out == nil {
+		return els, 0
+	}
+	return out, n
 }
 
 // MaskElements masks the one-time codes in the labels of elements on one

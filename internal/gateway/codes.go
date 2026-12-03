@@ -59,6 +59,11 @@ func (g *Gateway) coverCodes(img image.Image, read bool, reads ...*screen.Screen
 	}
 	b := img.Bounds()
 	boxes, unplaced := codePlaces(b.Dx(), b.Dy(), reads...)
+	// A ride app's trip OTP stays readable (policy.ShowsRideCodes): its
+	// picture is covered where its reads masked a field, not read again.
+	if read && g.rideReads(reads) {
+		read = false
+	}
 	if read || unplaced {
 		more, err := pictureCodes(img)
 		switch {
@@ -143,4 +148,19 @@ func coverBoxes(img image.Image, boxes []image.Rectangle) image.Image {
 		draw.Draw(out, r.Add(b.Min).Intersect(b), &image.Uniform{codeFill}, image.Point{}, draw.Src)
 	}
 	return out
+}
+
+// rideReads reports whether every read of the screen is of a ride app.
+func (g *Gateway) rideReads(reads []*screen.Screen) bool {
+	seen := false
+	for _, s := range reads {
+		if s == nil {
+			continue
+		}
+		if !g.policy.ShowsRideCodes(s.App) {
+			return false
+		}
+		seen = true
+	}
+	return seen
 }

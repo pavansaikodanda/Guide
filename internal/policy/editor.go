@@ -20,7 +20,7 @@ var Actions = []string{
 
 // Categories lists the categories of the bundled app table, and the one
 // that holds the apps the person blocks.
-var Categories = []string{CatFinance, CatPasswords, CatMessaging, CatSocial, CatStores, CatBrowsers, CatPhone, CatSettings, CatSystem, CatBlocked}
+var Categories = []string{CatFinance, CatPasswords, CatMessaging, CatSocial, CatStores, CatBrowsers, CatPhone, CatSettings, CatRides, CatSystem, CatBlocked}
 
 // FileRules returns the rules file's own rules, in order: the ones
 // Settings › Safety edits.

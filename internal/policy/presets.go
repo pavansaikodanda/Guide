@@ -70,9 +70,35 @@ func presetRules(p Preset) []Rule {
 	return nil
 }
 
-// builtinRules are always on: apps the person blocked.
+// Ride apps' rules (CatRides), always on: the person confirms every
+// booking and cancellation, which Always allow cannot lift, and pays for
+// rides themselves, so agents never press what pays or adds money in a
+// ride app.
+const (
+	RuleRideBookings = "Ride bookings"
+	RuleRideCancels  = "Ride cancellations"
+	RuleRidePayments = "Ride payments"
+)
+
+// ridePayLabels mark a ride app's buttons that pay or put money in, in
+// English, Hindi and Telugu: "Pay ₹45", "Add money", "भुगतान करें",
+// "చెల్లించండి".
+var ridePayLabels = StringList{"pay", "add money", "top up", "top-up", "topup", "recharge", "upi", "wallet",
+	"भुगतान", "चुकाएं", "చెల్లి"}
+
+// rideCancelLabels mark buttons that cancel a booked ride, which may cost a
+// fee; a dialog's own "Cancel", which only closes it, does not count.
+var rideCancelLabels = StringList{"cancel ride", "cancel booking", "cancel trip", "cancel my ride", "yes, cancel",
+	"yes cancel", "रद्द", "రద్దు"}
+
+// builtinRules are always on: apps the person blocked, and ride apps'.
 var builtinRules = []Rule{
 	{Name: RuleBlocked, Match: Match{Category: StringList{CatBlocked}}, Decision: Deny},
+	{Name: RuleRidePayments, Match: Match{Category: StringList{CatRides}, Action: StringList{string(Commit), string(Payment)},
+		Label: ridePayLabels}, Decision: Deny},
+	{Name: RuleRideBookings, Match: Match{Category: StringList{CatRides}, Action: StringList{string(Commit), string(Payment)}}, Decision: Ask},
+	{Name: RuleRideCancels, Match: Match{Category: StringList{CatRides}, Action: StringList{string(OpTap)},
+		Label: rideCancelLabels}, Decision: Ask},
 }
 
 // rulesLocked returns every rule in evaluation order: the preset's, then
