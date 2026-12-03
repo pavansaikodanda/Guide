@@ -86,6 +86,10 @@ func check(ctx context.Context, cfg Config, key string, hc *http.Client, apis *A
 		r.Millis = time.Since(start).Milliseconds()
 		return r
 	}
+	if cfg.Provider == Flow {
+		// Fixed steps: nothing to reach.
+		return done(CheckResult{}), usage{}
+	}
 	switch {
 	case cfg.Model == "":
 		return done(CheckResult{Problem: CheckNoModel}), usage{}

@@ -1,0 +1,97 @@
+{
+  "name": "Rapido",
+  "package": "com.rapido.passenger",
+  "kind": "ride",
+  "verified": false,
+  "checked": "Written from Rapido's screens as people describe them; not yet checked on a phone. Run with the screen dump on and fix the targets from what it shows (docs/FLOWS.md).",
+  "vehicles": {
+    "bike": ["Bike", "Bike Lite", "Bike Direct"],
+    "auto": ["Auto", "Auto Pet"],
+    "cab": ["Cab Economy", "Cab Non AC", "Cab", "Cab Premium"]
+  },
+  "screens": [
+    {
+      "name": "signin",
+      "is": ["signin"],
+      "when": {"any": [{"text": ["Enter your mobile number", "Login with mobile number", "Get OTP"]}]}
+    },
+    {
+      "name": "cancel fee",
+      "is": ["cancel_fee"],
+      "when": {"all": [{"text": ["cancellation fee", "cancellation charge", "cancellation charges"]}]},
+      "do": {"cancel_anyway": [{"tap": {"text": ["Yes, Cancel", "Yes, cancel", "Cancel Ride", "Cancel anyway"], "role": "button"}}]}
+    },
+    {
+      "name": "cancel reason",
+      "when": {"any": [{"text": ["Why do you want to cancel", "Reason for cancellation", "Select a reason"]}]},
+      "do": {"cancel": [
+        {"tap": {"text": ["Booked by mistake", "Changed my mind", "My reason is not listed", "Other"]}},
+        {"tap": {"text": ["Cancel Ride", "Submit", "Confirm", "Cancel"], "role": "button", "area": "lower"}, "optional": true}
+      ]}
+    },
+    {
+      "name": "cancel confirm",
+      "when": {"all": [{"text": ["Are you sure you want to cancel", "Cancel ride?", "Do you want to cancel"]}], "any": [{"text": ["No", "Keep ride", "Keep my ride", "Keep booking", "Don't cancel", "Go back", "No, go back", "No, keep ride"], "exact": true}]},
+      "do": {"cancel": [{"tap": {"text": ["Yes, Cancel", "Yes, cancel", "Cancel Ride"], "role": "button"}}]}
+    },
+    {
+      "name": "captain cancelled",
+      "is": ["driver_cancelled"],
+      "when": {"any": [{"text": ["Captain cancelled", "Captain has cancelled", "cancelled by captain", "Your captain cancelled"]}]},
+      "do": {"book": [{"tap": {"text": ["Retry", "Book again", "Search again", "Try again"]}}]}
+    },
+    {
+      "name": "no captain",
+      "is": ["no_driver"],
+      "when": {"any": [{"text": ["No captains", "No captain found", "couldn't find a captain", "could not find a captain", "All our captains are busy"]}]},
+      "do": {"book": [{"tap": {"text": ["Retry", "Try again", "Search again", "Book again"]}}]}
+    },
+    {
+      "name": "captain on the way",
+      "is": ["assigned", "booked"],
+      "when": {"any": [
+        {"id": ["tv_otp", "otp", "otp_text"]},
+        {"text": ["OTP", "PIN"], "exact": true},
+        {"text": ["Captain is on the way", "Captain arriving", "Captain has arrived", "is arriving", "Captain is arriving"]}
+      ]},
+      "do": {"cancel": [{"tap": {"text": ["Cancel Ride", "Cancel"], "role": "button"}}]}
+    },
+    {
+      "name": "looking for a captain",
+      "is": ["searching", "booked"],
+      "when": {"any": [{"text": ["Looking for", "Searching for captain", "Finding your captain", "Connecting you to", "Looking for captains"]}]},
+      "do": {
+        "await": [{"wait": 10000}],
+        "cancel": [{"tap": {"text": ["Cancel Ride", "Cancel", "Cancel Search"]}}]
+      }
+    },
+    {
+      "name": "fare list",
+      "is": ["fares"],
+      "when": {
+        "all": [{"text": ["Bike", "Auto", "Cab Economy", "Cab"]}],
+        "any": [{"text": ["Book Bike", "Book Auto", "Book Cab Economy", "Book Cab", "Book Cab Premium", "Book"], "role": "button"}]
+      },
+      "do": {"book": [
+        {"vehicle": true},
+        {"tap": {"text": ["Book Bike", "Book Auto", "Book Cab Economy", "Book Cab", "Book Cab Premium", "Book"], "role": "button", "area": "lower"}}
+      ]}
+    },
+    {
+      "name": "drop search",
+      "when": {"any": [{"role": "input", "text": ["Enter drop location", "Drop location", "Where are you going?", "Search drop location", "Enter destination"]}, {"id": ["drop_location", "et_drop", "dropEditText"]}]},
+      "do": {"*": [
+        {"type": "${pickup}", "into": {"role": "input", "text": ["Pickup", "Pickup location", "Enter pickup location", "Current location"]}, "if": "pickup"},
+        {"pick": "pickup", "if": "pickup"},
+        {"type": "${drop}", "into": {"role": "input", "text": ["Enter drop location", "Drop location", "Where are you going?", "Search drop location", "Enter destination"], "id": ["drop_location", "et_drop", "dropEditText"]}},
+        {"pick": "drop"}
+      ]}
+    },
+    {
+      "name": "home",
+      "is": ["idle"],
+      "when": {"any": [{"text": ["Where are you going?", "Where to?", "Search destination", "Enter drop location"]}, {"id": ["where_to", "search_bar", "tv_where_to"]}]},
+      "do": {"*": [{"tap": {"text": ["Where are you going?", "Where to?", "Search destination", "Enter drop location"], "id": ["where_to", "search_bar", "tv_where_to"]}}]}
+    }
+  ]
+}

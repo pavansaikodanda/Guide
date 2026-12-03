@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telugu: the accessibility disclosure first; the rest of the app falls
+     back to English for now. -->
+<resources>
+    <string name="consent_title">గైడ్ సహాయం చేసే ముందు</string>
+    <string name="consent_what">మీరు చెప్పిన యాప్‌లలో (Rapido, Uber, Ola, Blinkit వంటివి) స్క్రీన్‌పై ఉన్నది చదవడానికి, మీ కోసం వాటిలో నొక్కడానికి, టైప్ చేయడానికి గైడ్ Android యాక్సెసిబిలిటీ సర్వీస్‌ను వాడుతుంది.</string>
+    <string name="consent_why">మీరు అడిగిన పని చేయడానికి మాత్రమే: రైడ్ ఛార్జీలు పోల్చడం, మీరు ఎంచుకున్న రైడ్ బుక్ చేయడం, OTP, డ్రైవర్ వివరాలు చదివి చెప్పడం, మీరు ఎంచుకున్న వస్తువును కార్ట్‌లో పెట్టడం.</string>
+    <string name="consent_data">చదివినది ఈ ఫోన్‌లోనే ఉంటుంది. ఈ గైడ్ ఏ AI సర్వీస్‌నూ వాడదు, మాకు గానీ ఎవరికీ గానీ ఏదీ పంపదు. ప్రకటనల కోసం వాడదు.</string>
+    <string name="consent_money">గైడ్ ఎప్పుడూ డబ్బు చెల్లించదు, బ్యాంక్ యాప్‌లు తెరవదు, ప్రతి బుకింగ్ ముందు మిమ్మల్ని అడుగుతుంది.</string>
+    <string name="consent_off">ఏ పనినైనా ఎప్పుడైనా ఆపవచ్చు, Android సెట్టింగ్స్‌లో ఈ సర్వీస్‌ను ఎప్పుడైనా ఆపేయవచ్చు.</string>
+    <string name="consent_accept">ఒప్పుకుంటున్నాను, ఆన్ చేయండి</string>
+    <string name="consent_decline">ఇప్పుడు కాదు</string>
+</resources>

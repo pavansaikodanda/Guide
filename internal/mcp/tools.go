@@ -93,6 +93,7 @@ type observeIn struct {
 	Screenshot bool   `json:"screenshot,omitempty" jsonschema:"Also return a screenshot. Use it only when the element list is not enough. Some clients show you a smaller copy of tool images: to keep the full-resolution picture, use save."`
 	Save       string `json:"save,omitempty" jsonschema:"Save a full-resolution screenshot under this name in the phone's folder on Guide's computer, for a bug report or a pull request: onboarding-1.png (.png unless you name .jpg; a file of that name is replaced). Returns its path, or over HTTP a one-time download link. The image comes back to you only with screenshot: true."`
 	OCR        bool   `json:"ocr,omitempty" jsonschema:"Also read all the text the screen's pixels show that no element does (text in images, maps, games, web pages), as ocr lines. Android adds them by itself where the list looks empty or sparse; iPhones on every read."`
+	IDs        bool   `json:"ids,omitempty" jsonschema:"Also show each element's resource id, as id=… at the end of its line, for scripted steps that find buttons by id. Models need not use it."`
 }
 
 type tapIn struct {
@@ -459,9 +460,18 @@ func (s *Server) addTools(srv *sdk.Server, remote bool) {
 		InputSchema: schema[observeIn](func(p map[string]*jsonschema.Schema) { bounds(p["wait_ms"], 0, 30000) }),
 		Annotations: readOnly},
 		func(ctx context.Context, req *sdk.CallToolRequest, in observeIn) (*sdk.CallToolResult, any, error) {
-			return s.result(req, remote, s.session(req, remote).Observe(ctx, gateway.ObserveRequest{
+			res := s.session(req, remote).Observe(ctx, gateway.ObserveRequest{
 				Call:   gateway.Call{Device: strings.TrimSpace(in.Device), Progress: progress(ctx, req)},
-				WaitMS: in.WaitMS, Screenshot: in.Screenshot, OCR: in.OCR, Save: in.Save})), nil, nil
+				WaitMS: in.WaitMS, Screenshot: in.Screenshot, OCR: in.OCR, Save: in.Save})
+			if in.IDs && res.Screen != nil && res.Full {
+				// The same screen with resource ids, for the scripted flows
+				// (internal/flow): a copy, so that the gateway's stays as it is.
+				sc := *res.Screen
+				r := *res
+				r.Screen = sc.WithIDs()
+				res = &r
+			}
+			return s.result(req, remote, res), nil, nil
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_tap", Title: "Tap",

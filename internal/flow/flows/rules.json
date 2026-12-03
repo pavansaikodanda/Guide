@@ -1,0 +1,80 @@
+{
+  "rules": [
+    {
+      "name": "location permission",
+      "when": {"any": [{"text": ["While using the app", "Only this time", "యాప్‌ను ఉపయోగిస్తున్నప్పుడు మాత్రమే", "ఈ ఒక్కసారి మాత్రమే"]}]},
+      "do": "tap",
+      "tap": {"text": ["While using the app", "యాప్‌ను ఉపయోగిస్తున్నప్పుడు మాత్రమే", "Only this time", "ఈ ఒక్కసారి మాత్రమే"]}
+    },
+    {
+      "name": "notification permission",
+      "when": {
+        "all": [{"text": ["send you notifications", "నోటిఫికేషన్‌లను పంపడానికి"]}],
+        "any": [{"text": ["Don't allow", "Don’t allow", "Do not allow", "అనుమతించవద్దు"]}]
+      },
+      "do": "tap",
+      "tap": {"text": ["Don't allow", "Don’t allow", "Do not allow", "అనుమతించవద్దు"]}
+    },
+    {
+      "name": "device location is off",
+      "when": {"any": [{"text": ["turn on device location", "Location is off", "Turn on location", "Location Accuracy", "Enable location", "GPS is off", "లొకేషన్‌ను ఆన్ చేయండి"]}]},
+      "do": "tap",
+      "tap": {"text": ["Turn on", "Turn On", "OK", "Enable", "ఆన్ చేయండి", "సరే"], "role": "button"}
+    },
+    {
+      "name": "offer to turn on notifications",
+      "when": {
+        "all": [{"text": ["Allow notifications", "Turn on notifications", "Enable notifications", "Stay updated", "Never miss an update"]}],
+        "any": [{"text": ["Not now", "Skip", "Later", "Maybe later", "No thanks", "Don't allow", "Not Now"]}]
+      },
+      "do": "tap",
+      "tap": {"text": ["Not now", "Not Now", "Skip", "Maybe later", "Later", "No thanks", "Don't allow"]}
+    },
+    {
+      "name": "rate the last ride",
+      "when": {"any": [{"text": ["Rate your ride", "How was your ride", "Rate your trip", "How was your trip", "Rate your captain", "Rate your driver", "Rate your experience", "How was your experience"]}]},
+      "do": "tap",
+      "tap": {"text": ["Skip", "Not now", "Not Now", "Later", "Close", "Maybe later"]}
+    },
+    {
+      "name": "update the app",
+      "when": {
+        "all": [{"text": ["Update available", "New version", "update the app", "Update now", "A new update", "Update Now"]}],
+        "any": [{"text": ["Later", "Not now", "Not Now", "Skip", "Remind me later", "No thanks", "Maybe later"]}]
+      },
+      "do": "tap",
+      "tap": {"text": ["Later", "Not now", "Not Now", "Remind me later", "Maybe later", "Skip", "No thanks"]}
+    },
+    {
+      "name": "no internet",
+      "when": {"any": [{"text": ["No internet", "No Internet Connection", "No internet connection", "You're offline", "You are offline", "Check your internet", "Check your connection", "Connection lost", "Unable to connect", "ఇంటర్నెట్ కనెక్షన్ లేదు"]}]},
+      "do": "offline"
+    },
+    {
+      "name": "new fare before booking",
+      "when": {
+        "all": [{"text": ["Fare has changed", "fare has increased", "Fare updated", "Fares are higher", "Price has changed", "Prices have changed", "New fare"]}],
+        "any": [{"text": ["Accept", "Accept new fare", "Book anyway", "Continue booking", "Yes, book", "Confirm new fare"], "role": "button"}]
+      },
+      "do": "fare_changed",
+      "tap": {"text": ["Accept new fare", "Accept", "Book anyway", "Continue booking", "Yes, book", "Confirm new fare"], "role": "button"}
+    },
+    {
+      "name": "sign in",
+      "unknown": true,
+      "when": {"any": [{"text": ["Enter your mobile number", "Enter mobile number", "Enter your phone number", "What's your phone number", "Login with mobile number", "Continue with Google", "Get OTP", "Verify OTP", "Sign in to continue", "Log in to continue"]}]},
+      "do": "signin"
+    },
+    {
+      "name": "promotion",
+      "unknown": true,
+      "when": {"any": [
+        {"text": ["Close", "Dismiss", "Close dialog", "Close banner"], "role": "button"},
+        {"text": ["Close", "Dismiss"], "role": "image"},
+        {"text": ["Not now", "Not Now", "Maybe later", "No thanks", "Got it", "OK, got it", "Skip"], "exact": true}
+      ]},
+      "do": "tap",
+      "tap": {"text": ["Close", "Dismiss", "Close dialog", "Close banner", "Not now", "Not Now", "Maybe later", "No thanks", "Got it", "OK, got it", "Skip"]}
+    }
+  ]
+}

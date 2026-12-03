@@ -72,7 +72,7 @@ class SettingsActivity : Activity() {
         look = Look(this)
         settings = TaskSettings(this)
         secrets = Secrets(this)
-        updateFound = UpdateCheck.offered(this)?.also { updateNote = getString(R.string.phone_update_available, it.version) }
+        updateFound = (if (BuildConfig.PLAY) null else UpdateCheck.offered(this))?.also { updateNote = getString(R.string.phone_update_available, it.version) }
 
         val col = look.column()
         col.addView(look.header(getString(R.string.phone_settings)), look.matchWrap())
@@ -82,7 +82,11 @@ class SettingsActivity : Activity() {
         modelRow = look.row(getString(R.string.phone_model)) { chooseModel() }
         urlRow = look.row(getString(R.string.phone_url)) { editUrl() }
         checkRow = look.row(getString(R.string.phone_check), desc = getString(R.string.phone_check_desc)) { runCheck() }
-        addGroup(col, R.string.phone_section_model, serviceRow.view, keyRow.view, modelRow.view, urlRow.view, checkRow.view)
+        // The Play build has no AI model to choose: it does tasks by fixed
+        // steps (internal/flow).
+        if (!BuildConfig.PLAY) {
+            addGroup(col, R.string.phone_section_model, serviceRow.view, keyRow.view, modelRow.view, urlRow.view, checkRow.view)
+        }
 
         stepsRow = look.row(getString(R.string.phone_steps_limit), desc = getString(R.string.phone_steps_limit_desc)) { chooseSteps() }
         timeRow = look.row(getString(R.string.phone_time_limit), desc = getString(R.string.phone_time_limit_desc)) { chooseTime() }

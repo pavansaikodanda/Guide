@@ -76,6 +76,10 @@ type model interface {
 // OpenAI-compatible services and models use the Responses API, and learns
 // of more (newOpenAIModel); nil is none.
 func newModel(cfg Config, key string, hc *http.Client, system string, tools []tool, apis *APIs) (model, error) {
+	if playBuild || cfg.Provider == Flow {
+		// Never a model's API: the play build sends nothing off the phone.
+		return nil, errors.New("this build does tasks by fixed steps and calls no model")
+	}
 	if cfg.Provider == OpenAI {
 		return newOpenAIModel(cfg, key, hc, system, tools, apis), nil
 	}

@@ -177,11 +177,13 @@ class TaskActivity : Activity() {
     override fun onResume() {
         super.onResume()
         serviceOn = look.serviceOn()
-        hasKey = settings.keyOptional() || secrets.has(settings.keyName())
+        // The Play build does tasks by fixed steps: no model, no key.
+        hasKey = BuildConfig.PLAY || settings.keyOptional() || secrets.has(settings.keyName())
         // The person may come back from Android's battery settings.
         unrestricted = Battery.unrestricted(this)
-        update = UpdateCheck.offered(this)
-        if (UpdateCheck.due(this)) checkUpdate()
+        // Google Play updates the Play build; it never fetches one itself.
+        update = if (BuildConfig.PLAY) null else UpdateCheck.offered(this)
+        if (!BuildConfig.PLAY && UpdateCheck.due(this)) checkUpdate()
         historyFor = null // Activity is read again.
         render()
     }
@@ -247,7 +249,7 @@ class TaskActivity : Activity() {
         if (startingCore) main.postDelayed(rerender, CORE_GRACE_MS - (now - notReadySince))
         val agent = st?.optJSONObject("agent")
         val running = agent?.optBoolean("running") == true
-        val setUp = hasKey && settings.model().isNotEmpty()
+        val setUp = BuildConfig.PLAY || hasKey && settings.model().isNotEmpty()
 
         val u = update
         updateCard.shown(u != null)

@@ -169,6 +169,35 @@ and a mic and Stop on every card.
   coming back after the voice window (Guide waits 0.7 s); Stop in the middle
   of a tap; and Resume picking up from a hand-picked cart.
 
+### 10. The play version: steps instead of an AI model
+
+The play build reads the request by rules and follows the written steps in
+[internal/flow/flows](../internal/flow/flows) ([FLOWS.md](FLOWS.md)).
+
+- **Compare, book and read back.** "Book an auto to Ameerpet" opens each
+  ride app, reads the fare lists, asks which ride, books the pick after a
+  yes, and reads back the OTP, plate and driver.
+- **A screen the steps don't know.** Expected: Guide says "ఈ స్క్రీన్ నాకు
+  తెలియదు. మీరు ఇక్కడి నుంచి కానివ్వండి" (or "I don't know this screen. Please
+  carry on from here") and shows Resume. It taps
+  nothing on that screen. After Resume it reads the screen again and goes on.
+- **Not signed in.** Expected: that app is skipped and named in the
+  summary. Guide never signs in.
+- **No driver.** One yes to book on another app under a fare cap; the extra
+  booking is cancelled once a driver accepts.
+- **Cancel, new fare, no internet.** Cancel goes through the reason screen;
+  a changed fare asks again; no internet stops with a message.
+- **Blinkit.** "paalu teppinchu" searches milk, asks which product, puts it
+  in the cart and stops. Paying is the person's.
+- **Requests.** Telugu script, Telugu in English letters and English, saved
+  places from notes ("intiki" means the Home note), and "hello" is not a
+  ride.
+- Automated: these run against a fake phone in `internal/flow` and
+  `internal/pilot` (flow_test.go, flowmodel_test.go), in both builds: pass.
+- Phone only, not run yet: every app's real screens. No flow is checked on
+  a phone, so expect handovers on the first run, each with a screen dump to
+  fix the flow from.
+
 ## Trying it on a phone without booking a real ride
 
 1. Install the APK. Turn on Guide's accessibility service.

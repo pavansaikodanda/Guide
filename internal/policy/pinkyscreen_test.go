@@ -12,7 +12,7 @@ import (
 // still works, so the agent can leave. Other apps are not blocked by it.
 func TestPinkyScreenBlocked(t *testing.T) {
 	e := Default()
-	for _, pkg := range []string{"app.pinky.companion", "app.pinky.companion.dev"} {
+	for _, pkg := range []string{"app.pinky.companion", "app.pinky.companion.dev", "app.pinky.companion.play", "app.pinky.companion.play.dev"} {
 		pinky := screen.App{ID: pkg, Name: "Pinky"}
 		if rule, blocked := e.Blocked(pinky); !blocked || rule != RulePinkyApps {
 			t.Fatalf("Blocked(%s) = %q, %v", pkg, rule, blocked)

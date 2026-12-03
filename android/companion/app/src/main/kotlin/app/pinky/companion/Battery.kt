@@ -39,7 +39,8 @@ object Battery {
     @SuppressLint("BatteryLife") // Pinky is not in Google Play, and it must run while the person is elsewhere.
     fun askUnrestricted(activity: Activity) {
         val pkg = Uri.fromParts("package", activity.packageName, null)
-        if (start(activity, Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))) return
+        // The Play build lacks the permission the dialog needs (Play's policy).
+        if (!BuildConfig.PLAY && start(activity, Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))) return
         if (start(activity, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) return
         openAppInfo(activity)
     }

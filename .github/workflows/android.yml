@@ -1,10 +1,13 @@
 name: Android
 run-name: Android app ${{ github.ref_name }}
 
-# Builds Guide's Android app: the Go core (libpinkycore.so, with the
-# runner's Android NDK, scripts/androidcore.sh) and the debug APK, after the
-# Go tests of the ride-booking rules and the app's JVM unit tests. The APK
-# is kept as this run's artifact.
+# Builds Guide's Android app in its two builds: sideload (tasks with the AI
+# model the person chooses) and play (for Google Play: tasks by fixed
+# steps, no AI model, docs/PLAY_COMPLIANCE.md). For each: the Go core
+# (libpinkycore.so, with the runner's Android NDK, scripts/androidcore.sh)
+# and the debug APK, after the Go tests of the ride-booking rules and the
+# step flows, and the app's JVM unit tests. The APKs are kept as this run's
+# artifact.
 #
 # With the secrets COMPANION_KEYSTORE (the release keystore, PKCS12,
 # base64) and COMPANION_KEYSTORE_PASSWORD, it also builds the signed
@@ -58,8 +61,13 @@ jobs:
 
       - name: Test the ride-booking rules (Go)
         run: |
-          go vet ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/...
-          go test -count=1 ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/...
+          go vet ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/... ./internal/flow/...
+          go test -count=1 ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/... ./internal/flow/...
+          # The Play build's core: it must build, and its flows and step
+          # model must pass with the play tag too.
+          go vet -tags play ./internal/flow/... ./internal/pilot/... ./internal/standalone/...
+          go test -count=1 -tags play ./internal/flow/...
+          go test -count=1 -tags play -run '^Test(FlowModel|SaidIn|FlowConfig)' ./internal/pilot/...
 
       - name: Download Gradle
         # As in release.yml: when the wrapper cannot fetch its Gradle, fetch
@@ -96,14 +104,15 @@ jobs:
 
       - name: Test the app (JVM unit tests)
         working-directory: android/companion
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: ./gradlew --no-daemon testSideloadDebugUnitTest testPlayDebugUnitTest
 
-      - name: Build the core and the debug APK
+      - name: Build the cores and the debug APKs
         run: |
           echo "NDK: ${ANDROID_NDK_HOME:-latest under $ANDROID_HOME/ndk}"
           scripts/androidcore.sh
           mkdir -p "$RUNNER_TEMP/apk"
-          cp android/companion/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/guide-debug.apk"
+          cp android/companion/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk "$RUNNER_TEMP/apk/guide-debug.apk"
+          cp android/companion/app/build/outputs/apk/play/debug/app-play-debug.apk "$RUNNER_TEMP/apk/guide-play-debug.apk"
 
       - name: Build the signed release APK
         id: release
@@ -123,8 +132,10 @@ jobs:
           export PINKY_COMPANION_KEYSTORE="$RUNNER_TEMP/release.p12"
           trap 'rm -f "$PINKY_COMPANION_KEYSTORE"' EXIT
           (umask 077 && printf '%s' "$COMPANION_KEYSTORE" | base64 --decode > "$PINKY_COMPANION_KEYSTORE")
-          (cd android/companion && ./gradlew --no-daemon --quiet assembleRelease)
-          cp android/companion/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apk/guide-release.apk"
+          (cd android/companion && ./gradlew --no-daemon --quiet assembleSideloadRelease bundlePlayRelease)
+          cp android/companion/app/build/outputs/apk/sideload/release/app-sideload-release.apk "$RUNNER_TEMP/apk/guide-release.apk"
+          # Google Play takes an app bundle (.aab), not an APK.
+          cp android/companion/app/build/outputs/bundle/playRelease/app-play-release.aab "$RUNNER_TEMP/apk/guide-play-release.aab"
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$bt/apksigner" verify --print-certs "$RUNNER_TEMP/apk/guide-release.apk" | grep -E 'DN|SHA-256' || true
           echo "signed=true" >> "$GITHUB_OUTPUT"
@@ -135,7 +146,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: guide-android
-          path: ${{ runner.temp }}/apk/*.apk
+          path: |
+            ${{ runner.temp }}/apk/*.apk
+            ${{ runner.temp }}/apk/*.aab
           if-no-files-found: error
           retention-days: 30
 

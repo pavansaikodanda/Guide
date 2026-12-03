@@ -1,0 +1,103 @@
+{
+  "name": "Uber",
+  "package": "com.ubercab",
+  "kind": "ride",
+  "verified": false,
+  "checked": "Written from Uber's screens as people describe them; not yet checked on a phone. Run with the screen dump on and fix the targets from what it shows (docs/FLOWS.md).",
+  "vehicles": {
+    "bike": ["Moto", "Uber Moto", "Bike"],
+    "auto": ["Auto", "Uber Auto"],
+    "cab": ["Uber Go", "Go Sedan", "Go", "Premier", "UberXL", "Uber XL"]
+  },
+  "screens": [
+    {
+      "name": "signin",
+      "is": ["signin"],
+      "when": {"any": [{"text": ["What's your phone number", "Enter your mobile number", "Continue with Google"]}]}
+    },
+    {
+      "name": "cancel fee",
+      "is": ["cancel_fee"],
+      "when": {"all": [{"text": ["cancellation fee", "cancellation charge"]}]},
+      "do": {"cancel_anyway": [{"tap": {"text": ["Yes, cancel", "Cancel ride", "Cancel trip"], "role": "button"}}]}
+    },
+    {
+      "name": "cancel reason",
+      "when": {"any": [{"text": ["Why do you want to cancel", "Select a reason", "Tell us why"]}]},
+      "do": {"cancel": [
+        {"tap": {"text": ["Booked by mistake", "Requested by accident", "Changed my mind", "Other"]}},
+        {"tap": {"text": ["Submit", "Done", "Confirm"], "role": "button"}, "optional": true}
+      ]}
+    },
+    {
+      "name": "cancel confirm",
+      "when": {"all": [{"text": ["Cancel ride?", "Cancel your ride?", "Are you sure you want to cancel", "Cancel trip?"]}], "any": [{"text": ["No", "Keep ride", "Keep my ride", "Keep booking", "Don't cancel", "Go back", "No, go back", "No, keep ride"], "exact": true}]},
+      "do": {"cancel": [{"tap": {"text": ["Yes, cancel", "Cancel ride", "Cancel trip", "Confirm"], "role": "button"}}]}
+    },
+    {
+      "name": "driver cancelled",
+      "is": ["driver_cancelled"],
+      "when": {"any": [{"text": ["Your driver cancelled", "Driver cancelled", "driver canceled", "Your driver canceled"]}]},
+      "do": {"book": [{"tap": {"text": ["Request again", "Try again", "Rebook"]}}]}
+    },
+    {
+      "name": "no driver",
+      "is": ["no_driver"],
+      "when": {"any": [{"text": ["No drivers available", "No cars available", "No driver found", "couldn't find a driver", "No nearby drivers"]}]},
+      "do": {"book": [{"tap": {"text": ["Try again", "Request again", "Retry"]}}]}
+    },
+    {
+      "name": "driver on the way",
+      "is": ["assigned", "booked"],
+      "when": {"any": [
+        {"text": ["PIN", "Your PIN", "OTP", "Share PIN"], "exact": true},
+        {"text": ["is on the way", "Meet at the pickup point", "Your driver is arriving", "arriving in"]}
+      ]},
+      "do": {"cancel": [{"tap": {"text": ["Cancel ride", "Cancel trip", "Cancel"]}}]}
+    },
+    {
+      "name": "looking for a driver",
+      "is": ["searching", "booked"],
+      "when": {"any": [{"text": ["Looking for nearby drivers", "Finding your ride", "Connecting you to a driver", "Searching for", "Looking for a driver"]}]},
+      "do": {
+        "await": [{"wait": 10000}],
+        "cancel": [{"tap": {"text": ["Cancel", "Cancel request", "Cancel ride"]}}]
+      }
+    },
+    {
+      "name": "confirm pickup",
+      "when": {"any": [{"text": ["Confirm pickup", "Confirm pick-up", "Confirm pickup location"], "role": "button"}]},
+      "do": {"book": [{"tap": {"text": ["Confirm pickup", "Confirm pick-up", "Confirm pickup location"], "role": "button"}}]}
+    },
+    {
+      "name": "fare list",
+      "is": ["fares"],
+      "when": {
+        "any": [
+          {"text": ["Choose a ride", "Choose a trip"]},
+          {"text": ["Choose Uber Go", "Choose Auto", "Choose Moto", "Choose Uber Moto", "Choose Go Sedan", "Choose Premier"], "role": "button"}
+        ]
+      },
+      "do": {"book": [
+        {"vehicle": true},
+        {"tap": {"text": ["Choose Uber Go", "Choose Auto", "Choose Moto", "Choose Uber Moto", "Choose Go Sedan", "Choose Premier", "Choose", "Confirm", "Request"], "role": "button", "area": "lower"}}
+      ]}
+    },
+    {
+      "name": "destination search",
+      "when": {"any": [{"role": "input", "text": ["Where to?", "Search destination", "Enter destination"]}]},
+      "do": {"*": [
+        {"type": "${pickup}", "into": {"role": "input", "text": ["Enter pickup location", "Current location", "Pickup location"]}, "if": "pickup"},
+        {"pick": "pickup", "if": "pickup"},
+        {"type": "${drop}", "into": {"role": "input", "text": ["Where to?", "Search destination", "Enter destination"]}},
+        {"pick": "drop"}
+      ]}
+    },
+    {
+      "name": "home",
+      "is": ["idle"],
+      "when": {"any": [{"text": ["Where to?", "Search destination"]}]},
+      "do": {"*": [{"tap": {"text": ["Where to?", "Search destination"]}}]}
+    }
+  ]
+}

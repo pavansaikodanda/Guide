@@ -59,7 +59,7 @@ type Config struct {
 	// is the service of Provider and BaseURL (ServiceFor), as settings
 	// saved before there were services have it.
 	Service  string
-	Provider string // Anthropic (default) or OpenAI
+	Provider string // Anthropic (default), OpenAI, or Flow (no model)
 	// Model is the model's name; empty is DefaultModel with Anthropic. An
 	// OpenAI-compatible API needs one.
 	Model string
@@ -87,6 +87,19 @@ func (c Config) Normalize() Config {
 	c.Provider = strings.ToLower(strings.TrimSpace(c.Provider))
 	c.Model = strings.TrimSpace(c.Model)
 	c.BaseURL = strings.TrimRight(strings.TrimSpace(c.BaseURL), "/")
+	if playBuild || c.Provider == Flow || c.Service == Flow {
+		c.Service, c.Provider, c.Model, c.BaseURL = Flow, Flow, "steps", ""
+		if c.MaxSteps <= 0 {
+			c.MaxSteps = flowSteps
+		}
+		if c.MaxTime <= 0 {
+			c.MaxTime = DefaultMaxTime
+		}
+		if c.MaxCost <= 0 {
+			c.MaxCost = DefaultMaxCost
+		}
+		return c
+	}
 	if c.Service == "" {
 		c.Service = ServiceFor(c.Provider, c.BaseURL)
 	}
@@ -124,6 +137,9 @@ func (c Config) KeyName() string { return KeyName(c.Service, c.Provider) }
 // KeyOptional reports whether the service may be used without a key: a
 // server on the person's own computer.
 func (c Config) KeyOptional() bool {
+	if playBuild || c.Provider == Flow {
+		return true
+	}
 	s, ok := lookup(c.Service)
 	return ok && s.KeyOptional
 }
@@ -896,7 +912,11 @@ func (ru *run) work(ctx context.Context) (End, string) {
 	attended := ru.attended
 	ru.attended = ""
 	ru.mu.Unlock()
-	key, err := ru.r.opt.Key(ctx, cfg.KeyName())
+	var key string
+	var err error
+	if cfg.Provider != Flow {
+		key, err = ru.r.opt.Key(ctx, cfg.KeyName())
+	}
 	if cfg.KeyOptional() && (errors.Is(err, secret.ErrNotFound) || err == nil) {
 		key, err = strings.TrimSpace(key), nil
 	}
@@ -1029,7 +1049,18 @@ func (ru *run) work(ctx context.Context) (End, string) {
 
 	var text string
 	if m == nil {
-		m, err = newModel(cfg, key, ru.r.opt.HTTPClient, systemPrompt(cfg, memory)+scheduledPrompt(sch), tools, ru.r.opt.APIs)
+		if cfg.Provider == Flow {
+			// Fixed steps: the person's places come from their notes.
+			var lines []string
+			if memory {
+				for _, n := range ru.r.opt.Memories.List() {
+					lines = append(lines, n.Text)
+				}
+			}
+			m = newFlowModel(task, device, lines)
+		} else {
+			m, err = newModel(cfg, key, ru.r.opt.HTTPClient, systemPrompt(cfg, memory)+scheduledPrompt(sch), tools, ru.r.opt.APIs)
+		}
 		if err != nil {
 			return ru.end(cs, Error, err.Error())
 		}

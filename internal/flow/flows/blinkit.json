@@ -1,0 +1,40 @@
+{
+  "name": "Blinkit",
+  "package": "com.grofers.customerapp",
+  "kind": "shop",
+  "verified": false,
+  "checked": "Written from Blinkit's screens as people describe them; not yet checked on a phone. Run with the screen dump on and fix the targets from what it shows (docs/FLOWS.md).",
+  "add": {"text": ["ADD", "Add"], "exact": true},
+  "screens": [
+    {
+      "name": "signin",
+      "is": ["signin"],
+      "when": {"any": [{"text": ["Enter mobile number", "Log in or sign up", "Continue with Google"]}]}
+    },
+    {
+      "name": "cart",
+      "is": ["cart"],
+      "when": {"any": [{"text": ["Bill details", "Bill Details", "Proceed to pay", "Proceed To Pay", "Select payment", "To Pay", "Grand total"]}]}
+    },
+    {
+      "name": "search results",
+      "is": ["results"],
+      "when": {
+        "all": [{"text": ["ADD", "Add"], "exact": true}],
+        "any": [{"role": "input", "area": "top"}, {"text": ["Showing results for", "results for"]}]
+      },
+      "do": {"cart": [{"tap": {"text": ["View cart", "View Cart", "Go to cart", "Cart"], "area": "lower"}}]}
+    },
+    {
+      "name": "search",
+      "when": {"all": [{"role": "input", "state": "editable", "area": "top"}], "none": [{"text": ["ADD"], "exact": true}]},
+      "do": {"*": [{"type": "${item}", "into": {"role": "input", "area": "top"}, "submit": true}, {"wait": 3000}]}
+    },
+    {
+      "name": "home",
+      "is": ["idle"],
+      "when": {"any": [{"text": ["Search"], "area": "upper"}, {"id": ["search_bar", "searchBar"]}]},
+      "do": {"*": [{"tap": {"text": ["Search"], "area": "upper", "id": ["search_bar", "searchBar"]}}]}
+    }
+  ]
+}

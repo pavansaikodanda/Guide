@@ -11,7 +11,7 @@ FFMPEG := build/ffmpeg
 # CMake is installed.
 ADB := build/adb
 # The companion APK that make app puts in the app (make companion).
-COMPANION_APK ?= android/companion/app/build/outputs/apk/debug/app-debug.apk
+COMPANION_APK ?= android/companion/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk
 # The identity that signs Pinky.app: macos.signingIdentity in
 # cmd/pinky/mygo.json, else "-", ad hoc, for this Mac only. A Developer ID
 # ("Developer ID Application: …") signs for other Macs.
@@ -116,7 +116,7 @@ JAVA_HOME ?= /Applications/Android Studio.app/Contents/jbr/Contents/Home
 export ANDROID_HOME JAVA_HOME
 
 companion:
-	cd android/companion && ./gradlew --quiet assembleDebug
+	cd android/companion && ./gradlew --quiet assembleSideloadDebug
 
 # The companion's release build, signed with Pinky's release key
 # (PINKY_COMPANION_KEYSTORE and PINKY_COMPANION_KEYSTORE_PASSWORD, which only
@@ -125,4 +125,4 @@ companion:
 # (scripts/androidcore.sh).
 companion-release:
 	scripts/androidcore.sh core
-	cd android/companion && ./gradlew --quiet assembleRelease
+	cd android/companion && ./gradlew --quiet assembleSideloadRelease

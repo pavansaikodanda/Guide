@@ -43,13 +43,14 @@ func (op Op) AppChange() bool {
 }
 
 // pinkyScreens are the packages of Pinky's Android app (android/companion,
-// docs/notes/android-app.md), the released app and the development build.
+// docs/notes/android-app.md), the released app and the development build,
+// each in its sideload and its Google Play build (.play).
 // Besides serving Pinky on a computer it runs tasks on the phone itself,
 // and its screens and controls hold the person's approvals, Stop and rules.
 // They are blocked outright (Blocked, Evaluate) for every agent, on the
 // phone or from a computer, and no task can lift that, so an agent can
 // never press them.
-var pinkyScreens = []string{"app.pinky.companion", "app.pinky.companion.dev"}
+var pinkyScreens = []string{"app.pinky.companion", "app.pinky.companion.dev", "app.pinky.companion.play", "app.pinky.companion.play.dev"}
 
 // IPhoneApp begins the bundle ids of Pinky's iPhone app (ios/), whose
 // screen holds the person's approvals and Stop as the Android app's do and

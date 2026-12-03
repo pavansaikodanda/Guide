@@ -236,6 +236,9 @@ type Screen struct {
 	// what OCR read from a picture, if anything; the app and lock state
 	// are still known when the phone said them.
 	TreeTooSlow bool
+
+	// showIDs: Render ends element lines with their resource ids (WithIDs).
+	showIDs bool
 }
 
 // Find returns the element with the given ref.
@@ -300,6 +303,17 @@ func (s *Screen) Header() string {
 	return strings.Join(parts, " · ")
 }
 
+// WithIDs returns a copy of the screen whose elements' lines end with
+// their resource ids (id=…), for scripted steps that find buttons by id
+// (internal/flow). Labels and refs are unchanged.
+func (s Screen) WithIDs() *Screen {
+	els := make([]Element, len(s.Elements))
+	copy(els, s.Elements)
+	s.Elements = els
+	s.showIDs = true
+	return &s
+}
+
 // Render returns the full text form agents read.
 func (s *Screen) Render() string {
 	var b strings.Builder
@@ -311,6 +325,10 @@ func (s *Screen) Render() string {
 	for _, e := range s.Elements {
 		b.WriteByte('\n')
 		b.WriteString(e.Line())
+		if s.showIDs && e.ID != "" && e.Source != SourceOCR {
+			b.WriteString(" id=")
+			b.WriteString(e.ID)
+		}
 	}
 	return b.String()
 }

@@ -88,13 +88,31 @@ android {
         targetSdk = 36
         versionCode = companionVersionCode
         versionName = companionVersionName
-        // The abstract socket the service listens on; Pinky's Go client
-        // knows both builds' (internal/driver/android/companion).
-        buildConfigField("String", "SOCKET_NAME", "\"pinky_companion\"")
-        // The socket of Pinky's Go core, for Pinky's own screens on the
-        // phone (internal/standalone/control.go). Only this app's uid may
-        // open it.
-        buildConfigField("String", "CORE_SOCKET", "\"pinky_core\"")
+        // SOCKET_NAME, the abstract socket the service listens on, and
+        // CORE_SOCKET, that of Guide's Go core for its own screens
+        // (internal/standalone/control.go), are set per variant below
+        // (androidComponents): abstract sockets are one namespace for the
+        // whole phone, so each build that can sit beside another has its own.
+    }
+
+    // Two builds of the same app (docs/PLAY_COMPLIANCE.md):
+    //  - sideload: the APK people install by hand. Tasks run with the AI
+    //    model the person chooses, and the app updates itself.
+    //  - play: for Google Play. Tasks run by fixed steps (internal/flow), no
+    //    AI model and no key; no self-updates; the accessibility disclosure
+    //    (ConsentActivity) before the service can be turned on. Its own
+    //    application id, so the two can sit side by side.
+    flavorDimensions += "store"
+    productFlavors {
+        create("sideload") {
+            dimension = "store"
+            buildConfigField("boolean", "PLAY", "false")
+        }
+        create("play") {
+            dimension = "store"
+            applicationIdSuffix = ".play"
+            buildConfigField("boolean", "PLAY", "true")
+        }
     }
 
     // Pinky's Go core (libpinkycore.so, internal/standalone/libcore), which
@@ -105,8 +123,13 @@ android {
     // and runs tasks on the phone only once on_phone_ui is on there
     // (docs/notes/android-app.md).
     sourceSets {
-        getByName("main") {
+        // The play build's core is built with -tags play: it never calls a
+        // model (internal/pilot/flow_play.go).
+        getByName("sideload") {
             jniLibs.srcDirs("build/go/jniLibs")
+        }
+        getByName("play") {
+            jniLibs.srcDirs("build/go/jniLibs-play")
         }
     }
 
@@ -131,8 +154,6 @@ android {
             // (~/.android/debug.keystore), which Android Studio's tools
             // create.
             applicationIdSuffix = ".dev"
-            buildConfigField("String", "SOCKET_NAME", "\"pinky_companion_dev\"")
-            buildConfigField("String", "CORE_SOCKET", "\"pinky_core_dev\"")
         }
         release {
             isMinifyEnabled = true
@@ -155,7 +176,7 @@ android {
 // A release build without the release key would come out unsigned, or be
 // signed with something else by mistake: stop instead.
 tasks.configureEach {
-    if (name == "preReleaseBuild") {
+    if (name.startsWith("pre") && name.endsWith("ReleaseBuild")) {
         val keystore = releaseKeystore
         val password = releaseKeystorePassword
         doFirst {
@@ -163,7 +184,7 @@ tasks.configureEach {
                 throw GradleException(
                     "android/companion: a release build is signed with Pinky's release key; set " +
                         "PINKY_COMPANION_KEYSTORE and PINKY_COMPANION_KEYSTORE_PASSWORD (the release workflow does). " +
-                        "Builds from the source are debug builds: ./gradlew assembleDebug (make companion).",
+                        "Builds from the source are debug builds: ./gradlew assembleSideloadDebug (make companion).",
                 )
             }
             if (!File(keystore.get()).isFile) {
@@ -213,6 +234,19 @@ androidComponents {
             outputDir.set(layout.buildDirectory.dir("generated/pinky/${variant.name}/assets"))
         }
         variant.sources.assets?.addGeneratedSourceDirectory(asset, CompanionVersionAsset::outputDir)
+        // pinky_companion and pinky_core for the sideload release, which
+        // Guide on a computer knows (internal/driver/android/companion);
+        // _dev after a debug build's, _play before it for the Play build's.
+        val suffix = (if (variant.flavorName == "play") "_play" else "") +
+            (if (variant.buildType == "debug") "_dev" else "")
+        variant.buildConfigFields?.put(
+            "SOCKET_NAME",
+            com.android.build.api.variant.BuildConfigField("String", "\"pinky_companion$suffix\"", "the service's socket"),
+        )
+        variant.buildConfigFields?.put(
+            "CORE_SOCKET",
+            com.android.build.api.variant.BuildConfigField("String", "\"pinky_core$suffix\"", "the core's socket"),
+        )
     }
 }
 

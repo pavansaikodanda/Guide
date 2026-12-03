@@ -15,6 +15,8 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 - Reads back the trip's OTP or PIN, the vehicle, its number plate and the driver's name once a driver accepts.
 - Understands buttons in Hindi and Telugu as well as English, and takes voice requests in Telugu or English.
 
+**Two versions.** The **sideload** app uses an AI model the person sets up. The **play** app, meant for Google Play, uses no AI at all: it follows written steps for each app and reads requests by rules, and hands the phone back in Telugu or English on any screen it doesn't know. See [docs/FLOWS.md](docs/FLOWS.md) and [docs/PLAY_COMPLIANCE.md](docs/PLAY_COMPLIANCE.md). The steps for Rapido, Uber, Ola and Blinkit aren't checked on a phone yet.
+
 ## Demo
 
 A 2-minute [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4) with a voiceover in English and Telugu, drawn from Guide's own wording and rules. It's a mockup, not a recording from a phone. See [docs/demo](docs/demo/README.md) and [docs/TESTING.md](docs/TESTING.md).
@@ -28,7 +30,8 @@ when you start it by hand, never on a push:
 1. Open the repository's **Actions** tab and pick **Android**.
 2. Tap **Run workflow**, keep the branch `main`, and tap **Run workflow** again.
 3. When the run finishes, download **guide-android** from its **Artifacts**.
-   It holds `guide-debug.apk`, and `guide-release.apk` when signing is set up.
+   It holds `guide-debug.apk` and `guide-play-debug.apk`, and
+   `guide-release.apk` and `guide-play-release.aab` when signing is set up.
 
 Tick **Record the app on an emulator** to also get a short screen recording of
 the app starting on an emulator (**guide-emulator-recording**). The emulator is
