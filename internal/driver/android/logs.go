@@ -522,7 +522,7 @@ func (d *Device) appUID(ctx context.Context, app driver.App) (pkg string, uid in
 	if p, u, ok := driver.ParseCloneID(app.ID); ok {
 		pkg, user = p, u
 	}
-	if pkg == companion.Release.Package || pkg == companion.Dev.Package {
+	if companion.Own(pkg) {
 		return "", 0, fmt.Errorf("%w: Guide does not read its own app's logs", driver.ErrNotFound)
 	}
 	out, err := d.client.Shell(ctx, d.info.ID, "pm list packages -U")

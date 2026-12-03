@@ -349,8 +349,12 @@ class TaskActivity : Activity() {
 
     private fun whyNotReady(device: JSONObject?): String {
         // Why the core cannot be reached is in the log (onDown), in a
-        // developer's words; the person gets what to do.
-        if (state == null) return getString(R.string.phone_core_failed_hint)
+        // developer's words; the person gets what to do. A debug build
+        // shows the reason too, so that a test on a phone can see it.
+        if (state == null) {
+            val hint = getString(R.string.phone_core_failed_hint)
+            return if (BuildConfig.DEBUG && down.isNotEmpty()) "$hint\n\n$down" else hint
+        }
         return listOf(device?.let { Words.shown(it, "line") }.orEmpty(), device?.optString("detail").orEmpty())
             .filter { it.isNotEmpty() }.distinct().joinToString("\n")
     }
