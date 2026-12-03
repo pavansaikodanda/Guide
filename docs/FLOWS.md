@@ -87,6 +87,40 @@ One file per app, `flows/<app>.json`. A short example:
   Guide reads the fares by these and by the ₹ amounts beside them.
 - `add` (shops only) finds the Add button on each search result.
 
+### Any ride app: the common screens
+
+Every ride app has the same few screens: a search bar ("Where to?", "Where
+are you going?"), a destination field, its suggestions, a fare list with a
+button that books, a wait for a driver, a driver on the way with an OTP or
+PIN, and cancelling. [generic.go](../internal/flow/generic.go) tells these
+apart by what they say, in English, Telugu and Hindi, not by any one app's
+layout, so a ride app needs no screens of its own to work. Namma Yatri's and
+inDrive's files only name the app and its rides.
+
+An app's own screens come first, and the common ones fill in what it
+doesn't know. So a file only has to describe where an app differs.
+
+- **Home.** When one of the recent or saved places under the search bar
+  has every word of the drop (Mind Space in "Raheja Mindspace"), Guide taps
+  it. When none or more than one does, or the drop is only a kind of place
+  ("railway station"), it taps the search bar instead.
+- **Destination field.** An input whose hint or label says where to, or the
+  focused field when it says nothing. It types the drop and picks the
+  suggestion, as `pick` does below.
+- **Fare list.** A screen where Guide can read at least one fare (a ride's
+  name and a ₹ amount on its row) and a button that books, confirms,
+  requests or chooses. A screen with a pay or add-money button is never the
+  fare list. Ride names come from the app's `vehicles`, then from common
+  ones (Moto, Mini, Sedan, Hatchback, Auto and the like).
+- **Driver on the way.** An OTP or PIN, or words like "is on the way". A
+  sign-in screen's OTP is a sign-in, not a driver.
+
+What the common screens can't promise: an app whose screens show no text
+to read (only pictures), an unusual step such as choosing between drivers'
+offers on inDrive, and words they don't know. Those screens are handed to
+the person, as any unknown screen is. None of this has been checked on a
+real phone.
+
 ### Screens
 
 A screen has a `name`, a `when` that tells it apart, what it `is`, and what
@@ -122,9 +156,12 @@ for drivers) has one step, `{"wait": 3000}`, and is never counted as stuck.
   "all":  [ ...targets, every one must be on the screen ],
   "any":  [ ...targets, at least one ],
   "none": [ ...targets, none of them ],
-  "keyboard": "shown"
+  "keyboard": "shown",
+  "fares": 1
 }
 ```
+
+`fares` asks for at least that many fares Guide can read on the screen.
 
 ### Targets
 
@@ -134,12 +171,16 @@ A target finds one element. Everything given must fit.
   after `:id/` (`where_to`). The surest way, when the app has them.
 - `text`: words in the element's label, any one of them, as whole words.
   `"Book Bike"` fits "Book Bike ₹62". `exact: true` asks for the whole
-  label. Put the Telugu and Hindi wording in too when the app has it.
+  label. `loose: true` also lets a phrase start a word ("where to" fits
+  "Where to go?", "book" fits "Booking"). A label already carries a field's
+  hint and description. Put the Telugu and Hindi wording in too when the app
+  has it.
 - `role`: button, input, text, image, list, switch, checkbox, tab or link.
 - `state`: editable, selected and the like.
 - `area`: top or bottom (the outer fifths), upper or lower (the halves),
   left or right.
-- `nth`: the nth match in reading order, from 1.
+- `nth`: the nth match in reading order, from 1. `lowest: true`: the one
+  lowest on the screen.
 
 ### Actions
 
@@ -202,8 +243,9 @@ words like "Close" that the app's own screens also have.
 
 ## Which flows are checked
 
-None yet. Rapido, Uber, Ola and Blinkit were written from how those apps'
-screens are described, not from a phone. Expect the first run on each app
+None yet. Rapido, Uber, Ola, Namma Yatri, inDrive and Blinkit were written
+from how those apps' screens are described, and the common ride screens from
+what ride apps usually say, not from a phone. Expect the first run on each app
 to hand over a few screens. Each handover is a dump that says exactly what
 to fix. See [TESTING.md](TESTING.md) for how to try a ride without booking
 one by mistake.

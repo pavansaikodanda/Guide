@@ -198,8 +198,19 @@ Guide reads the request by rules and follows the written steps in
   update rows. Automated: `nokey_test.go` scans the app's code, screens,
   strings and manifest, and the list of Go files the phone's core is built
   from.
+- **Any ride app.** Ola's home screen as it was on the phone, with "నాకు
+  మైండ్ స్పేస్ క్యాబ్ బుక్ చేస్తావా": Guide reads the drop as Mind Space and
+  taps the recent "Raheja Mindspace" place, typing nothing. A drop that is
+  none of the recent places goes through the search; "railway station" is
+  searched, not taken from the recent places. Fake apps shaped like Uber
+  (a search field with no words, Choose buttons, Confirm pickup, a PIN),
+  Namma Yatri (no screens of its own) and inDrive (fields on the home
+  screen; drivers' offers handed to the person) book through the common
+  screens. A sign-in OTP is not taken for a driver's. Automated:
+  `generic_test.go`.
 - Automated: these run against a fake phone in `internal/flow` and
-  `internal/pilot` (flow_test.go, flowmodel_test.go), in both builds: pass.
+  `internal/pilot` (flow_test.go, generic_test.go, flowmodel_test.go), in
+  both builds: pass.
 - Phone only, not run yet: every app's real screens. No flow is checked on
   a phone, so expect handovers on the first run, each with a screen dump to
   fix the flow from.

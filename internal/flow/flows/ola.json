@@ -74,22 +74,6 @@
         {"vehicle": true},
         {"tap": {"text": ["Book Mini", "Book Auto", "Book Bike", "Book Prime Sedan", "Book Prime", "Confirm Booking", "Book"], "role": "button", "area": "lower"}}
       ]}
-    },
-    {
-      "name": "drop search",
-      "when": {"any": [{"role": "input", "text": ["Enter drop location", "Drop location", "Where to?", "Search drop location", "Search destination"]}]},
-      "do": {"*": [
-        {"type": "${pickup}", "into": {"role": "input", "text": ["Enter pickup location", "Pickup location", "Current location"]}, "if": "pickup"},
-        {"pick": "pickup", "if": "pickup"},
-        {"type": "${drop}", "into": {"role": "input", "text": ["Enter drop location", "Drop location", "Where to?", "Search drop location", "Search destination"]}},
-        {"pick": "drop"}
-      ]}
-    },
-    {
-      "name": "home",
-      "is": ["idle"],
-      "when": {"any": [{"text": ["Where to?", "Search destination", "Enter drop location", "Where are you going?"]}]},
-      "do": {"*": [{"tap": {"text": ["Where to?", "Search destination", "Enter drop location", "Where are you going?"]}}]}
     }
   ]
 }

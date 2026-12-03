@@ -82,22 +82,6 @@
         {"vehicle": true},
         {"tap": {"text": ["Choose Uber Go", "Choose Auto", "Choose Moto", "Choose Uber Moto", "Choose Go Sedan", "Choose Premier", "Choose", "Confirm", "Request"], "role": "button", "area": "lower"}}
       ]}
-    },
-    {
-      "name": "destination search",
-      "when": {"any": [{"role": "input", "text": ["Where to?", "Search destination", "Enter destination"]}]},
-      "do": {"*": [
-        {"type": "${pickup}", "into": {"role": "input", "text": ["Enter pickup location", "Current location", "Pickup location"]}, "if": "pickup"},
-        {"pick": "pickup", "if": "pickup"},
-        {"type": "${drop}", "into": {"role": "input", "text": ["Where to?", "Search destination", "Enter destination"]}},
-        {"pick": "drop"}
-      ]}
-    },
-    {
-      "name": "home",
-      "is": ["idle"],
-      "when": {"any": [{"text": ["Where to?", "Search destination"]}]},
-      "do": {"*": [{"tap": {"text": ["Where to?", "Search destination"]}}]}
     }
   ]
 }

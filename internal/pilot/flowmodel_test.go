@@ -28,7 +28,7 @@ func TestFlowModelDrivesTheLoop(t *testing.T) {
 			if c.args["outcome"] != "failed" || !strings.Contains(c.args["summary"].(string), "ride") {
 				t.Fatalf("finish: %v", c.args)
 			}
-			if strings.Join(launched, ",") != "com.olacabs.customer,com.rapido.passenger,com.ubercab" {
+			if strings.Join(launched, ",") != "sinet.startup.inDriver,in.juspay.nammayatri,com.olacabs.customer,com.rapido.passenger,com.ubercab" {
 				t.Errorf("launched %v", launched)
 			}
 			return

@@ -40,6 +40,9 @@ type ScreenDef struct {
 	// Do is what to do here for a goal: its actions, by goal; "*" for any
 	// goal with none of its own. Waiting screens (searching) wait.
 	Do map[string][]Action `json:"do,omitempty"`
+	// Generic: one of the screens every ride app has (generic.go), not
+	// the app's own.
+	Generic bool `json:"-"`
 }
 
 // Action is one thing to do on a screen.
@@ -59,6 +62,13 @@ type Action struct {
 	// field typed into), asking the person when it is not clear which.
 	Pick  string  `json:"pick,omitempty"`
 	Among *Target `json:"among,omitempty"`
+	// Sure makes Pick a shortcut: among the elements below the one Below
+	// finds (the app's recent and saved places under its search bar), it
+	// taps the one place that has all of the place, and then does nothing
+	// more on this screen; with none, or more than one, it taps nothing,
+	// asks nothing, and the next action runs.
+	Sure  bool    `json:"sure,omitempty"`
+	Below *Target `json:"below,omitempty"`
 	// Vehicle taps the fare list's row of the ride the person picked.
 	Vehicle bool `json:"vehicle,omitempty"`
 	// If and Unless do the action only when the variable is set, or not.
@@ -88,29 +98,52 @@ func (d *ScreenDef) actions(goal string) ([]Action, bool) {
 	return a, ok
 }
 
-// Identify returns the first of the app's screens that s is.
+// Identify returns the first of the app's own screens that s is, and
+// for a ride app, when none is, the first of the screens every ride app
+// has (generic.go): the app's own file only overrides them.
 func (a *App) Identify(s *Screen) *ScreenDef {
 	if s == nil || a.Package != "" && s.AppID != "" && s.AppID != a.Package {
 		return nil
 	}
 	for i := range a.Screens {
-		if a.Screens[i].When.Fits(s) {
+		if a.fits(&a.Screens[i], s) {
 			return &a.Screens[i]
+		}
+	}
+	if a.Kind == "ride" {
+		for i := range genericRide {
+			if a.fits(&genericRide[i], s) {
+				return &genericRide[i]
+			}
 		}
 	}
 	return nil
 }
 
+// fits reports whether s is the screen d, with the fares it must show.
+func (a *App) fits(d *ScreenDef, s *Screen) bool {
+	if !d.When.Fits(s) {
+		return false
+	}
+	return d.When.Fares == 0 || len(ReadFares(a, s)) >= d.When.Fares
+}
+
 // Vehicle returns the kinds of ride a fare label is, by the app's words:
-// "bike", "auto", "cab"; "" when none.
+// "bike", "auto", "cab"; then, when none fits, by the words ride apps
+// commonly use (generic.go); "" when none.
 func (a *App) Vehicle(label string) string {
-	best, kind := 0, ""
-	for k, words := range a.Vehicles {
-		if w := wordsFit(label, words, false); w > best {
-			best, kind = w, k
+	for _, words := range []map[string][]string{a.Vehicles, genericVehicles} {
+		best, kind := 0, ""
+		for k, ws := range words {
+			if w := wordsFit(label, ws, false); w > best {
+				best, kind = w, k
+			}
+		}
+		if kind != "" {
+			return kind
 		}
 	}
-	return kind
+	return ""
 }
 
 // Rules are the screens that get in the way in any app (rules.json).

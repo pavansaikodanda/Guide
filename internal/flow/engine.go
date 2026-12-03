@@ -397,6 +397,11 @@ func (e *Engine) do(ctx context.Context, a *App, s *Screen, def *ScreenDef, acts
 			_, err = e.Type(ctx, ref, fill(act.Type, vars), act.Submit)
 		case act.Key != "":
 			err = e.Key(ctx, act.Key)
+		case act.Pick != "" && act.Sure:
+			var tapped bool
+			if tapped, err = e.surePick(ctx, s, act, vars[act.Pick]); err == nil && tapped {
+				return nil
+			}
 		case act.Pick != "":
 			err = e.pickPlace(ctx, act, vars[act.Pick], last)
 		case act.Vehicle:
@@ -438,8 +443,17 @@ func (e *Engine) pickPlace(ctx context.Context, act Action, place string, field 
 		if act.Among != nil {
 			cands = FindAll(s, *act.Among)
 		} else {
+			// Typing may open a search of its own, its field elsewhere: the
+			// suggestions are below the field being typed in now.
+			top := field.Y
 			for _, el := range s.Elements {
-				if el.Label == "" || el.Has("editable") || el.Y <= field.Y || el.Role == "image" || el.Role == "ocr" {
+				if el.Role == "input" && el.Has("focused") {
+					top = el.Y
+					break
+				}
+			}
+			for _, el := range s.Elements {
+				if el.Label == "" || el.Has("editable") || el.Y <= top || el.Role == "image" || el.Role == "ocr" {
 					continue
 				}
 				cands = append(cands, el)
@@ -496,6 +510,38 @@ func (e *Engine) pickPlace(ctx context.Context, act Action, place string, field 
 		_, err = e.Tap(ctx, els[i], "the place "+place)
 		return err
 	}
+}
+
+// surePick taps, among the places listed below the element act.Below
+// finds (an app's recent and saved places under its search bar), the one
+// that has all of the place, when exactly one does; it reports whether it
+// tapped. It never asks: when it is not sure, the search does the rest.
+func (e *Engine) surePick(ctx context.Context, s *Screen, act Action, place string) (bool, error) {
+	if place == "" || vaguePlace(place) {
+		return false, nil
+	}
+	top := -1
+	if act.Below != nil {
+		b, ok := Find(s, *act.Below)
+		if !ok {
+			return false, nil
+		}
+		top = b.Y
+	}
+	var hit []Element
+	for _, el := range s.Elements {
+		if el.Label == "" || el.Y <= top || el.Has("editable") || el.Role == "input" || el.Role == "image" || el.Role == "ocr" {
+			continue
+		}
+		if placeCovers(place, el.Label) {
+			hit = append(hit, el)
+		}
+	}
+	if len(hit) != 1 {
+		return false, nil
+	}
+	_, err := e.Tap(ctx, hit[0], "the place "+place)
+	return err == nil, err
 }
 
 // tapVehicle taps the fare list's row of the vehicle.

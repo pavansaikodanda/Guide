@@ -59,6 +59,15 @@ var spelt = map[string]string{
 	"కాలేజీ": "College", "టెంపుల్": "Temple", "పార్క్": "Park", "మార్కెట్": "Market", "బస్": "Bus", "స్టాండ్": "Stand",
 	"సాయి": "Sai", "సూర్య": "Surya", "శ్రీ": "Sri", "లక్ష్మి": "Lakshmi", "లక్ష్మీ": "Lakshmi", "వెంకటేశ్వర": "Venkateswara",
 	"కృష్ణ": "Krishna", "రామ": "Rama", "బాలాజీ": "Balaji", "గణేష్": "Ganesh", "శివ": "Siva", "విజయ": "Vijaya",
+	"మైండ్": "Mind", "స్పేస్": "Space", "మైండ్స్పేస్": "Mindspace", "హైటెక్": "Hitech",
+	"టెక్": "Tech", "సెంటర్": "Center", "సెంటర్స్": "Centers", "బిల్డింగ్": "Building", "కాంప్లెక్స్": "Complex",
+	"జంక్షన్": "Junction", "సర్కిల్": "Circle", "క్రాస్": "Cross", "గేట్": "Gate", "హోటల్": "Hotel", "థియేటర్": "Theatre",
+	"మెట్రో": "Metro", "రైల్వే": "Railway", "ఆఫీస్": "Office", "ఆఫీసు": "Office", "బ్లాక్": "Block", "హబ్": "Hub",
+	"పాయింట్": "Point", "మెడికల్": "Medical", "క్లినిక్": "Clinic", "బ్యాంక్": "Bank", "హౌస్": "House", "గార్డెన్": "Garden",
+	"గార్డెన్స్": "Gardens", "లేఅవుట్": "Layout", "వ్యాలీ": "Valley", "హిల్స్": "Hills", "హిల్": "Hill", "లేక్": "Lake",
+	"వ్యూ": "View", "మెయిన్": "Main", "న్యూ": "New", "ఓల్డ్": "Old", "కోర్ట్": "Court", "స్టేడియం": "Stadium",
+	"యూనివర్సిటీ": "University", "సూపర్": "Super", "స్పెషాలిటీ": "Speciality", "ఐటీ": "IT",
+	"క్యాంపస్": "Campus", "టెక్నో": "Techno", "సాఫ్ట్వేర్": "Software", "బస్టాండ్": "Bus Stand",
 }
 
 // Latin writes Telugu text in English letters; other text stays as it is.

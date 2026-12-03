@@ -76,22 +76,6 @@
         {"vehicle": true},
         {"tap": {"text": ["Book Bike", "Book Auto", "Book Cab Economy", "Book Cab", "Book Cab Premium", "Book"], "role": "button", "area": "lower"}}
       ]}
-    },
-    {
-      "name": "drop search",
-      "when": {"any": [{"role": "input", "text": ["Enter drop location", "Drop location", "Where are you going?", "Search drop location", "Enter destination"]}, {"id": ["drop_location", "et_drop", "dropEditText"]}]},
-      "do": {"*": [
-        {"type": "${pickup}", "into": {"role": "input", "text": ["Pickup", "Pickup location", "Enter pickup location", "Current location"]}, "if": "pickup"},
-        {"pick": "pickup", "if": "pickup"},
-        {"type": "${drop}", "into": {"role": "input", "text": ["Enter drop location", "Drop location", "Where are you going?", "Search drop location", "Enter destination"], "id": ["drop_location", "et_drop", "dropEditText"]}},
-        {"pick": "drop"}
-      ]}
-    },
-    {
-      "name": "home",
-      "is": ["idle"],
-      "when": {"any": [{"text": ["Where are you going?", "Where to?", "Search destination", "Enter drop location"]}, {"id": ["where_to", "search_bar", "tv_where_to"]}]},
-      "do": {"*": [{"tap": {"text": ["Where are you going?", "Where to?", "Search destination", "Enter drop location"], "id": ["where_to", "search_bar", "tv_where_to"]}}]}
     }
   ]
 }

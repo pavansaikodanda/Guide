@@ -177,16 +177,16 @@ func PlaceScore(place, label string) int {
 	if len(pw) == 0 || len(lw) == 0 {
 		return 0
 	}
-	lk := map[string]bool{}
+	var lk []string
 	for _, w := range lw {
-		lk[Key(w)] = true
+		lk = append(lk, Key(w))
 	}
 	score := 0
 	for _, w := range pw {
 		if len(w) < 2 {
 			continue
 		}
-		if lk[Key(w)] {
+		if keyIn(Key(w), lk) {
 			score++
 		}
 	}
@@ -206,6 +206,76 @@ func PlaceScore(place, label string) int {
 	}
 	return score
 }
+
+// keyIn reports whether a word's sound skeleton is among the label's: the
+// same, or, for a word of five letters or more, one letter off
+// (Mindspace, Mindspce).
+func keyIn(k string, keys []string) bool {
+	for _, l := range keys {
+		if l == k || len(k) >= 5 && len(l) >= 5 && oneOff(k, l) {
+			return true
+		}
+	}
+	return false
+}
+
+// oneOff reports whether a and b differ by one letter changed, added or
+// left out.
+func oneOff(a, b string) bool {
+	ra, rb := []rune(a), []rune(b)
+	if len(ra) > len(rb) {
+		ra, rb = rb, ra
+	}
+	if len(rb)-len(ra) > 1 {
+		return false
+	}
+	i := 0
+	for i < len(ra) && ra[i] == rb[i] {
+		i++
+	}
+	if len(ra) == len(rb) {
+		return string(ra[i+1:]) == string(rb[i+1:])
+	}
+	return string(ra[i:]) == string(rb[i+1:])
+}
+
+// placeCovers reports whether a label has all of the place: each of its
+// words, or the place written as one word (Mind Space in "Raheja
+// Mindspace").
+func placeCovers(place, label string) bool {
+	pw := strings.Fields(Norm(Latin(place)))
+	lw := strings.Fields(Norm(Latin(label)))
+	if len(pw) == 0 || len(lw) == 0 {
+		return false
+	}
+	if k := Key(place); len(k) >= 5 && strings.Contains(Key(label), k) {
+		return true
+	}
+	var lk []string
+	for _, w := range lw {
+		lk = append(lk, Key(w))
+	}
+	for _, w := range pw {
+		if len(w) >= 2 && !keyIn(Key(w), lk) {
+			return false
+		}
+	}
+	return true
+}
+
+// vaguePlace: a place said only by its kind (railway station, hospital)
+// could be any of the recent places of that kind, so it is searched.
+func vaguePlace(place string) bool {
+	for _, w := range strings.Fields(Norm(Latin(place))) {
+		if !isAny(token{w, w}, vagueWords) {
+			return false
+		}
+	}
+	return true
+}
+
+var vagueWords = []string{"railway", "station", "bus", "stand", "hospital", "airport", "mall", "market", "temple",
+	"school", "college", "office", "park", "metro", "the", "main", "road", "hotel", "bank", "clinic"}
 
 func titleCase(s string) string {
 	words := strings.Fields(s)

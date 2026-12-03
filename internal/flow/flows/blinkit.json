@@ -33,8 +33,8 @@
     {
       "name": "home",
       "is": ["idle"],
-      "when": {"any": [{"text": ["Search"], "area": "upper"}, {"id": ["search_bar", "searchBar"]}]},
-      "do": {"*": [{"tap": {"text": ["Search"], "area": "upper", "id": ["search_bar", "searchBar"]}}]}
+      "when": {"any": [{"text": ["Search", "Search for", "खोजें", "వెతకండి"], "loose": true, "area": "upper"}, {"id": ["search_bar", "searchBar", "search"]}]},
+      "do": {"*": [{"tap": {"text": ["Search", "Search for", "खोजें", "వెతకండి"], "loose": true, "area": "upper", "id": ["search_bar", "searchBar", "search"]}}]}
     }
   ]
 }

@@ -17,10 +17,12 @@ type Intent struct {
 
 var (
 	appWords = map[string][]string{
-		"Rapido":  {"rapido", "ర్యాపిడో", "రాపిడో"},
-		"Uber":    {"uber", "ఉబర్", "ఊబర్"},
-		"Ola":     {"ola", "ఓలా"},
-		"Blinkit": {"blinkit", "బ్లింకిట్", "blink it"},
+		"Rapido":      {"rapido", "ర్యాపిడో", "రాపిడో"},
+		"Uber":        {"uber", "ఉబర్", "ఊబర్"},
+		"Ola":         {"ola", "ఓలా"},
+		"Blinkit":     {"blinkit", "బ్లింకిట్", "blink it"},
+		"Namma Yatri": {"namma yatri", "nammayatri", "yatri", "నమ్మ యాత్రి", "యాత్రి"},
+		"inDrive":     {"indrive", "indriver", "in drive", "ఇన్‌డ్రైవ్", "ఇన్డ్రైవ్"},
 	}
 	vehicleWords = map[string][]string{
 		"bike": {"bike", "bikes", "two wheeler", "scooter", "బైక్", "బైకు", "bandi"},
@@ -39,6 +41,10 @@ var (
 		"kavali", "kaavali", "kaavaali", "కావాలి", "vellali", "vellaali", "veltanu", "వెళ్ళాలి", "వెళ్లాలి", "వెళ్తాను",
 		"lo", "లో", "naaku", "naku", "నాకు", "maaku", "maku", "మాకు", "maa", "మా", "naa", "నా", "oka", "ఒక", "okati", "ఒకటి", "teppinchu", "teppinchandi", "తెప్పించు",
 		"తెప్పించండి", "konu", "konandi", "కొను", "కొనండి", "pampu", "పంపు", "ippudu", "ఇప్పుడు", "vehicle", "ride",
+		// Asking rather than telling: "book cheyyagalava?", "can you book".
+		"చేస్తావా", "చేస్తారా", "చేయగలవా", "చెయ్యగలవా", "చేయగలరా", "చేసిపెట్టు", "చేసిపెట్టండి", "చేసి", "పెట్టు", "పెట్టండి",
+		"కావాలా", "కదా", "chestava", "chestaava", "chestara", "cheyagalava", "cheyyagalava", "chesi", "pettu", "pettandi",
+		"kavala", "kaavaala", "can", "could", "will", "would", "you", "plz", "kindly", "just",
 	}
 	teluguMarkers = []string{"cheyyi", "cheyyandi", "kavali", "kaavali", "nunchi", "nundi", "vellali", "teppinchu", "konu",
 		"paalu", "intiki", "abbayi", "ammayi", "aaspatri", "lo", "ki", "ku"}

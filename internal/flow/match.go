@@ -18,6 +18,10 @@ type Target struct {
 	// label.
 	Text  []string `json:"text,omitempty"`
 	Exact bool     `json:"exact,omitempty"`
+	// Loose also lets a phrase fit where it starts a word in the label,
+	// whatever ends it: "book" fits "Booking", "where to" fits "Where to
+	// go?". Labels already carry an element's hint and description.
+	Loose bool `json:"loose,omitempty"`
 	// Role is button, input, text, image, list, switch, checkbox, tab or
 	// link; State a state it has, such as editable or selected.
 	Role  string `json:"role,omitempty"`
@@ -28,6 +32,9 @@ type Target struct {
 	// Nth picks among the elements that fit, in reading order, from 1;
 	// 0 is the best fit (an id, then the whole label, then its start).
 	Nth int `json:"nth,omitempty"`
+	// Lowest picks the one lowest on the screen, such as the button that
+	// sits at the bottom of a sheet.
+	Lowest bool `json:"lowest,omitempty"`
 }
 
 // Empty reports whether the target asks for nothing.
@@ -40,6 +47,15 @@ func Find(s *Screen, t Target) (Element, bool) {
 	all := FindAll(s, t)
 	if len(all) == 0 {
 		return Element{}, false
+	}
+	if t.Lowest {
+		low := all[0]
+		for _, e := range all[1:] {
+			if e.Y > low.Y {
+				low = e
+			}
+		}
+		return low, true
 	}
 	if t.Nth > 0 {
 		reading := append([]Element(nil), all...)
@@ -87,6 +103,9 @@ func FindAll(s *Screen, t Target) []Element {
 		}
 		if len(t.Text) > 0 {
 			w := wordsFit(e.Label, t.Text, t.Exact)
+			if w == 0 && t.Loose && !t.Exact {
+				w = startsFit(e.Label, t.Text)
+			}
 			if w == 0 && score < 100 {
 				continue
 			}
@@ -175,6 +194,19 @@ func wordsFit(label string, phrases []string, exact bool) int {
 	return best
 }
 
+// startsFit scores 5 when a phrase starts a word of the label, whatever
+// ends it, 0 when none does. A phrase under three letters must be a whole
+// word: "to" is not "Today".
+func startsFit(label string, phrases []string) int {
+	l := " " + Norm(label)
+	for _, p := range phrases {
+		if p = Norm(p); len([]rune(p)) >= 3 && strings.Contains(l, " "+p) {
+			return 5
+		}
+	}
+	return 0
+}
+
 // Norm is text as the matchers compare it: lower case, letters (with
 // Telugu's vowel signs), digits and ₹, one space between words.
 func Norm(s string) string {
@@ -205,6 +237,9 @@ type When struct {
 	None []Target `json:"none,omitempty"`
 	// Keyboard: "shown" or "hidden".
 	Keyboard string `json:"keyboard,omitempty"`
+	// Fares: the screen shows at least this many fares Guide can read
+	// (ReadFares), by the app's words for its rides or the common ones.
+	Fares int `json:"fares,omitempty"`
 }
 
 // Fits reports whether the screen is the one w describes.

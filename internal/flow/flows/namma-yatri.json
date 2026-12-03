@@ -1,0 +1,26 @@
+{
+  "name": "Namma Yatri",
+  "package": "in.juspay.nammayatri",
+  "kind": "ride",
+  "verified": false,
+  "checked": "Written from the app as people describe it; not yet checked on a phone. It has no screens of its own: the screens every ride app has (internal/flow/generic.go) do it. Run with the screen dump on and add a screen here where the app differs (docs/FLOWS.md).",
+  "vehicles": {
+    "auto": [
+      "Auto",
+      "Auto Rickshaw"
+    ],
+    "cab": [
+      "Hatchback",
+      "Sedan",
+      "AC Cab",
+      "Non AC Taxi",
+      "Cab",
+      "SUV"
+    ],
+    "bike": [
+      "Bike Taxi",
+      "Bike"
+    ]
+  },
+  "screens": []
+}
