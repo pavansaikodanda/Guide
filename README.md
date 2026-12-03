@@ -19,6 +19,32 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 
 A 2-minute [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4) with a voiceover in English and Telugu, drawn from Guide's own wording and rules. It's a mockup, not a recording from a phone. See [docs/demo](docs/demo/README.md) and [docs/TESTING.md](docs/TESTING.md).
 
+## Build the app
+
+GitHub builds the Android app with the **Android** workflow
+([.github/workflows/android.yml](.github/workflows/android.yml)). It runs on
+every push to `main` and on every `v*` tag, and you can run it by hand:
+
+1. Open the repository's **Actions** tab and pick **Android**.
+2. Tap **Run workflow**, keep the branch `main`, and tap **Run workflow** again.
+3. When the run finishes, download **guide-android** from its **Artifacts**.
+   It holds `guide-debug.apk`, and `guide-release.apk` when signing is set up.
+
+Tick **Record the app on an emulator** to also get a short screen recording of
+the app starting on an emulator (**guide-emulator-recording**). The emulator is
+x86_64, so the app runs there without its arm64 core.
+
+A `v*` tag also attaches the APK to that tag's GitHub release: the signed one
+when signing is set up, otherwise the debug one.
+
+To sign release builds, add these repository secrets (Settings › Secrets and
+variables › Actions). Never commit the keystore.
+
+- `COMPANION_KEYSTORE`: the release keystore (PKCS12), base64-encoded
+  (`base64 -w0 release.p12`).
+- `COMPANION_KEYSTORE_PASSWORD`: its password, which is also the key's.
+- `COMPANION_KEY_ALIAS` (optional): the key's alias, `pinky-companion` if unset.
+
 ## Building
 
 Guide is Go (the core, `internal/`) and Kotlin (the Android app, `android/companion`). `make check` builds, vets and tests the Go code. The Android app needs the Android SDK; see `android/companion`.

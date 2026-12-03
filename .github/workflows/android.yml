@@ -1,0 +1,202 @@
+name: Android
+run-name: Android app ${{ github.ref_name }}
+
+# Builds Guide's Android app: the Go core (libpinkycore.so, with the
+# runner's Android NDK, scripts/androidcore.sh) and the debug APK, after the
+# Go tests of the ride-booking rules and the app's JVM unit tests. The APK
+# is kept as this run's artifact.
+#
+# With the secrets COMPANION_KEYSTORE (the release keystore, PKCS12,
+# base64) and COMPANION_KEYSTORE_PASSWORD, it also builds the signed
+# release APK. A tag v* attaches the APK to a GitHub release: the signed
+# one when the secrets are set, otherwise the debug one.
+#
+# Run it by hand from the Actions tab: Android, then Run workflow. Tick
+# "Record the app on an emulator" for a short screen recording of the app
+# starting on an x86_64 emulator (the core is arm64 only, so there the app
+# runs without it).
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      emulator:
+        description: Record the app on an emulator
+        type: boolean
+        default: false
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      signed: ${{ steps.release.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the app's versionCode counts commits
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Test the ride-booking rules (Go)
+        run: |
+          go vet ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/...
+          go test -count=1 ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/...
+
+      - name: Download Gradle
+        # As in release.yml: when the wrapper cannot fetch its Gradle, fetch
+        # the same file through GitHub's API into the wrapper's folder; the
+        # wrapper still checks it against distributionSha256Sum.
+        working-directory: android/companion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./gradlew --version > /dev/null && exit 0
+          url=$(sed -n 's/^distributionUrl=//p' gradle/wrapper/gradle-wrapper.properties | sed 's/\\:/:/g')
+          zip=${url##*/}
+          name=${zip%.zip}
+          version=${name#gradle-}
+          version=${version%-bin}
+          hash=$(python3 - "$url" <<'EOF'
+          import hashlib, sys
+          n = int.from_bytes(hashlib.md5(sys.argv[1].encode()).digest(), "big")
+          s = ""
+          while n:
+              n, r = divmod(n, 36)
+              s = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + s
+          print(s)
+          EOF
+          )
+          dir=$HOME/.gradle/wrapper/dists/$name/$hash
+          mkdir -p "$dir"
+          for try in 1 2 3; do
+            gh release download "v$version" --repo gradle/gradle-distributions --pattern "$zip" --dir "$dir" --clobber && break
+            [ "$try" = 3 ] && exit 1
+            sleep 30
+          done
+          ./gradlew --version > /dev/null
+
+      - name: Test the app (JVM unit tests)
+        working-directory: android/companion
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Build the core and the debug APK
+        run: |
+          echo "NDK: ${ANDROID_NDK_HOME:-latest under $ANDROID_HOME/ndk}"
+          scripts/androidcore.sh
+          mkdir -p "$RUNNER_TEMP/apk"
+          cp android/companion/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/guide-debug.apk"
+
+      - name: Build the signed release APK
+        id: release
+        # Only when the secrets are set. The keystore is on the runner only
+        # while the build runs, and is never committed.
+        env:
+          COMPANION_KEYSTORE: ${{ secrets.COMPANION_KEYSTORE }}
+          PINKY_COMPANION_KEYSTORE_PASSWORD: ${{ secrets.COMPANION_KEYSTORE_PASSWORD }}
+          PINKY_COMPANION_KEY_ALIAS: ${{ secrets.COMPANION_KEY_ALIAS }}
+        run: |
+          if [ -z "$COMPANION_KEYSTORE" ] || [ -z "$PINKY_COMPANION_KEYSTORE_PASSWORD" ]; then
+            echo "No release signing secrets: only the debug APK is built."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [ -n "$PINKY_COMPANION_KEY_ALIAS" ] || unset PINKY_COMPANION_KEY_ALIAS
+          export PINKY_COMPANION_KEYSTORE="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$PINKY_COMPANION_KEYSTORE"' EXIT
+          (umask 077 && printf '%s' "$COMPANION_KEYSTORE" | base64 --decode > "$PINKY_COMPANION_KEYSTORE")
+          (cd android/companion && ./gradlew --no-daemon --quiet assembleRelease)
+          cp android/companion/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apk/guide-release.apk"
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs "$RUNNER_TEMP/apk/guide-release.apk" | grep -E 'DN|SHA-256' || true
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: List the APKs
+        run: ls -l "$RUNNER_TEMP/apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: guide-android
+          path: ${{ runner.temp }}/apk/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Attach to the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: guide-android
+          path: apk
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          SIGNED: ${{ needs.build.outputs.signed }}
+        run: |
+          if [ "$SIGNED" = true ]; then
+            file=apk/guide-release.apk
+            notes="Guide for Android, signed release build."
+          else
+            file=apk/guide-debug.apk
+            notes="Guide for Android, debug build (no release signing secrets were set)."
+          fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --title "Guide $TAG" --notes "$notes"
+          fi
+
+  emulator:
+    name: Record the app on an emulator
+    if: github.event_name == 'workflow_dispatch' && inputs.emulator
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: guide-android
+          path: apk
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install, start and record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r apk/guide-debug.apk
+            adb shell screenrecord --time-limit 25 /sdcard/guide.mp4 & sleep 2 ; adb shell monkey -p app.pinky.companion.dev -c android.intent.category.LAUNCHER 1 ; sleep 28 ; adb pull /sdcard/guide.mp4 guide-emulator.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: guide-emulator-recording
+          path: guide-emulator.mp4
+          if-no-files-found: error
+          retention-days: 14
