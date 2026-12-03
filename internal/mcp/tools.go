@@ -289,10 +289,18 @@ type location struct {
 }
 
 type requestApprovalIn struct {
-	Device     string `json:"device,omitempty" jsonschema:"The phone, by device id or name. Required when this session holds more than one phone, or once Pinky says several tasks share it."`
-	Summary    string `json:"summary" jsonschema:"The question, as the person will read it, e.g. Order the chicken rice bowl again for $12.80?"`
-	Details    string `json:"details,omitempty" jsonschema:"More context for the person."`
-	ApprovalID string `json:"approval_id,omitempty" jsonschema:"From an approval_pending result: repeat the call with this id to keep waiting."`
+	Device     string      `json:"device,omitempty" jsonschema:"The phone, by device id or name. Required when this session holds more than one phone, or once Pinky says several tasks share it."`
+	Summary    string      `json:"summary" jsonschema:"The question, as the person will read it, e.g. Order the chicken rice bowl again for $12.80?"`
+	Details    string      `json:"details,omitempty" jsonschema:"More context for the person."`
+	Options    []string    `json:"options,omitempty" jsonschema:"2 to 6 answers for the person to pick one of, each on its own button, e.g. Rapido Bike ₹45 3 min. The result's note is the picked option, word for word. Leave out for a yes-or-no question."`
+	RidePlan   *ridePlanIn `json:"ride_plan,omitempty" jsonschema:"Ask the person once to allow booking on several ride apps and booking again after a driver cancels. Pinky writes the card's question from the plan. On yes, for the rest of the task a booking in these apps at or under max_fare goes through without another card, up to max_bookings, and cancelling goes through while the screen shows no fare or fee."`
+	ApprovalID string      `json:"approval_id,omitempty" jsonschema:"From an approval_pending result: repeat the call with this id to keep waiting."`
+}
+
+type ridePlanIn struct {
+	Apps        []string `json:"apps" jsonschema:"The ride apps the plan may book in, by name, e.g. Rapido, Uber, Ola."`
+	MaxFare     int      `json:"max_fare" jsonschema:"The most one booking may cost, in rupees, as the ride app shows the fare."`
+	MaxBookings int      `json:"max_bookings" jsonschema:"Bookings in all, 1 to 6, rebookings after a driver cancels included."`
 }
 
 type handoffIn struct {
@@ -728,13 +736,13 @@ func (s *Server) addTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_request_approval", Title: "Ask the person",
-		Description: "Ask the person a yes-or-no question in Pinky and return their answer and note. It grants nothing: a later Pay still asks. " +
+		Description: "Ask the person a yes-or-no question in Pinky, or with options a question they answer by picking one, and return their answer and note. It grants nothing, except a ride_plan: a later Pay still asks. " +
 			"Blocks up to 45 s, then returns approval_pending with an approval_id to repeat the call with.",
 		InputSchema: schema[requestApprovalIn](nil), Annotations: &sdk.ToolAnnotations{OpenWorldHint: boolp(false)}},
 		func(ctx context.Context, req *sdk.CallToolRequest, in requestApprovalIn) (*sdk.CallToolResult, any, error) {
 			return render(s.session(req, remote).RequestApproval(ctx, gateway.ApprovalRequest{
 				Call:    gateway.Call{Device: strings.TrimSpace(in.Device), ApprovalID: strings.TrimSpace(in.ApprovalID), Progress: progress(ctx, req)},
-				Summary: in.Summary, Details: in.Details})), nil, nil
+				Summary: in.Summary, Details: in.Details, Options: in.Options, Ride: in.RidePlan.plan()})), nil, nil
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_handoff", Title: "Hand over to the person",
@@ -761,4 +769,12 @@ func pointArg(x, y *int, out **screen.Point) *sdk.CallToolResult {
 	}
 	*out = &screen.Point{X: *x, Y: *y}
 	return nil
+}
+
+// plan turns ride_plan into the gateway's; nil without one.
+func (r *ridePlanIn) plan() *gateway.RidePlan {
+	if r == nil {
+		return nil
+	}
+	return &gateway.RidePlan{Apps: r.Apps, MaxFare: r.MaxFare, MaxBookings: r.MaxBookings}
 }

@@ -137,6 +137,9 @@ type Need struct {
 	Rule       string `json:"rule,omitempty"`
 	DeadlineMS int64  `json:"deadline_ms,omitempty"` // Unix milliseconds; no answer by then means deny
 	AllowTask  bool   `json:"allow_task,omitempty"`
+	// Options are the answers to pick from: decide allow_once with the
+	// picked one as the note.
+	Options []string `json:"options,omitempty"`
 	// Title, Detail and Rule in the screens' language, when they differ
 	// (shown.go).
 	TitleShown  string `json:"title_shown,omitempty"`
@@ -188,7 +191,7 @@ func (c *Core) State() State {
 			continue
 		}
 		need := Need{ID: n.ID, Kind: string(n.Kind), Title: n.Title, Detail: n.Detail, App: n.App, Rule: n.Rule,
-			AllowTask: n.AllowTask}
+			AllowTask: n.AllowTask, Options: n.Options}
 		need.TitleShown, need.DetailShown, need.RuleShown = needShown(n)
 		if !n.Deadline.IsZero() {
 			need.DeadlineMS = n.Deadline.UnixMilli()

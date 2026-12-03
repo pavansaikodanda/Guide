@@ -212,6 +212,9 @@ type NeedView struct {
 	Title      string // "Pay $12.80?"
 	Detail     string // "Claude Code · 1 chicken rice bowl, no cilantro"
 	Rule       string // the rule that asked, such as "Payments"
+	// Options are the answers to pick from, for an agent's question that
+	// offers a choice; answer with AllowOnce and the option as the note.
+	Options    []string `json:",omitempty"`
 	Created    time.Time
 	Deadline   time.Time // when no answer means Deny
 	Screenshot image.Image

@@ -15,10 +15,30 @@ func TestScriptLanguage(t *testing.T) {
 		"계산기로 12 곱하기 34":                 "Korean",
 		"Öffne den Rechner":              "",
 		"12 × 34":                        "",
+		"కేపీహెచ్‌బీ కి క్యాబ్ బుక్ చెయ్యి": "Telugu",
+		"KPHB के लिए कैब बुक करो":           "Hindi",
 	} {
 		if got := scriptLanguage(task); got != want {
 			t.Errorf("scriptLanguage(%q) = %q, want %q", task, got, want)
 		}
+	}
+}
+
+// A task in Telugu with English letters gets a Telugu summary; English
+// with a Telugu place name does not.
+func TestRomanTelugu(t *testing.T) {
+	for task, want := range map[string]bool{
+		"KPHB ki cab book cheyyi":           true,
+		"naaku Ameerpet ki auto kavali":     true,
+		"Book a cab to KPHB from my place":  false,
+		"Book an auto to Kukatpally please": false,
+	} {
+		if got := romanTelugu(task); got != want {
+			t.Errorf("romanTelugu(%q) = %v, want %v", task, got, want)
+		}
+	}
+	if !strings.Contains(summaryLanguage("KPHB ki cab book cheyyi"), "Telugu script") {
+		t.Error("summary language of a Telugu task in English letters")
 	}
 }
 

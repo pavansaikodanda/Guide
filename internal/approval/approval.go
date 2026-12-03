@@ -77,6 +77,10 @@ type Request struct {
 	TaskID  string
 	// DeviceName names the phone on the card.
 	DeviceName string
+	// Options are the answers the person picks from, for a
+	// phone_request_approval that offers a choice: a pick is allow_once
+	// with the option as its note. Nil for a yes-or-no question.
+	Options    []string
 	Screenshot image.Image
 	Target     screen.Rect
 	// Point is where the finger goes down and, for a swipe, To where it

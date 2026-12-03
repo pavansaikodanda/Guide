@@ -260,6 +260,13 @@ type ApprovalRequest struct {
 	Call
 	Summary string
 	Details string
+	// Options, when set, makes the question a choice: the person picks
+	// one, and the result's note is the picked option (2 to 6 of them).
+	Options []string
+	// Ride, when set, asks the person to allow a ride plan for the rest of
+	// the task (rideplan.go). The card's title is the gateway's, not
+	// Summary.
+	Ride *RidePlan
 }
 
 // HandoffRequest is phone_handoff.
@@ -1949,6 +1956,21 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 	if summary == "" {
 		return errResult(ErrInvalidArgument, "summary is required.")
 	}
+	options, msg := cleanOptions(req.Options)
+	if msg != "" {
+		return errResult(ErrInvalidArgument, "%s", msg)
+	}
+	var plan *RidePlan
+	if req.Ride != nil {
+		if len(options) > 0 {
+			return errResult(ErrInvalidArgument, "Pass options or ride_plan, not both.")
+		}
+		p, msg := req.Ride.clean()
+		if msg != "" {
+			return errResult(ErrInvalidArgument, "%s", msg)
+		}
+		plan = &p
+	}
 	l, res := s.acquire(req.Device)
 	if res != nil {
 		return res
@@ -1961,7 +1983,7 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 		return g.finish(l, res)
 	}
 	b := approval.Binding{Session: s.id, Device: l.dev.id, Lease: l.id, Tool: "phone_request_approval",
-		Args: digest(summary + "\x00" + req.Details)}
+		Args: digest(summary + "\x00" + req.Details + "\x00" + strings.Join(options, "\x00") + "\x00" + plan.key())}
 	id := req.ApprovalID
 	if id != "" {
 		if res := g.checkApproval(id, b); res != nil {
@@ -1984,9 +2006,16 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 		if d := strings.TrimSpace(req.Details); d != "" {
 			detail += " · " + d
 		}
-		info = g.approvals.Open(approval.Request{Kind: approval.KindRequest, Binding: b, Rule: "Agent request",
-			Title: summary, Detail: detail, Agent: s.agent.Name, TaskID: l.task.id, DeviceName: l.dev.name(),
-			App: g.appName(l.dev), Screenshot: shot})
+		title, rule := summary, "Agent request"
+		if plan != nil {
+			// The card says what the yes allows, in the gateway's words:
+			// the agent's summary goes to the detail.
+			title, rule = plan.title(), RuleRidePlan
+			detail = s.agent.Name + " · " + summary
+		}
+		info = g.approvals.Open(approval.Request{Kind: approval.KindRequest, Binding: b, Rule: rule,
+			Title: title, Detail: detail, Agent: s.agent.Name, TaskID: l.task.id, DeviceName: l.dev.name(),
+			App: g.appName(l.dev), Options: options, Screenshot: shot, Timeout: elderTimeout(options, plan)})
 		if res := g.afterOpen(l, info); res != nil {
 			return g.finish(l, res)
 		}
@@ -2010,6 +2039,25 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 		return g.finish(l, g.withdrawnResult(l, out))
 	}
 	g.recordDecision(info, out)
+	if out.Decision.Allows() && len(info.Options) > 0 {
+		picked := pickOption(info.Options, out.Note)
+		if picked == "" {
+			g.closeStep(info.ID, string(StatusDenied), out.Waited)
+			return g.finish(l, &Result{Status: StatusDenied, Decision: "deny", Note: out.Note,
+				Message: "The person answered without picking one of the options. Ask again, or ask a yes-or-no question."})
+		}
+		g.closeStep(info.ID, string(StatusSettled), out.Waited)
+		return g.finish(l, &Result{Status: StatusSettled, Decision: "allow", Note: picked,
+			Message: fmt.Sprintf("The person picked “%s” (the note). This grants nothing by itself: a later step their rules ask about, such as booking, still asks.", picked)})
+	}
+	if out.Decision.Allows() && plan != nil {
+		g.closeStep(info.ID, string(StatusSettled), out.Waited)
+		g.mu.Lock()
+		p := *plan
+		l.ride = &p
+		g.mu.Unlock()
+		return g.finish(l, &Result{Status: StatusSettled, Decision: "allow", Note: out.Note, Message: plan.allowedMessage()})
+	}
 	if out.Decision.Allows() {
 		g.closeStep(info.ID, string(StatusSettled), out.Waited)
 		res := &Result{Status: StatusSettled, Decision: "allow", Note: out.Note,

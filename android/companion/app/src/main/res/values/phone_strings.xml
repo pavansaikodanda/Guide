@@ -138,6 +138,7 @@
     <string name="phone_rule">Rule: %1$s</string>
     <string name="phone_deadline">Denied in %1$d s if you don\'t answer</string>
     <string name="phone_deny">Deny</string>
+    <string name="phone_none_of_these">None of these</string>
     <string name="phone_allow_task">Allow for this task</string>
     <string name="phone_allow_once">Allow</string>
     <string name="phone_decline">Decline</string>

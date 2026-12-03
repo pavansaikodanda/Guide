@@ -110,6 +110,7 @@
     <string name="phone_rule">规则：%1$s</string>
     <string name="phone_deadline">%1$d 秒内不回答就会拒绝</string>
     <string name="phone_deny">拒绝</string>
+    <string name="phone_none_of_these">都不要</string>
     <string name="phone_allow_task">在此任务中允许</string>
     <string name="phone_allow_once">允许</string>
     <string name="phone_decline">拒绝</string>

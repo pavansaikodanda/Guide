@@ -111,6 +111,7 @@
     <string name="phone_rule">ルール：%1$s</string>
     <string name="phone_deadline">%1$d 秒以内に答えないと拒否されます</string>
     <string name="phone_deny">拒否</string>
+    <string name="phone_none_of_these">どれでもない</string>
     <string name="phone_allow_task">このタスクだけ許可</string>
     <string name="phone_allow_once">許可</string>
     <string name="phone_decline">拒否</string>

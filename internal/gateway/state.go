@@ -258,6 +258,9 @@ type lease struct {
 	// grants holds the rules the person allowed for the rest of the task,
 	// per app: grantKey(rule, app).
 	grants map[string]bool
+	// ride is the ride plan the person allowed for the rest of the task,
+	// nil without one (rideplan.go).
+	ride *RidePlan
 	// unblocked lists the blocked apps the person allowed for the rest of
 	// the task, and kept the apps whose opening they refused in it
 	// (unblock.go).

@@ -3,6 +3,7 @@ package app.pinky.companion
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.speech.RecognizerIntent
 import android.util.Log
 import java.io.File
@@ -39,10 +40,27 @@ object QuickAccess {
         context.sendBroadcast(Intent(ACTION_BUBBLE).setPackage(context.packageName))
     }
 
+    /**
+     * The language voice input listens for first: Telugu, which Google's
+     * recognizer also hears mixed with English ("KPHB ki cab book
+     * cheyyi"). From Android 14 the recognizer may tell Telugu, Indian
+     * English and Hindi apart by itself.
+     */
+    const val VOICE_LANGUAGE = "te-IN"
+    private val VOICE_LANGUAGES = arrayListOf("te-IN", "en-IN", "hi-IN")
+
     /** Android's own speech recognizer, which records and recognizes in its app; Pinky gets the text. */
     fun voiceIntent(): Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, VOICE_LANGUAGE)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, VOICE_LANGUAGE)
+        .apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
+                putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES, VOICE_LANGUAGES)
+            }
+        }
 
     /** Whether the phone has a speech recognizer for voiceIntent. */
     fun voiceAvailable(context: Context): Boolean =

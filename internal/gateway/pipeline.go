@@ -599,6 +599,9 @@ func (g *Gateway) act(ctx context.Context, l *lease, c Call, a Action) *Result {
 		g.recordRefusal(l, c, a, p, res)
 		return res
 	case policy.Ask:
+		if g.planCovers(l, v, p, cur) {
+			break
+		}
 		if !g.granted(l, v, p) && c.noAsk {
 			d.act.Unlock()
 			res := &Result{Status: StatusBlocked, Rule: v.Rule, Message: noAskMessage(v)}
@@ -1463,16 +1466,18 @@ func (g *Gateway) ask(ctx context.Context, l *lease, c Call, a Action, p *prep, 
 		app = appLabel(p.input.Launch) // the card is about the app to open
 	}
 	title := approvalTitle(sa, p, v)
+	var wait time.Duration
 	if g.policy.IsRideApp(cur.App) && !p.unblock {
-		// What is being booked and its fare (rides.go).
+		// What is being booked and its fare (rides.go), with an elder's
+		// time to answer.
 		if t := rideTitle(cur, p, v); t != "" {
-			title = t
+			title, wait = t, elderAnswer
 		}
 	}
 	info := g.approvals.Open(approval.Request{
 		Kind: approval.KindAction, Binding: g.binding(l, a), Rule: v.Rule, Title: title,
 		Detail: detail, App: app, Agent: l.session.agent.Name, TaskID: l.task.id,
-		DeviceName: l.dev.name(), Screenshot: shot, Target: target, Point: point, To: to, Point2: point2, To2: to2, Path: path, Data: takeSnapshot(cur, p, v),
+		DeviceName: l.dev.name(), Screenshot: shot, Target: target, Point: point, To: to, Point2: point2, To2: to2, Path: path, Data: takeSnapshot(cur, p, v), Timeout: wait,
 	})
 	if res := g.afterOpen(l, info); res != nil {
 		return info, res

@@ -122,6 +122,9 @@ class Overlays(
         var dragging = false
     }
 
+    // runningTask is the task last seen running, whose end is read aloud.
+    private var runningTask: String? = null
+
     fun start() {
         sub = CoreClient.subscribe(service, { st ->
             onState(st)
@@ -166,6 +169,7 @@ class Overlays(
 
     fun stop() {
         stopped = true
+        Speaker.shutdown()
         main.removeCallbacks(checkOwnScreen)
         sub?.close()
         sub = null
@@ -193,6 +197,7 @@ class Overlays(
         when {
             agent?.optBoolean("running") == true -> {
                 ended = null
+                runningTask = agent.optString("task")
                 val step = lastStep(st)
                 val line = when {
                     need != null -> service.getString(R.string.phone_pill_waiting)
@@ -439,6 +444,10 @@ class Overlays(
 
     private fun showEnded(agent: JSONObject, key: String) {
         showPill(Words.endLine(service.resources, agent), Pill.ENDED)
+        // What the task came to, aloud: for a ride, the OTP, the vehicle
+        // and the driver. Only for a task seen running, not an old one.
+        if (agent.optString("task") == runningTask) Speaker.say(service, agent.optString("summary"))
+        runningTask = null
         ended = key
         val t = Runnable { hidePill() }
         endTimer = t
@@ -632,17 +641,21 @@ class Overlays(
         }
         if (cardNeed == id) return
         cardNeed = id
+        Speaker.say(service, spoken(need))
         w.buttons.removeAllViews()
-        val decide = { decision: String ->
+        val decide = { decision: String, note: String? ->
             { _: TextView ->
                 setEnabled(w.buttons, false)
+                Speaker.stop()
                 // Take the card away before the core hears the answer: an
                 // allowed step reads the screen again at once, and the card
                 // still over its target would make the step stale.
                 val shown = ownOverlays()
                 hideCard()
                 whenGone(shown) {
-                    CoreClient.send(CoreClient.cmd("decide", "need" to id, "decision" to decision)) { err ->
+                    val cmd = if (note == null) CoreClient.cmd("decide", "need" to id, "decision" to decision)
+                    else CoreClient.cmd("decide", "need" to id, "decision" to decision, "note" to note)
+                    CoreClient.send(cmd) { err ->
                         if (err != null) {
                             Log.w(TAG, "could not answer", err)
                             val why = service.getString(R.string.phone_err_answer)
@@ -653,17 +666,42 @@ class Overlays(
                 Unit
             }
         }
-        if (need.optString("kind") == "approval") {
-            w.buttons.addView(button(service.getString(R.string.phone_deny), danger = true, onClick = decide("deny")))
-            if (need.optBoolean("allow_task")) {
-                w.buttons.addView(button(service.getString(R.string.phone_allow_task), onClick = decide("allow_task")))
+        val options = need.optJSONArray("options")
+        w.buttons.orientation = if (options != null && options.length() > 0) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+        when {
+            options != null && options.length() > 0 -> {
+                // A choice: one large button per option, the pick sent as
+                // the note; then a way to pick none.
+                for (i in 0 until options.length()) {
+                    val option = options.optString(i)
+                    if (option.isEmpty()) continue
+                    w.buttons.addView(button(option, large = true, onClick = decide("allow_once", option)))
+                }
+                w.buttons.addView(button(service.getString(R.string.phone_none_of_these), danger = true, large = true, onClick = decide("deny", null)))
             }
-            w.buttons.addView(button(service.getString(R.string.phone_allow_once), primary = true, onClick = decide("allow_once")))
-        } else {
-            // A handoff: the person does the step, then hands back.
-            w.buttons.addView(button(service.getString(R.string.phone_decline), danger = true, onClick = decide("deny")))
-            w.buttons.addView(button(service.getString(R.string.phone_hand_back), primary = true, onClick = decide("allow_once")))
+            need.optString("kind") == "approval" -> {
+                w.buttons.addView(button(service.getString(R.string.phone_deny), danger = true, onClick = decide("deny", null)))
+                if (need.optBoolean("allow_task")) {
+                    w.buttons.addView(button(service.getString(R.string.phone_allow_task), onClick = decide("allow_task", null)))
+                }
+                w.buttons.addView(button(service.getString(R.string.phone_allow_once), primary = true, onClick = decide("allow_once", null)))
+            }
+            else -> {
+                // A handoff: the person does the step, then hands back.
+                w.buttons.addView(button(service.getString(R.string.phone_decline), danger = true, onClick = decide("deny", null)))
+                w.buttons.addView(button(service.getString(R.string.phone_hand_back), primary = true, onClick = decide("allow_once", null)))
+            }
         }
+    }
+
+    // spoken is a card read aloud: its question, then each option.
+    private fun spoken(need: JSONObject): String {
+        val parts = mutableListOf(Words.shown(need, "title"))
+        val options = need.optJSONArray("options")
+        if (options != null) {
+            for (i in 0 until options.length()) parts.add("${i + 1}. ${options.optString(i)}")
+        }
+        return parts.filter { it.isNotBlank() }.joinToString(". ")
     }
 
     // ownOverlays counts Pinky's overlays in the windows the agent's screen
@@ -807,10 +845,11 @@ class Overlays(
         text: String,
         primary: Boolean = false,
         danger: Boolean = false,
+        large: Boolean = false,
         onClick: (TextView) -> Unit,
     ): TextView = TextView(service).apply {
         this.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (large) 18f else 14f)
         setTypeface(typeface, Typeface.BOLD)
         gravity = Gravity.CENTER
         minWidth = px(64)
@@ -829,10 +868,18 @@ class Overlays(
                 background = rounded(BUTTON, 18f)
             }
         }
-        layoutParams = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-        ).apply { marginStart = px(8) }
+        layoutParams = if (large) {
+            // A choice's option: the card's whole width, one under another,
+            // big enough for an elder's finger.
+            minHeight = px(52)
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                .apply { topMargin = px(8) }
+        } else {
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { marginStart = px(8) }
+        }
         setOnClickListener { onClick(this) }
         sensitive(this)
     }

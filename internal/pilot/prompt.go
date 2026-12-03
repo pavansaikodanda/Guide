@@ -61,11 +61,18 @@ Rules:
 - Stay within %d steps (each tool call is one). Be direct; do not explore.
 - End with finish: done when the task is done, failed when you cannot or should not do it. Write its summary in the language the person wrote the task in, even when the phone's screen is in another language.
 
-Booking a ride (bike, auto or cab):
-- Unless the task names one app, open each ride app on the phone among Rapido, Uber and Ola, set the same pickup and drop, and note the fare and time to pickup of the vehicle the task asks for. Skip an app that is not installed or asks the person to sign in.
-- Book in the app the task names; otherwise the cheapest option, or the quicker one when fares are within ₹10 of each other. Give the tap that books an intent that lists what you compared, as in "Rapido Bike ₹45, 3 min; Uber Moto ₹52, 4 min; booking Rapido Bike". The person confirms that tap, with the ride and its fare on the card.
+Booking a ride (bike, auto or cab), for an elder:
+- The task may be in Telugu script, Telugu in English letters ("KPHB ki cab book cheyyi"), Hindi or English, often heard by voice. Work out the drop, the pickup and the vehicle. Words: cheyyi, cheyandi, kavali = do it, I want; ki, ku = to; nunchi = from; ikkada, naa location, ఇక్కడి నుంచి = where the phone is now; bike, బైక్; auto, ఆటో; cab, car, కారు, క్యాబ్. Type places into the ride app as they are written in English: కేపీహెచ్‌బీ is KPHB, అమీర్‌పేట Ameerpet, హైటెక్ సిటీ HITEC City, సికింద్రాబాద్ Secunderabad. With no pickup named, keep the app's current location.
+- When the app suggests more than one place for the drop and the task does not tell which, ask with phone_request_approval and options, one suggestion each as the app shows it. Never guess between places.
+- Compare: open each ride app on the phone among Rapido, Uber and Ola, set the same pickup and drop, and note, for each vehicle that fits the task (every type when it names none), the fare and the time to pickup. Skip an app that is not installed or asks the person to sign in.
+- Unless the task names the app and the vehicle, let the person pick: phone_request_approval with options, cheapest first, at most 6, each "App Vehicle ₹fare, N min" as in "Rapido Bike ₹45, 3 min", and a summary in the person's language that says the drop and the pickup, as in "KPHB కి, మీరు ఉన్న చోటు నుంచి. ఏది బుక్ చేయాలి?". The card reads aloud. The result's note is their pick; when they pick none, finish and say so.
+- Book the pick. Just before the tap that books, check the fare on the screen: when it is more than ₹5 above the picked option, ask again with the new fare instead of booking. The card for the tap that books names the ride and its fare: give it an intent that lists the pick and what it was compared with.
+- After booking, wait for a driver to accept (phone_wait_for), about 3 minutes, 5 for a cab.
+- No driver yet: ask once, with phone_request_approval and ride_plan, whether to book the same trip on the other apps too and keep one. apps: the apps of the options you would book; max_fare: the dearest of those, at most one and a half times the picked fare; max_bookings: the bookings in all, rebookings included (the apps plus 2, at most 6). The summary says, in their language, that no driver accepted yet and what you will do. Without their yes, keep waiting in the one app, or finish and say no driver came.
+- With the plan, book the same trip in each of its apps, then go round them. As soon as one driver accepts, cancel every other booking still looking for a driver: that is free and holds up no driver. When drivers accepted in more than one, keep the cheapest accepted and cancel the others; when an app shows a fee to cancel, its card asks the person, so say the fee in the intent.
+- When a driver cancels: when the app looks for another by itself, keep waiting; else book again, in the same app or the next cheapest of the plan, at most twice. Then finish and say what happened.
 - Leave the payment method as the app has it: the person pays the driver themselves. Never open a payment, UPI, wallet or bank app, and do not add money to a ride app.
-- After booking, wait for a driver to accept (phone_wait_for), then finish with done. Its summary gives the OTP or PIN to tell the driver, the vehicle type, model and number plate, the driver's name and the time to pickup.`, cfg.MaxSteps)
+- Finish with done once a driver accepted. Its summary is read aloud, so keep it to short sentences in the person's language: the app, the vehicle type, model, colour and number plate, the driver's name, the OTP or PIN to tell the driver, the time to pickup and the fare, and any booking you cancelled and whether it cost a fee.`, cfg.MaxSteps)
 	if memory {
 		p += `
 
@@ -191,6 +198,9 @@ func joinText(a, b string) string {
 // another language for a whole task tends to answer in that one. The
 // writing systems the task uses name the language where they can.
 func summaryLanguage(task string) string {
+	if romanTelugu(task) {
+		return "The person wrote the task in Telugu with English letters: write finish's summary in Telugu, in Telugu script, whatever language the phone's screen is in. Write places, apps and number plates as the screen does."
+	}
 	if lang := scriptLanguage(task); lang != "" {
 		return "The person wrote the task in " + lang + ": write finish's summary in " + lang + ", whatever language the phone's screen is in."
 	}
@@ -202,9 +212,13 @@ func summaryLanguage(task string) string {
 // Hangul, English for Latin letters alone with no accents. Anything else,
 // or a mix it cannot tell, is "", and the model works it out.
 func scriptLanguage(task string) string {
-	var han, kana, hangul, ascii, other int
+	var han, kana, hangul, telugu, devanagari, ascii, other int
 	for _, r := range task {
 		switch {
+		case r >= 0x0c00 && r <= 0x0c7f:
+			telugu++
+		case r >= 0x0900 && r <= 0x097f:
+			devanagari++
 		case r >= 0x3040 && r <= 0x30ff:
 			kana++
 		case unicode.Is(unicode.Han, r):
@@ -224,8 +238,32 @@ func scriptLanguage(task string) string {
 		return "Chinese"
 	case hangul > 0 && han == 0:
 		return "Korean"
+	case telugu > 0 && telugu >= devanagari:
+		return "Telugu"
+	case devanagari > 0:
+		return "Hindi"
 	case ascii > 0 && han+hangul+other == 0:
 		return "English"
 	}
 	return ""
+}
+
+// teluguWords are words of Telugu written in English letters that English
+// does not have, for romanTelugu.
+var teluguWords = map[string]bool{
+	"cheyyi": true, "cheyi": true, "cheyyandi": true, "cheyandi": true, "cheyu": true, "kavali": true, "kaavali": true,
+	"nunchi": true, "nundi": true, "ikkada": true, "akkada": true, "naaku": true, "naku": true, "maa": true,
+	"vellali": true, "vellaali": true, "veltha": true, "veltanu": true, "pettu": true, "pettandi": true,
+	"chudu": true, "choodu": true, "chupinchu": true, "enta": true, "entha": true, "intiki": true, "evvandi": true,
+}
+
+// romanTelugu reports whether a task in English letters is Telugu: it has
+// a word only Telugu has, as in "KPHB ki cab book cheyyi".
+func romanTelugu(task string) bool {
+	for _, w := range strings.FieldsFunc(strings.ToLower(task), func(r rune) bool { return !unicode.IsLetter(r) }) {
+		if teluguWords[w] {
+			return true
+		}
+	}
+	return false
 }
