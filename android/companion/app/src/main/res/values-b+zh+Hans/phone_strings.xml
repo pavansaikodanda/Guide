@@ -464,4 +464,17 @@
     <string name="phone_memory_drop">不用</string>
     <string name="phone_memory_kept">已记住</string>
     <string name="phone_memory_dropped">未记住</string>
+    <!-- 悬浮 Guide 的控件 (Overlays)。为父母先写泰卢固语。 -->
+    <string name="phone_speak">మాట్లాడండి · 说话</string>
+    <string name="phone_stop_task">ఆపు · 停止</string>
+    <string name="phone_myself">నేను చేస్తాను</string>
+    <string name="phone_myself_long">我自己来</string>
+    <string name="phone_pick_myself">నేనే ఎంచుకుంటాను · 我自己选</string>
+    <string name="phone_resume">కొనసాగించు · 继续</string>
+    <string name="phone_pill_paused">మీ వంతు · 轮到你了</string>
+    <string name="phone_said_stopped">ఆపేశాను. 已停止。</string>
+    <string name="phone_said_manual">సరే, మీరే చేయండి. అయ్యాక కొనసాగించు నొక్కండి. 完成后点“继续”。</string>
+    <string name="phone_said_resume">సరే, కొనసాగిస్తాను. 继续。</string>
+    <string name="phone_said_unclear">సరిగ్గా వినపడలేదు. మళ్ళీ చెప్పండి, లేదా నొక్కండి. 没听清，请再说一遍或点按。</string>
+    <string name="phone_no_voice">ఈ ఫోన్‌లో మాట వినే సౌకర్యం లేదు. 这台手机没有语音识别。</string>
 </resources>

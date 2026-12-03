@@ -465,4 +465,17 @@
     <string name="phone_memory_drop">覚えない</string>
     <string name="phone_memory_kept">覚えました</string>
     <string name="phone_memory_dropped">覚えませんでした</string>
+    <!-- フローティング Guide の操作 (Overlays)。両親のためにテルグ語を先に。 -->
+    <string name="phone_speak">మాట్లాడండి · 話す</string>
+    <string name="phone_stop_task">ఆపు · 停止</string>
+    <string name="phone_myself">నేను చేస్తాను</string>
+    <string name="phone_myself_long">自分でやる</string>
+    <string name="phone_pick_myself">నేనే ఎంచుకుంటాను · 自分で選ぶ</string>
+    <string name="phone_resume">కొనసాగించు · 再開</string>
+    <string name="phone_pill_paused">మీ వంతు · あなたの番</string>
+    <string name="phone_said_stopped">ఆపేశాను. 停止しました。</string>
+    <string name="phone_said_manual">సరే, మీరే చేయండి. అయ్యాక కొనసాగించు నొక్కండి. 終わったら再開を押してください。</string>
+    <string name="phone_said_resume">సరే, కొనసాగిస్తాను. 続けます。</string>
+    <string name="phone_said_unclear">సరిగ్గా వినపడలేదు. మళ్ళీ చెప్పండి, లేదా నొక్కండి. 聞き取れませんでした。もう一度話すか、押してください。</string>
+    <string name="phone_no_voice">ఈ ఫోన్‌లో మాట వినే సౌకర్యం లేదు. この端末には音声認識がありません。</string>
 </resources>

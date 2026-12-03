@@ -511,4 +511,19 @@
     <string name="phone_memory_drop">Don\'t</string>
     <string name="phone_memory_kept">Remembered</string>
     <string name="phone_memory_dropped">Not remembered</string>
+    <!-- The floating Guide's own controls (Overlays): an elder's answers by
+         voice, Stop, and doing a step by hand. Telugu first, for the
+         parents; English after it. -->
+    <string name="phone_speak">మాట్లాడండి · Speak</string>
+    <string name="phone_stop_task">ఆపు · Stop</string>
+    <string name="phone_myself">నేను చేస్తాను</string>
+    <string name="phone_myself_long">I\'ll do it myself</string>
+    <string name="phone_pick_myself">నేనే ఎంచుకుంటాను · I\'ll pick myself</string>
+    <string name="phone_resume">కొనసాగించు · Resume</string>
+    <string name="phone_pill_paused">మీ వంతు · Your turn</string>
+    <string name="phone_said_stopped">ఆపేశాను. Stopped.</string>
+    <string name="phone_said_manual">సరే, మీరే చేయండి. అయ్యాక కొనసాగించు నొక్కండి. Your turn: tap Resume when you\'re done.</string>
+    <string name="phone_said_resume">సరే, కొనసాగిస్తాను. Carrying on.</string>
+    <string name="phone_said_unclear">సరిగ్గా వినపడలేదు. మళ్ళీ చెప్పండి, లేదా నొక్కండి. I didn\'t catch that: say it again or tap.</string>
+    <string name="phone_no_voice">ఈ ఫోన్‌లో మాట వినే సౌకర్యం లేదు. This phone has no speech recognizer.</string>
 </resources>

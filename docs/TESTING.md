@@ -136,6 +136,39 @@ choices, so only a run on a phone shows it.
   covered by TestRidePrompt: pass.
 - Phone: speech recognition and the place search. Not run yet.
 
+### 9. Stop, answer by voice, or do it by hand
+
+The floating Guide has its own controls now: a mic, Stop ("ఆపు · Stop")
+and "నేను చేస్తాను" (I'll do it myself) on the bubble while a task runs,
+and a mic and Stop on every card.
+
+- **Stop anytime.** Tap Stop on the bubble or on a card, or tap the mic
+  and say "aagu", "ఆపు", "aapandi" or "stop". Expected: the task stops at
+  once, the card goes, Guide says "ఆపేశాను. Stopped." and taps nothing more.
+- **Answer a card by voice.** On a choice card, tap the mic and say
+  "rendodi", "the second one", "Munch", "మంచ్" or "Snickers": that option is
+  picked, as its tap would. "vaddu", "none of these" or "ఏదీ వద్దు" picks none.
+  A name that fits two options ("Nestle", "auto") is not picked: Guide says it
+  didn't catch that, and the card stays. On a booking card, "avunu", "sare"
+  or "yes" is Allow for that one card only, never "for this task"; "vaddu"
+  or "no" is Deny. Paying stays refused whatever is said.
+- **Do it by hand.** Tap "నేను చేస్తాను", or "నేనే ఎంచుకుంటాను · I'll pick
+  myself" on a choice card, or say "nenu chestanu". Expected: Guide pauses,
+  the bubble says "మీ వంతు · Your turn" and stays open, and no card covers
+  the app. Pick items yourself, then tap "కొనసాగించు · Resume" (or the mic
+  and "kaanivvu" or "continue"): Guide carries on from the screen as you left
+  it, without redoing your picks.
+- **Talk to a running task.** Tap the mic on the bubble with no card up:
+  Guide holds still while you speak, then goes on with what you said.
+- Automated: VoiceWordsTest (stop words, Telugu and English places and
+  names, none of these, yes and no per card, by hand and resume): pass,
+  with all 43 app unit tests, on a cloud Linux computer with the Kotlin
+  compiler and Android 16's framework classes.
+- Phone only, not run yet: how well the phone's recognizer hears Telugu;
+  the bubble's width with three buttons on a small screen; the app in front
+  coming back after the voice window (Guide waits 0.7 s); Stop in the middle
+  of a tap; and Resume picking up from a hand-picked cart.
+
 ## Trying it on a phone without booking a real ride
 
 1. Install the APK. Turn on Guide's accessibility service.

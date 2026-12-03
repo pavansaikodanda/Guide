@@ -69,6 +69,7 @@ class Overlays(
     private var pill: Window? = null
     private var card: Window? = null
     private var cardNeed: String? = null
+    private var cardShown: JSONObject? = null // the need the card asks
     private var ended: String? = null // the task that ended and whose pill was closed
     private var endTimer: Runnable? = null
     private val collapseLater = Runnable { pill?.let { if (collapsible(it)) setCollapsed(it, true) } }
@@ -102,7 +103,8 @@ class Overlays(
 
     /** What the pill is about, and so which button it has. */
     private enum class Pill {
-        TASK, // the task runs: Stop
+        TASK, // the task runs: the mic, I'll do it, Stop
+        PAUSED, // the person does it by hand: the mic, Resume, Stop
         ENDED, // the task ended: Close
         COMPUTER, // Pinky on a computer drives the phone: Stop
         COMPUTER_UNSTOPPABLE, // an older desktop Pinky does: no button
@@ -111,6 +113,7 @@ class Overlays(
     private class Window(val root: View, val text: TextView, val buttons: LinearLayout) {
         var extra: TextView? = null
         var deadline: TextView? = null
+        var mic: TextView? = null // the card's
         var mode: Pill? = null // what the pill's buttons are for
         var lp: WindowManager.LayoutParams? = null
 
@@ -124,6 +127,12 @@ class Overlays(
 
     // runningTask is the task last seen running, whose end is read aloud.
     private var runningTask: String? = null
+
+    // manual: the person said they would do it by hand ("nenu chestanu"):
+    // the task is paused and its handoff card stays out of their way until
+    // they Resume. listening: the mic is open (VoiceActivity).
+    private var manual = false
+    private var listening = false
 
     fun start() {
         sub = CoreClient.subscribe(service, { st ->
@@ -199,12 +208,15 @@ class Overlays(
                 ended = null
                 runningTask = agent.optString("task")
                 val step = lastStep(st)
+                val paused = st.optJSONObject("task")?.optString("state") == "paused"
+                if (!paused) manual = false
                 val line = when {
+                    paused -> service.getString(R.string.phone_pill_paused)
                     need != null -> service.getString(R.string.phone_pill_waiting)
                     step != null -> service.getString(R.string.phone_pill_working, step)
                     else -> service.getString(R.string.phone_pill_starting)
                 }
-                showPill(line, Pill.TASK, waiting = need != null)
+                showPill(line, if (paused) Pill.PAUSED else Pill.TASK, waiting = need != null && !manual)
             }
             // Pinky on a computer drives the phone (its claim): say so, and
             // offer Stop when it can be stopped from here. A task that ended
@@ -219,6 +231,7 @@ class Overlays(
             }
             agent == null -> {
                 ended = null
+                manual = false
                 hidePill()
             }
             else -> {
@@ -230,7 +243,10 @@ class Overlays(
                 }
             }
         }
-        if (need != null) showCard(need) else hideCard()
+        // By hand, the task's handoff card would cover the app the person
+        // is using: the pill's Resume answers it.
+        val handoffByHand = manual && need?.optString("kind") == "handoff"
+        if (need != null && !handoffByHand) showCard(need) else hideCard()
         val task = st.optJSONObject("task")
         agentWindow.update(
             st.optBoolean("background") && agent?.optBoolean("running") == true,
@@ -309,10 +325,21 @@ class Overlays(
             w.mode = mode
             // A locked phone stops the task, and a person waiting on a card
             // is not touching the screen: keep it on while the task runs.
-            w.root.keepScreenOn = mode == Pill.TASK
+            w.root.keepScreenOn = mode == Pill.TASK || mode == Pill.PAUSED
             w.buttons.removeAllViews()
             when (mode) {
-                Pill.TASK -> w.buttons.addView(stopButton(CoreClient.cmd("stop")))
+                Pill.TASK -> {
+                    w.buttons.addView(micButton { listenOnPill() })
+                    w.buttons.addView(button(service.getString(R.string.phone_myself)) { byHand() }.also {
+                        it.contentDescription = service.getString(R.string.phone_myself_long)
+                    })
+                    w.buttons.addView(stopTaskButton())
+                }
+                Pill.PAUSED -> {
+                    w.buttons.addView(micButton { listenOnPill() })
+                    w.buttons.addView(button(service.getString(R.string.phone_resume), primary = true) { b -> resume(b) })
+                    w.buttons.addView(stopTaskButton())
+                }
                 Pill.COMPUTER -> w.buttons.addView(stopButton(CoreClient.cmd("stop", "computer" to true)))
                 Pill.COMPUTER_UNSTOPPABLE -> {}
                 Pill.ENDED -> w.buttons.addView(button(service.getString(R.string.phone_close)) { hidePill() })
@@ -328,7 +355,7 @@ class Overlays(
     // person last touched it, and grows back when tapped.
 
     private fun collapsible(w: Window) =
-        !w.collapsed && !w.dragging && w.mode != null && w.mode != Pill.ENDED
+        !w.collapsed && !w.dragging && w.mode != null && w.mode != Pill.ENDED && w.mode != Pill.PAUSED
 
     private fun collapseSoon() {
         main.removeCallbacks(collapseLater)
@@ -440,6 +467,137 @@ class Overlays(
     private fun stopButton(cmd: JSONObject): TextView = button(service.getString(R.string.phone_stop), danger = true) { b ->
         b.isEnabled = false
         CoreClient.send(cmd) { err -> main.post { if (err != null) b.isEnabled = true } }
+    }
+
+    // Stop for the task, said back aloud: on the pill and on every card.
+    private fun stopTaskButton(): TextView = button(service.getString(R.string.phone_stop_task), danger = true) { b ->
+        b.isEnabled = false
+        stopTask { if (it != null) b.isEnabled = true }
+    }
+
+    private fun stopTask(done: (Exception?) -> Unit = {}) {
+        manual = false
+        Speaker.say(service, service.getString(R.string.phone_said_stopped))
+        CoreClient.send(CoreClient.cmd("stop")) { err ->
+            if (err != null) Log.w(TAG, "could not stop", err)
+            main.post { done(err) }
+        }
+    }
+
+    // byHand pauses the task so that the person taps and picks in the app
+    // themselves; the pill then offers Resume. Open cards are withdrawn by
+    // the core (a handoff stays, and Resume answers it).
+    private fun byHand() {
+        manual = true
+        Speaker.say(service, service.getString(R.string.phone_said_manual))
+        hideCard()
+        CoreClient.send(CoreClient.cmd("takeover")) { err ->
+            if (err != null) {
+                Log.w(TAG, "could not pause", err)
+                main.post { manual = false }
+            }
+        }
+    }
+
+    // resume gives the task back, from the screen as the person left it.
+    private fun resume(b: TextView? = null, said: String? = null) {
+        b?.isEnabled = false
+        manual = false
+        Speaker.say(service, service.getString(R.string.phone_said_resume))
+        val note = if (said.isNullOrBlank()) HAND_BACK_NOTE else "$HAND_BACK_NOTE The person said: \"$said\""
+        CoreClient.send(CoreClient.cmd("handback", "note" to note)) { err ->
+            if (err != null) {
+                Log.w(TAG, "could not resume", err)
+                main.post { b?.isEnabled = true }
+            }
+        }
+    }
+
+    // The mic on the pill: the task holds still while the person speaks,
+    // then their words stop it, leave it to them, or go back to it with
+    // what they said. With a card up, the mic answers the card.
+    private fun listenOnPill() {
+        val w = card
+        val need = cardShown
+        if (w != null && need != null) {
+            listenOnCard(w, need)
+            return
+        }
+        if (listening) return
+        if (!QuickAccess.voiceAvailable(service)) {
+            Speaker.say(service, service.getString(R.string.phone_no_voice))
+            return
+        }
+        val wasPaused = pill?.mode == Pill.PAUSED
+        if (!wasPaused) CoreClient.send(CoreClient.cmd("takeover")) { err -> if (err != null) Log.w(TAG, "could not pause to listen", err) }
+        listening = true
+        VoiceActivity.listen(service) { heard ->
+            listening = false
+            if (stopped) return@listen
+            when (val a = VoiceWords.answer(heard)) {
+                VoiceWords.Answer.Stop -> stopTask()
+                VoiceWords.Answer.Manual -> {
+                    manual = true
+                    Speaker.say(service, service.getString(R.string.phone_said_manual))
+                }
+                VoiceWords.Answer.Resume -> resume()
+                is VoiceWords.Answer.Other -> resume(said = a.text)
+                // Nothing heard: as it was before the mic.
+                else -> if (!wasPaused) {
+                    CoreClient.send(CoreClient.cmd("handback", "note" to LISTENED_NOTE)) { err -> if (err != null) Log.w(TAG, "could not go on", err) }
+                }
+            }
+        }
+    }
+
+    // The mic on a card: the spoken answer is the tap it stands for. A yes
+    // is Allow for this card only, never for the whole task.
+    private fun listenOnCard(w: Window, need: JSONObject) {
+        if (listening) return
+        if (!QuickAccess.voiceAvailable(service)) {
+            Speaker.say(service, service.getString(R.string.phone_no_voice))
+            return
+        }
+        val id = need.optString("id")
+        val options = optionsOf(need)
+        val kind = when {
+            options.isNotEmpty() -> VoiceWords.Card.CHOICE
+            need.optString("kind") == "approval" -> VoiceWords.Card.APPROVAL
+            else -> VoiceWords.Card.HANDOFF
+        }
+        listening = true
+        VoiceActivity.listen(service) { heard ->
+            listening = false
+            // The card went or changed while the person spoke: their words
+            // were for another question.
+            if (stopped || cardNeed != id || card !== w) return@listen
+            when (val a = VoiceWords.answer(heard, kind, options)) {
+                VoiceWords.Answer.Stop -> {
+                    hideCard()
+                    stopTask()
+                }
+                VoiceWords.Answer.Manual -> byHand()
+                VoiceWords.Answer.Yes -> answerCard(w, need, "allow_once", null)
+                VoiceWords.Answer.No -> answerCard(w, need, "deny", null)
+                is VoiceWords.Answer.Pick -> answerCard(w, need, "allow_once", options[a.index])
+                else -> Speaker.say(service, service.getString(R.string.phone_said_unclear))
+            }
+        }
+    }
+
+    private fun stopCardButton(): TextView = button(service.getString(R.string.phone_stop_task), danger = true) { b ->
+        b.isEnabled = false
+        hideCard()
+        stopTask()
+    }
+
+    private fun micButton(onClick: () -> Unit): TextView = button("") { onClick() }.apply {
+        val mic = service.getDrawable(R.drawable.ic_mic)?.mutate()
+        mic?.setTint(Color.WHITE)
+        setCompoundDrawablesRelativeWithIntrinsicBounds(mic, null, null, null)
+        minWidth = px(44)
+        setPadding(px(10), px(6), px(10), px(6))
+        contentDescription = service.getString(R.string.phone_speak)
     }
 
     private fun showEnded(agent: JSONObject, key: String) {
@@ -639,33 +797,13 @@ class Overlays(
             w.deadline?.text = error
             w.deadline?.visibility = View.VISIBLE
         }
+        cardShown = need
         if (cardNeed == id) return
         cardNeed = id
         Speaker.say(service, spoken(need))
         w.buttons.removeAllViews()
-        val decide = { decision: String, note: String? ->
-            { _: TextView ->
-                setEnabled(w.buttons, false)
-                Speaker.stop()
-                // Take the card away before the core hears the answer: an
-                // allowed step reads the screen again at once, and the card
-                // still over its target would make the step stale.
-                val shown = ownOverlays()
-                hideCard()
-                whenGone(shown) {
-                    val cmd = if (note == null) CoreClient.cmd("decide", "need" to id, "decision" to decision)
-                    else CoreClient.cmd("decide", "need" to id, "decision" to decision, "note" to note)
-                    CoreClient.send(cmd) { err ->
-                        if (err != null) {
-                            Log.w(TAG, "could not answer", err)
-                            val why = service.getString(R.string.phone_err_answer)
-                            main.post { if (!stopped) showCard(need, why) }
-                        }
-                    }
-                }
-                Unit
-            }
-        }
+        val decide = { decision: String, note: String? -> { _: TextView -> answerCard(w, need, decision, note) } }
+        w.mic?.setOnClickListener { listenOnCard(w, need) }
         val options = need.optJSONArray("options")
         w.buttons.orientation = if (options != null && options.length() > 0) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
         when {
@@ -678,6 +816,8 @@ class Overlays(
                     w.buttons.addView(button(option, large = true, onClick = decide("allow_once", option)))
                 }
                 w.buttons.addView(button(service.getString(R.string.phone_none_of_these), danger = true, large = true, onClick = decide("deny", null)))
+                // Or the person picks in the app by hand, and Resumes.
+                w.buttons.addView(button(service.getString(R.string.phone_pick_myself), large = true) { byHand() })
             }
             need.optString("kind") == "approval" -> {
                 w.buttons.addView(button(service.getString(R.string.phone_deny), danger = true, onClick = decide("deny", null)))
@@ -692,6 +832,35 @@ class Overlays(
                 w.buttons.addView(button(service.getString(R.string.phone_hand_back), primary = true, onClick = decide("allow_once", null)))
             }
         }
+    }
+
+    // answerCard answers the card as a tap on its button does.
+    private fun answerCard(w: Window, need: JSONObject, decision: String, note: String?) {
+        if (card !== w) return
+        val id = need.optString("id")
+        setEnabled(w.buttons, false)
+        Speaker.stop()
+        // Take the card away before the core hears the answer: an
+        // allowed step reads the screen again at once, and the card
+        // still over its target would make the step stale.
+        val shown = ownOverlays()
+        hideCard()
+        whenGone(shown) {
+            val cmd = if (note == null) CoreClient.cmd("decide", "need" to id, "decision" to decision)
+            else CoreClient.cmd("decide", "need" to id, "decision" to decision, "note" to note)
+            CoreClient.send(cmd) { err ->
+                if (err != null) {
+                    Log.w(TAG, "could not answer", err)
+                    val why = service.getString(R.string.phone_err_answer)
+                    main.post { if (!stopped) showCard(need, why) }
+                }
+            }
+        }
+    }
+
+    private fun optionsOf(need: JSONObject): List<String> {
+        val options = need.optJSONArray("options") ?: return emptyList()
+        return (0 until options.length()).map { options.optString(it) }.filter { it.isNotEmpty() }
     }
 
     // spoken is a card read aloud: its question, then each option.
@@ -731,6 +900,7 @@ class Overlays(
         remove(card)
         card = null
         cardNeed = null
+        cardShown = null
         reportRects()
     }
 
@@ -765,7 +935,17 @@ class Overlays(
             gravity = Gravity.END
             setPadding(0, px(10), 0, 0)
         }
-        root.addView(label)
+        // The top row: who asks, then the mic to answer by voice and Stop,
+        // on every card.
+        val top = LinearLayout(service).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val mic = micButton {}
+        top.addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        top.addView(mic)
+        top.addView(stopCardButton())
+        root.addView(top)
         root.addView(title)
         root.addView(extra)
         root.addView(deadline)
@@ -773,6 +953,7 @@ class Overlays(
         return Window(root, title, buttons).also {
             it.extra = extra
             it.deadline = deadline
+            it.mic = mic
         }
     }
 
@@ -923,6 +1104,9 @@ class Overlays(
 
     companion object {
         private const val TAG = "PinkyOverlays"
+        // What the agent reads when the person gives the task back.
+        private const val HAND_BACK_NOTE = "The person did this part by hand and handed back: carry on from the screen as it is now; do not redo what they picked."
+        private const val LISTENED_NOTE = "The person opened the mic and said nothing; carry on."
         private const val ENDED_SHOWN_MS = 8_000L
         private const val NO_PORT_MS = 5_000L
         private const val COLLAPSE_MS = 4_000L
