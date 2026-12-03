@@ -22,8 +22,8 @@ A 2-minute [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4) w
 ## Build the app
 
 GitHub builds the Android app with the **Android** workflow
-([.github/workflows/android.yml](.github/workflows/android.yml)). It runs on
-every push to `main` and on every `v*` tag, and you can run it by hand:
+([.github/workflows/android.yml](.github/workflows/android.yml)). It runs only
+when you start it by hand, never on a push:
 
 1. Open the repository's **Actions** tab and pick **Android**.
 2. Tap **Run workflow**, keep the branch `main`, and tap **Run workflow** again.
@@ -34,8 +34,10 @@ Tick **Record the app on an emulator** to also get a short screen recording of
 the app starting on an emulator (**guide-emulator-recording**). The emulator is
 x86_64, so the app runs there without its arm64 core.
 
-A `v*` tag also attaches the APK to that tag's GitHub release: the signed one
-when signing is set up, otherwise the debug one.
+Fill in **Attach the APK to this GitHub release tag** (like `v1.0.0`) to also
+attach the APK to that release, creating the tag on the commit you built when it
+does not exist yet: the signed APK when signing is set up, otherwise the debug
+one. Leave it empty for no release.
 
 To sign release builds, add these repository secrets (Settings › Secrets and
 variables › Actions). Never commit the keystore.

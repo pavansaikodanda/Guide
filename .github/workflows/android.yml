@@ -8,23 +8,26 @@ run-name: Android app ${{ github.ref_name }}
 #
 # With the secrets COMPANION_KEYSTORE (the release keystore, PKCS12,
 # base64) and COMPANION_KEYSTORE_PASSWORD, it also builds the signed
-# release APK. A tag v* attaches the APK to a GitHub release: the signed
-# one when the secrets are set, otherwise the debug one.
+# release APK. A release tag given when it is run (like v1.0.0) attaches the
+# APK to that tag's GitHub release: the signed one when the secrets are set,
+# otherwise the debug one.
 #
-# Run it by hand from the Actions tab: Android, then Run workflow. Tick
+# It runs only by hand, never on a push: from the Actions tab, Android, then
+# Run workflow. Tick
 # "Record the app on an emulator" for a short screen recording of the app
 # starting on an x86_64 emulator (the core is arm64 only, so there the app
 # runs without it).
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       emulator:
         description: Record the app on an emulator
         type: boolean
         default: false
+      release_tag:
+        description: Attach the APK to this GitHub release tag, like v1.0.0 (leave empty for no release)
+        type: string
+        default: ""
 
 concurrency:
   group: android-${{ github.ref }}
@@ -138,7 +141,7 @@ jobs:
 
   release:
     name: Attach to the release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: inputs.release_tag != ''
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -152,9 +155,13 @@ jobs:
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.release_tag }}
           SIGNED: ${{ needs.build.outputs.signed }}
         run: |
+          case "$TAG" in
+            v[0-9]*) ;;
+            *) echo "The release tag must look like v1.0.0, not '$TAG'." >&2; exit 1 ;;
+          esac
           if [ "$SIGNED" = true ]; then
             file=apk/guide-release.apk
             notes="Guide for Android, signed release build."
@@ -165,12 +172,12 @@ jobs:
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --title "Guide $TAG" --notes "$notes"
+            gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Guide $TAG" --notes "$notes"
           fi
 
   emulator:
     name: Record the app on an emulator
-    if: github.event_name == 'workflow_dispatch' && inputs.emulator
+    if: inputs.emulator
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
