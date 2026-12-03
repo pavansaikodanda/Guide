@@ -211,7 +211,6 @@ object ScheduleWords {
         "in_use" -> res.getString(R.string.phone_sched_skip_in_use)
         "busy" -> res.getString(R.string.phone_sched_skip_busy)
         "offline" -> res.getString(R.string.phone_sched_skip_offline)
-        "no_key" -> res.getString(R.string.phone_sched_skip_no_key)
         "off" -> res.getString(R.string.phone_sched_skip_off)
         "not_running" -> res.getQuantityString(R.plurals.phone_sched_skip_not_running, missed + 1, missed + 1)
         else -> ""

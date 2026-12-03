@@ -1,12 +1,13 @@
 #!/bin/sh
 # Builds Pinky's Go core for the Android app (docs/notes/android-app.md):
 # internal/standalone/libcore as libpinkycore.so for arm64 with the Android
-# NDK, twice: into android/companion/app/build/go/jniLibs for the sideload
-# app and, with -tags play, into build/go/jniLibs-play for the Google Play
-# app. Then builds both debug APKs, which run tasks on the phone itself.
+# NDK, with -tags play, into android/companion/app/build/go/jniLibs: a core
+# that does tasks by fixed steps only and holds no AI model's client
+# (internal/pilot/model_flow.go). Then builds the debug APK, which runs
+# tasks on the phone itself.
 #
 #	scripts/androidcore.sh          # the core, then the debug APK
-#	scripts/androidcore.sh core     # only the cores
+#	scripts/androidcore.sh core     # only the core
 #
 # The core is arm64 only. Android installs an APK with native code only on
 # phones that run one of its ABIs, so the APK also carries a tiny empty
@@ -34,10 +35,7 @@ trap 'rm -f "$src"' EXIT
 echo 'void pinky_no_core(void) {}' >"$src"
 
 # core <folder> [go build tags]: the core and the stand-ins into one
-# folder of jniLibs. Two builds: build/go/jniLibs for the sideload app,
-# which may call the AI model the person chose, and build/go/jniLibs-play
-# for the Google Play app, built with -tags play, which does tasks by
-# fixed steps only and never calls a model (internal/pilot/flow_play.go).
+# folder of jniLibs.
 core() {
 	libs=$1
 	tags=${2:-}
@@ -56,9 +54,8 @@ core() {
 	done
 	ls -l "$libs"/*/*.so
 }
-core android/companion/app/build/go/jniLibs
-core android/companion/app/build/go/jniLibs-play play
+core android/companion/app/build/go/jniLibs play
 
 [ "${1:-}" = core ] && exit 0
-android/companion/gradlew --quiet -p android/companion assembleSideloadDebug assemblePlayDebug
-ls -l android/companion/app/build/outputs/apk/*/debug/*.apk
+android/companion/gradlew --quiet -p android/companion assembleDebug
+ls -l android/companion/app/build/outputs/apk/debug/*.apk

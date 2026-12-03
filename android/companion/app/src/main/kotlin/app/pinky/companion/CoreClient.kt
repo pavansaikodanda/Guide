@@ -37,7 +37,7 @@ object CoreClient {
 
     /**
      * The core said no. code names the reason when the screens know it
-     * (control.go's Code constants: no_device, no_key, no_model, no_task,
+     * (control.go's Code constants: no_device, no_task,
      * busy, computer, gone), else it is empty.
      */
     class Refused(val code: String, message: String) : Exception(message)

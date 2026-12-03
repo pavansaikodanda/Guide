@@ -9,7 +9,6 @@ import android.os.Looper
 import android.os.SystemClock
 import android.text.Editable
 import android.text.InputType
-import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.Log
 import android.util.TypedValue
@@ -20,6 +19,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.Space
 import android.widget.TextView
 import org.json.JSONArray
 import org.json.JSONObject
@@ -30,7 +30,7 @@ import java.io.Closeable
  * person asks Pinky for a task, follows it and stops it, as in desktop
  * Pinky's Ask Pinky (ui/ask.go), and finds the tasks that ended under
  * Activity (PastTasks), and schedules tasks (SchedulesActivity). Approvals and handoffs are answered on the card
- * over other apps (Overlays); the model, its key and a task's limits are
+ * over other apps (Overlays); a task's limits are
  * in SettingsActivity.
  *
  * The agent cannot use this screen: the gateway refuses every action
@@ -44,22 +44,14 @@ class TaskActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var look: Look
     private lateinit var settings: TaskSettings
-    private lateinit var secrets: Secrets
     private var sub: Closeable? = null
 
     private var state: JSONObject? = null // the core's latest; null while it cannot be reached
     private var down = "" // why the core cannot be reached, as logged
     private var notReadySince = 0L // uptime since when Pinky is on but not ready, or 0
     private var serviceOn = false
-    private var hasKey = false
     private var unrestricted = true // Android lets Pinky use the battery without limits (Battery)
     private var starting = false
-    private var checkingUpdate = false
-    private var update: UpdateCheck.Update? = null
-
-    private lateinit var updateCard: View
-    private lateinit var updateTitle: TextView
-    private lateinit var updateNotes: TextView
     private lateinit var noCoreCard: View
     private var hasCore = true
     private lateinit var coreCard: View
@@ -67,8 +59,6 @@ class TaskActivity : Activity() {
     private lateinit var coreDetail: TextView
     private lateinit var setupCard: View
     private lateinit var serviceStep: Look.SetupStep
-    private lateinit var modelStep: Look.SetupStep
-    private lateinit var setupButton: TextView
     private lateinit var batteryCard: View
     private lateinit var batteryBody: TextView
     private lateinit var batteryAllow: TextView
@@ -102,10 +92,6 @@ class TaskActivity : Activity() {
     private lateinit var suggestions: Suggestions
     private lateinit var askBox: View
     private lateinit var input: EditText
-    private lateinit var modelLine: TextView
-    private lateinit var limitLine: TextView
-    private lateinit var todayLine: TextView
-    private var usedToday: String? = null // what the model used today (ModelUsage.today), as last read
     private lateinit var startButton: TextView
     private lateinit var askFooter: TextView
     private lateinit var error: TextView
@@ -123,7 +109,6 @@ class TaskActivity : Activity() {
         super.onCreate(savedInstanceState)
         look = Look(this)
         settings = TaskSettings(this)
-        secrets = Secrets(this)
         hasCore = Core.available(this)
         val col = look.column()
         val header = look.header(getString(R.string.app_name), mark = true)
@@ -140,7 +125,6 @@ class TaskActivity : Activity() {
         header.addView(look.iconButton(R.drawable.ic_settings, getString(R.string.phone_settings)) { openSettings() })
         col.addView(header, look.matchWrap())
         col.addView(noCoreCard(), look.below(12))
-        col.addView(updateCard(), look.below(12))
         col.addView(setupCard(), look.below(12))
         col.addView(coreCard(), look.below(12))
         col.addView(batteryCard(), look.below(12))
@@ -177,13 +161,8 @@ class TaskActivity : Activity() {
     override fun onResume() {
         super.onResume()
         serviceOn = look.serviceOn()
-        // The Play build does tasks by fixed steps: no model, no key.
-        hasKey = BuildConfig.PLAY || settings.keyOptional() || secrets.has(settings.keyName())
         // The person may come back from Android's battery settings.
         unrestricted = Battery.unrestricted(this)
-        // Google Play updates the Play build; it never fetches one itself.
-        update = if (BuildConfig.PLAY) null else UpdateCheck.offered(this)
-        if (!BuildConfig.PLAY && UpdateCheck.due(this)) checkUpdate()
         historyFor = null // Activity is read again.
         render()
     }
@@ -218,8 +197,8 @@ class TaskActivity : Activity() {
         render()
     }
 
-    // The screen: at most one of what Pinky needs first (the service, the
-    // core, a key and a model), then Pinky on a computer while it uses the
+    // The screen: at most one of what Guide needs first (the service, then
+    // the core), then Pinky on a computer while it uses the
     // phone, the task that runs or the one that ended, then the box for a
     // new one.
 
@@ -230,7 +209,7 @@ class TaskActivity : Activity() {
             // A phone the core does not run on: Pinky works there with a
             // computer, and this screen says only that.
             for (v in listOf(
-                updateCard, coreCard, setupCard, batteryCard, computerCard, runCard, steerBox, endCard.view,
+                coreCard, setupCard, batteryCard, computerCard, runCard, steerBox, endCard.view,
                 continueBox, askBox, error, stepsHeading, steps.group, historyHeading, historyGroup,
             )) v.shown(false)
             return
@@ -249,21 +228,12 @@ class TaskActivity : Activity() {
         if (startingCore) main.postDelayed(rerender, CORE_GRACE_MS - (now - notReadySince))
         val agent = st?.optJSONObject("agent")
         val running = agent?.optBoolean("running") == true
-        val setUp = BuildConfig.PLAY || hasKey && settings.model().isNotEmpty()
 
-        val u = update
-        updateCard.shown(u != null)
-        if (u != null) {
-            updateTitle.say(getString(R.string.phone_update_available, u.version))
-            updateNotes.say(u.notes)
-        }
-
-        // Setup, one step at a time: the service, then the model and its
-        // key. The core's own start is not a step: it says so on its card.
-        setupCard.shown(!serviceOn || (!setUp && !running))
+        // Setup is the service alone: Guide does tasks by fixed steps, with
+        // nothing else to set up. The core's own start is not a step: it
+        // says so on its card.
+        setupCard.shown(!serviceOn)
         serviceStep.state(done = serviceOn, now = !serviceOn)
-        modelStep.state(done = setUp, now = serviceOn && !setUp)
-        setupButton.text = getString(if (hasKey) R.string.phone_setup_model else R.string.phone_setup_key)
         coreCard.shown(serviceOn && !ready)
         if (serviceOn && !ready) {
             coreTitle.say(getString(if (startingCore) R.string.phone_core_starting else R.string.phone_core_failed))
@@ -273,7 +243,7 @@ class TaskActivity : Activity() {
         // until the person allows it or puts it off. Whether a vendor's
         // autostart is on cannot be read, so that card stays until put off.
         batteryCard.shown(
-            ready && setUp && !running && !settings.batteryPutOff && (!unrestricted || Battery.hasAutostart()),
+            ready && !running && !settings.batteryPutOff && (!unrestricted || Battery.hasAutostart()),
         )
         batteryBody.shown(!unrestricted)
         batteryAllow.shown(!unrestricted)
@@ -319,7 +289,7 @@ class TaskActivity : Activity() {
 
         // Once it ended, it may go on: with the messages it did not read,
         // and a new one.
-        val continuable = ready && setUp && Steering.continuable(agent)
+        val continuable = ready && Steering.continuable(agent)
         continueBox.shown(continuable)
         if (continuable) {
             continueUnread.shown(pending.isNotEmpty())
@@ -330,14 +300,8 @@ class TaskActivity : Activity() {
         }
         updateContinue()
 
-        askBox.shown(ready && setUp && !running)
-        askFooter.shown(ready && setUp && !running && agent == null)
-        modelLine.say(settings.modelLabel())
-        todayLine.say(usedToday)
-        todayLine.shown(usedToday != null)
-        limitLine.say(
-            getString(R.string.phone_task_limit, Words.limit(resources, settings.priced(), settings.maxCost, settings.tokenLimit)),
-        )
+        askBox.shown(ready && !running)
+        askFooter.shown(ready && !running && agent == null)
         updateStart()
         val task = st?.optJSONObject("task")
         val taskSteps = task?.optJSONArray("steps") ?: JSONArray()
@@ -373,20 +337,10 @@ class TaskActivity : Activity() {
         starting = true
         error.say("")
         updateStart()
-        val id = settings.service
-        val name = settings.keyName(id)
-        val optional = settings.keyOptional(id)
         CoreClient.background {
             val why = try {
-                val key = secrets.load(name)
-                when {
-                    key != null || optional && !secrets.has(name) -> {
-                        CoreClient.call(settings.startRequest(task, key.orEmpty(), id))
-                        null
-                    }
-                    secrets.has(name) -> getString(R.string.phone_err_key_lost)
-                    else -> getString(R.string.phone_no_key)
-                }
+                CoreClient.call(settings.startRequest(task))
+                null
             } catch (e: CoreClient.Refused) {
                 startError(e)
             } catch (e: Exception) {
@@ -434,8 +388,6 @@ class TaskActivity : Activity() {
 
     private fun startError(e: CoreClient.Refused): String = when (e.code) {
         "no_device" -> getString(R.string.phone_err_no_device)
-        "no_key" -> getString(R.string.phone_no_key)
-        "no_model" -> getString(R.string.phone_err_no_model)
         "busy" -> getString(R.string.phone_err_busy)
         "computer" -> getString(R.string.phone_err_computer)
         "no_task" -> "" // Start waits for a task; nothing to say.
@@ -541,26 +493,10 @@ class TaskActivity : Activity() {
         continuing = true
         continueError.say("")
         updateContinue()
-        // The key of the service the task runs on, which Settings may have
-        // changed since: the name it is saved under, or, from a core of
-        // before, the API's, the name keys had then. A local server needs
-        // none.
-        val agent = state?.optJSONObject("agent")
-        val keyName = agent?.optString("key_name").orEmpty()
-            .ifEmpty { agent?.optString("provider").orEmpty() }
-            .ifEmpty { settings.keyName() }
-        val optional = agent?.optBoolean("key_optional") == true
         CoreClient.background {
             val why = try {
-                val key = secrets.load(keyName)
-                when {
-                    key != null || optional && !secrets.has(keyName) -> {
-                        CoreClient.call(CoreClient.cmd("continue", "text" to text, "key" to key.orEmpty()))
-                        null
-                    }
-                    secrets.has(keyName) -> getString(R.string.phone_err_key_lost)
-                    else -> getString(R.string.phone_no_key)
-                }
+                CoreClient.call(CoreClient.cmd("continue", "text" to text))
+                null
             } catch (e: CoreClient.Refused) {
                 continueRefused(e)
             } catch (e: Exception) {
@@ -586,7 +522,7 @@ class TaskActivity : Activity() {
 
     private fun continueRefused(e: CoreClient.Refused): String = when (e.code) {
         // As Start says them.
-        "no_device", "no_key", "no_model", "busy", "computer" -> startError(e)
+        "no_device", "busy", "computer" -> startError(e)
         "empty" -> "" // Continue waits for a message; nothing to say.
         else -> {
             Log.w(TAG, "the core refused to continue [${e.code}]: ${e.message}")
@@ -660,37 +596,6 @@ class TaskActivity : Activity() {
         startActivity(Intent(this, SettingsActivity::class.java))
     }
 
-    // Updates, for builds that do not come with desktop Pinky's.
-
-    private fun checkUpdate() {
-        if (checkingUpdate) return
-        checkingUpdate = true
-        val app = applicationContext
-        CoreClient.background {
-            try {
-                UpdateCheck.check(app)
-            } catch (_: Exception) {
-                // Offline, or no feed: the next visit tries again.
-            }
-            main.post {
-                checkingUpdate = false
-                update = UpdateCheck.offered(app)
-                render()
-            }
-        }
-    }
-
-    private fun putOffUpdate() {
-        update?.let { UpdateCheck.putOff(this, it) }
-        update = null
-        render()
-    }
-
-    private fun downloadUpdate() {
-        val u = update ?: return
-        UpdateInstall.startFrom(this, u)
-    }
-
     // Activity: the latest tasks that ended, without the one the screen
     // shows above. It is read again when the screen comes back and when
     // that task changes (one ended, or was dismissed), and hidden while a
@@ -709,18 +614,6 @@ class TaskActivity : Activity() {
         historyFor = shown
         val n = ++historyReads
         CoreClient.background {
-            // What the model used today changes as tasks end, as the list does.
-            val today = try {
-                ModelUsage.today(resources, ModelUsage.read())
-            } catch (_: Exception) {
-                usedToday
-            }
-            main.post {
-                if (!isDestroyed && today != usedToday) {
-                    usedToday = today
-                    render()
-                }
-            }
             // A read that fails keeps the list as it was, until the next.
             val page = try {
                 PastTasks.page(this, 0, RECENT + 1)
@@ -749,27 +642,6 @@ class TaskActivity : Activity() {
 
     // The cards.
 
-    private fun updateCard(): View {
-        updateTitle = look.text("", Look.BODY, look.ink, 600)
-        updateNotes = look.text("", Look.SMALL, look.ink2).apply {
-            maxLines = 4
-            ellipsize = TextUtils.TruncateAt.END
-            setPadding(0, look.dp(4), 0, 0)
-        }
-        val c = look.card(look.accentTint)
-        c.addView(updateTitle)
-        c.addView(updateNotes)
-        c.addView(
-            look.buttons(
-                look.button(getString(R.string.phone_update_later), Look.Kind.PLAIN) { putOffUpdate() },
-                look.button(getString(R.string.phone_update_download), Look.Kind.PRIMARY) { downloadUpdate() },
-            ),
-            look.matchWrap(),
-        )
-        updateCard = c
-        return c
-    }
-
     private fun noCoreCard(): View {
         val c = look.card()
         c.addView(look.text(getString(R.string.phone_no_core_title), Look.HEADLINE, look.ink, 600))
@@ -778,7 +650,7 @@ class TaskActivity : Activity() {
         return c
     }
 
-    // Setting Pinky up: the service, then the model and its key.
+    // Setting Guide up: turning on its Accessibility service.
     private fun setupCard(): View {
         val c = look.card()
         c.addView(look.text(getString(R.string.phone_setup_title), Look.HEADLINE, look.ink, 600))
@@ -808,11 +680,6 @@ class TaskActivity : Activity() {
         }
         c.addView(serviceStep.view, look.matchWrap())
 
-        modelStep = look.SetupStep(2, getString(R.string.phone_setup_model_step))
-        modelStep.body.addView(look.text(getString(R.string.phone_setup_model_body), Look.SMALL, look.ink2), look.matchWrap())
-        setupButton = look.button("", Look.Kind.PRIMARY) { openSettings() }
-        modelStep.body.addView(look.buttons(setupButton).apply { gravity = Gravity.START }, look.matchWrap())
-        c.addView(modelStep.view, look.matchWrap())
         setupCard = c
         return c
     }
@@ -836,7 +703,7 @@ class TaskActivity : Activity() {
         }
         c.addView(batteryBody, look.matchWrap())
         val buttons = mutableListOf<View>(
-            look.button(getString(R.string.phone_update_later), Look.Kind.PLAIN) {
+            look.button(getString(R.string.phone_later), Look.Kind.PLAIN) {
                 settings.batteryPutOff = true
                 render()
             },
@@ -1021,21 +888,12 @@ class TaskActivity : Activity() {
                 true
             }
         }
-        modelLine = look.text("", Look.SMALL, look.ink2, 500)
-        limitLine = look.text("", Look.SMALL, look.ink3)
-        todayLine = look.text("", Look.SMALL, look.ink3)
-        val texts = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(modelLine)
-            addView(limitLine)
-            addView(todayLine)
-        }
         startButton = look.button(getString(R.string.phone_start), Look.Kind.PRIMARY) { startTask() }
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(look.dp(4), look.dp(10), 0, 0)
-            addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(Space(this@TaskActivity), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             // Voice input: Android's own speech recognizer.
             if (QuickAccess.voiceAvailable(this@TaskActivity)) {
                 addView(look.iconButton(R.drawable.ic_mic, getString(R.string.phone_voice)) { listen() })

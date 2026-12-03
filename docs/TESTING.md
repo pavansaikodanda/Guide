@@ -169,9 +169,9 @@ and a mic and Stop on every card.
   coming back after the voice window (Guide waits 0.7 s); Stop in the middle
   of a tap; and Resume picking up from a hand-picked cart.
 
-### 10. The play version: steps instead of an AI model
+### 10. Steps instead of an AI model, with no API key
 
-The play build reads the request by rules and follows the written steps in
+Guide reads the request by rules and follows the written steps in
 [internal/flow/flows](../internal/flow/flows) ([FLOWS.md](FLOWS.md)).
 
 - **Compare, book and read back.** "Book an auto to Ameerpet" opens each
@@ -191,7 +191,13 @@ The play build reads the request by rules and follows the written steps in
   in the cart and stops. Paying is the person's.
 - **Requests.** Telugu script, Telugu in English letters and English, saved
   places from notes ("intiki" means the Home note), and "hello" is not a
-  ride.
+  ride. "నాకు సాయి సూర్య రెసిడెన్సీకి క్యాబ్ బుక్ చేయి" is a cab to Sai Surya
+  Residency, with no pick-up given.
+- **No key anywhere.** Fresh install, no setup but Accessibility: Start runs
+  the task straight away. Home and Settings show no model, cost, key or
+  update rows. Automated: `nokey_test.go` scans the app's code, screens,
+  strings and manifest, and the list of Go files the phone's core is built
+  from.
 - Automated: these run against a fake phone in `internal/flow` and
   `internal/pilot` (flow_test.go, flowmodel_test.go), in both builds: pass.
 - Phone only, not run yet: every app's real screens. No flow is checked on

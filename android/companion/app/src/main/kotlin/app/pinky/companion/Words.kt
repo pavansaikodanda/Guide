@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.Resources
 import android.text.format.DateFormat
 import org.json.JSONObject
-import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -30,38 +29,19 @@ object Words {
         }
     }
 
-    fun dollars(res: Resources, v: Double): String =
-        res.getString(R.string.phone_dollars, String.format(Locale.ROOT, "%.2f", v))
-
     fun steps(res: Resources, n: Int): String = res.getQuantityString(R.plurals.phone_steps, n, n)
 
     fun minutes(res: Resources, n: Int): String = res.getQuantityString(R.plurals.phone_minutes, n, n)
 
-    fun tokens(res: Resources, n: Long): String = res.getQuantityString(R.plurals.phone_tokens, count(n), number(n))
-
-    /** A task's cost limit: in dollars for a model whose prices Pinky knows, else in tokens. */
-    fun limit(res: Resources, priced: Boolean, maxCost: Double, tokenLimit: Long): String =
-        if (priced) dollars(res, maxCost) else tokens(res, tokenLimit)
-
-    /** What a task used: its steps, its cost (or tokens, for a model without prices) and its time. */
-    fun usage(res: Resources, agent: JSONObject): String {
-        val parts = mutableListOf(steps(res, agent.optInt("steps")))
-        val used = agent.optLong("tokens")
-        if (agent.optBoolean("priced")) {
-            parts += dollars(res, agent.optDouble("cost", 0.0))
-        } else if (used > 0) {
-            parts += tokens(res, used)
-        }
-        parts += elapsed(res, agent.optLong("seconds"))
-        return parts.joinToString(" · ")
-    }
+    /** What a task used: its steps and its time. */
+    fun usage(res: Resources, agent: JSONObject): String =
+        steps(res, agent.optInt("steps")) + " · " + elapsed(res, agent.optLong("seconds"))
 
     /** How a task ended: a title, and why, which may be empty. */
     fun end(res: Resources, agent: JSONObject): Pair<String, String> {
         val summary = agent.optString("summary")
         val stopped = res.getString(R.string.phone_end_stopped)
         val failed = res.getString(R.string.phone_end_failed)
-        val notStarted = res.getString(R.string.phone_end_not_started)
         return when (agent.optString("end")) {
             "done" -> res.getString(R.string.phone_end_done) to summary
             "stopped" -> stopped to ""
@@ -73,15 +53,7 @@ object Words {
                 val n = agent.optInt("max_minutes")
                 stopped to res.getQuantityString(R.plurals.phone_limit_minutes, n, n)
             }
-            "cost" -> stopped to if (agent.optBoolean("priced")) {
-                res.getString(R.string.phone_limit_cost, dollars(res, agent.optDouble("max_cost", 0.0)))
-            } else {
-                val n = agent.optLong("token_limit")
-                res.getQuantityString(R.plurals.phone_limit_tokens, count(n), number(n))
-            }
             "refused" -> failed to res.getString(R.string.phone_refused)
-            "no_key" -> notStarted to res.getString(R.string.phone_no_key)
-            "bad_key" -> notStarted to res.getString(R.string.phone_bad_key)
             else -> failed to summary
         }
     }
@@ -298,9 +270,4 @@ object Words {
     )
 
     private fun two(n: Long) = String.format(Locale.ROOT, "%02d", n)
-
-    private fun number(n: Long): String = NumberFormat.getIntegerInstance().format(n)
-
-    // A plural's quantity: Android's are Ints.
-    private fun count(n: Long): Int = n.coerceIn(0, Int.MAX_VALUE.toLong()).toInt()
 }

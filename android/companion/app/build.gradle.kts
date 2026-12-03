@@ -95,41 +95,22 @@ android {
         // whole phone, so each build that can sit beside another has its own.
     }
 
-    // Two builds of the same app (docs/PLAY_COMPLIANCE.md):
-    //  - sideload: the APK people install by hand. Tasks run with the AI
-    //    model the person chooses, and the app updates itself.
-    //  - play: for Google Play. Tasks run by fixed steps (internal/flow), no
-    //    AI model and no key; no self-updates; the accessibility disclosure
-    //    (ConsentActivity) before the service can be turned on. Its own
-    //    application id, so the two can sit side by side.
-    flavorDimensions += "store"
-    productFlavors {
-        create("sideload") {
-            dimension = "store"
-            buildConfigField("boolean", "PLAY", "false")
-        }
-        create("play") {
-            dimension = "store"
-            applicationIdSuffix = ".play"
-            buildConfigField("boolean", "PLAY", "true")
-        }
-    }
+    // One build: tasks run by fixed steps (internal/flow), with no AI model
+    // and nothing to sign in to; no self-updates; the accessibility disclosure
+    // (ConsentActivity) before the service can be turned on
+    // (docs/PLAY_COMPLIANCE.md).
 
-    // Pinky's Go core (libpinkycore.so, internal/standalone/libcore), which
-    // runs tasks on the phone itself: scripts/androidcore.sh builds it into
-    // build/go/jniLibs, for arm64, with a tiny stand-in for armeabi-v7a and
+    // Guide's Go core (libpinkycore.so, internal/standalone/libcore), which
+    // runs tasks on the phone itself: scripts/androidcore.sh builds it, with
+    // -tags play so that it holds no AI model's client
+    // (internal/pilot/model_flow.go), into build/go/jniLibs, for arm64, with a tiny stand-in for armeabi-v7a and
     // x86_64 so that one APK installs on every phone. Both build types carry
     // it when it was built; a release always does (scripts/dist.sh checks),
     // and runs tasks on the phone only once on_phone_ui is on there
     // (docs/notes/android-app.md).
     sourceSets {
-        // The play build's core is built with -tags play: it never calls a
-        // model (internal/pilot/flow_play.go).
-        getByName("sideload") {
+        getByName("main") {
             jniLibs.srcDirs("build/go/jniLibs")
-        }
-        getByName("play") {
-            jniLibs.srcDirs("build/go/jniLibs-play")
         }
     }
 
@@ -184,7 +165,7 @@ tasks.configureEach {
                 throw GradleException(
                     "android/companion: a release build is signed with Pinky's release key; set " +
                         "PINKY_COMPANION_KEYSTORE and PINKY_COMPANION_KEYSTORE_PASSWORD (the release workflow does). " +
-                        "Builds from the source are debug builds: ./gradlew assembleSideloadDebug (make companion).",
+                        "Builds from the source are debug builds: ./gradlew assembleDebug (make companion).",
                 )
             }
             if (!File(keystore.get()).isFile) {
@@ -234,11 +215,10 @@ androidComponents {
             outputDir.set(layout.buildDirectory.dir("generated/pinky/${variant.name}/assets"))
         }
         variant.sources.assets?.addGeneratedSourceDirectory(asset, CompanionVersionAsset::outputDir)
-        // pinky_companion and pinky_core for the sideload release, which
-        // Guide on a computer knows (internal/driver/android/companion);
-        // _dev after a debug build's, _play before it for the Play build's.
-        val suffix = (if (variant.flavorName == "play") "_play" else "") +
-            (if (variant.buildType == "debug") "_dev" else "")
+        // pinky_companion and pinky_core for the release, which Guide on a
+        // computer knows (internal/driver/android/companion); _dev after a
+        // debug build's.
+        val suffix = if (variant.buildType == "debug") "_dev" else ""
         variant.buildConfigFields?.put(
             "SOCKET_NAME",
             com.android.build.api.variant.BuildConfigField("String", "\"pinky_companion$suffix\"", "the service's socket"),

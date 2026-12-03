@@ -27,11 +27,11 @@
     <string name="notification_channel">Test notifications</string>
     <string name="notification_denied">Notifications are not allowed for this app.</string>
 
-    <!-- The Play build's accessibility disclosure (ConsentActivity). -->
+    <!-- The accessibility disclosure (ConsentActivity). -->
     <string name="consent_title">Before Guide can help</string>
     <string name="consent_what">Guide uses Android\'s Accessibility service to read what is on the screen of the apps you ask it to use, such as Rapido, Uber, Ola and Blinkit, and to tap and type in them for you.</string>
     <string name="consent_why">It does this only to do the task you ask for: compare ride fares, book the ride you pick, read back the OTP and the driver\'s details, or put the item you pick in the cart.</string>
-    <string name="consent_data">What it reads stays on this phone. This version of Guide uses no AI service and sends nothing to us or anyone else. It is not used for ads.</string>
+    <string name="consent_data">What it reads stays on this phone. Guide uses no AI service and sends nothing to us or anyone else. It is not used for ads.</string>
     <string name="consent_money">Guide never pays, never opens banking apps and asks you before every booking.</string>
     <string name="consent_off">You can stop a task at any time, and turn the service off in Android\'s settings whenever you like.</string>
     <string name="consent_accept">I agree, turn it on</string>

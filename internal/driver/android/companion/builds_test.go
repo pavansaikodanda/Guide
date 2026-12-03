@@ -8,10 +8,10 @@ import (
 )
 
 // TestEveryGradleBuildIsKnown reads the app's Gradle file and checks that
-// every application id it builds, each flavor with each build type, is one
-// the core starts for, with the socket the app's BuildConfig gives it. The
-// Play debug build (app.pinky.companion.play.dev) once had no entry here:
-// the core refused it ("not Guide's app") and the app said only that Guide
+// every application id it builds, one for each build type, is one the core
+// starts for, with the socket the app's BuildConfig gives it. A build the
+// core didn't know (the old Play debug build, app.pinky.companion.play.dev)
+// was refused ("not Guide's app"), and the app said only that Guide
 // couldn't start.
 func TestEveryGradleBuildIsKnown(t *testing.T) {
 	b, err := os.ReadFile("../../../../android/companion/app/build.gradle.kts")
@@ -23,61 +23,52 @@ func TestEveryGradleBuildIsKnown(t *testing.T) {
 	if base == nil {
 		t.Fatal("no applicationId in build.gradle.kts")
 	}
-	flavors := section(t, gradle, "productFlavors {", "\n    }\n")
+	if strings.Contains(gradle, "productFlavors") {
+		t.Fatal("build.gradle.kts has flavors again: add their ids to Builds and update this test")
+	}
 	types := section(t, gradle, "buildTypes {", "\n    }\n")
 	suffix := regexp.MustCompile(`applicationIdSuffix = "([^"]*)"`)
-	blocks := func(text string, open *regexp.Regexp) map[string]string {
-		out := map[string]string{}
-		locs := open.FindAllStringSubmatchIndex(text, -1)
-		for i, l := range locs {
-			end := len(text)
-			if i+1 < len(locs) {
-				end = locs[i+1][0]
-			}
-			s := ""
-			if m := suffix.FindStringSubmatch(text[l[1]:end]); m != nil {
-				s = m[1]
-			}
-			out[text[l[2]:l[3]]] = s
+	open := regexp.MustCompile(`\n        (\w+) \{`)
+	bt := map[string]string{}
+	locs := open.FindAllStringSubmatchIndex(types, -1)
+	for i, l := range locs {
+		end := len(types)
+		if i+1 < len(locs) {
+			end = locs[i+1][0]
 		}
-		return out
+		s := ""
+		if m := suffix.FindStringSubmatch(types[l[1]:end]); m != nil {
+			s = m[1]
+		}
+		bt[types[l[2]:l[3]]] = s
 	}
-	fl := blocks(flavors, regexp.MustCompile(`create\("(\w+)"\) \{`))
-	bt := blocks(types, regexp.MustCompile(`\n        (\w+) \{`))
-	if len(fl) < 2 || bt["debug"] == "" || len(bt) < 2 {
-		t.Fatalf("could not read the flavors %v and build types %v", fl, bt)
+	if bt["debug"] == "" || len(bt) < 2 {
+		t.Fatalf("could not read the build types %v", bt)
 	}
-	if !strings.Contains(gradle, `if (variant.flavorName == "play") "_play" else ""`) ||
+	if !strings.Contains(gradle, `if (variant.buildType == "debug") "_dev" else ""`) ||
 		!strings.Contains(gradle, `pinky_companion$suffix`) {
 		t.Fatal("build.gradle.kts names the sockets another way: update this test and Builds")
 	}
-	n := 0
-	for flavor, fs := range fl {
-		for typ, ts := range bt {
-			pkg := base[1] + fs + ts
-			app, ok := AppFor(pkg)
-			if !ok {
-				t.Errorf("%s %s builds %s, which the core refuses: add it to Builds", flavor, typ, pkg)
-				continue
-			}
-			want := "pinky_companion"
-			if flavor == "play" {
-				want += "_play"
-			}
-			if typ == "debug" {
-				want += "_dev"
-			}
-			if app.Socket != want {
-				t.Errorf("%s: socket %s, the app's BuildConfig says %s", pkg, app.Socket, want)
-			}
-			if !Own(pkg) {
-				t.Errorf("Own(%s) = false", pkg)
-			}
-			n++
+	for typ, ts := range bt {
+		pkg := base[1] + ts
+		app, ok := AppFor(pkg)
+		if !ok {
+			t.Errorf("%s builds %s, which the core refuses: add it to Builds", typ, pkg)
+			continue
+		}
+		want := "pinky_companion"
+		if typ == "debug" {
+			want += "_dev"
+		}
+		if app.Socket != want {
+			t.Errorf("%s: socket %s, the app's BuildConfig says %s", pkg, app.Socket, want)
+		}
+		if !Own(pkg) {
+			t.Errorf("Own(%s) = false", pkg)
 		}
 	}
-	if n != len(Builds) {
-		t.Errorf("Gradle makes %d builds, Builds has %d", n, len(Builds))
+	if len(bt) != len(Builds) {
+		t.Errorf("Gradle makes %d builds, Builds has %d", len(bt), len(Builds))
 	}
 }
 

@@ -94,9 +94,9 @@ class PinkyAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        if (BuildConfig.PLAY && !Consent.accepted(this)) {
-            // Turned on in Android's settings without the disclosure: the
-            // Play build reads nothing until the person has agreed to it
+        if (!Consent.accepted(this)) {
+            // Turned on in Android's settings without the disclosure: Guide
+            // reads nothing until the person has agreed to it
             // (ConsentActivity), so it turns itself off and shows it.
             startActivity(Intent(this, ConsentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             disableSelf()

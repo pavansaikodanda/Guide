@@ -1,6 +1,5 @@
 package app.pinky.companion
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -31,16 +30,12 @@ object Battery {
     }
 
     /**
-     * Asks Android to lift Pinky's battery limits: its own dialog, which
-     * needs REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (debug builds only for
-     * now). Without the dialog, the list of apps' battery optimization, and
-     * then App info, where the person changes it themselves.
+     * Helps the person lift Guide's battery limits: the list of apps'
+     * battery optimization, else App info, where they change it themselves.
+     * Guide doesn't ask for Android's one-tap dialog, whose permission
+     * (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) Google Play limits.
      */
-    @SuppressLint("BatteryLife") // Pinky is not in Google Play, and it must run while the person is elsewhere.
     fun askUnrestricted(activity: Activity) {
-        val pkg = Uri.fromParts("package", activity.packageName, null)
-        // The Play build lacks the permission the dialog needs (Play's policy).
-        if (!BuildConfig.PLAY && start(activity, Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))) return
         if (start(activity, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) return
         openAppInfo(activity)
     }

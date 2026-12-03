@@ -546,11 +546,11 @@ class Look(private val activity: Activity) {
 
     /**
      * Android's accessibility settings, where the person turns Guide's
-     * service on. The Play build first shows what the service reads and
-     * does (ConsentActivity), and opens the settings only once they agree.
+     * service on. Guide first shows what the service reads and does
+     * (ConsentActivity), and opens the settings only once they agree.
      */
     fun openAccessibility() {
-        if (BuildConfig.PLAY && !Consent.accepted(activity)) {
+        if (!Consent.accepted(activity)) {
             open(Intent(activity, ConsentActivity::class.java))
             return
         }

@@ -37,7 +37,7 @@ var (
 		"now", "immediately", "quick", "by", "on", "in", "via", "using", "with", "go", "going", "take", "order", "buy",
 		"cheyyi", "cheyyandi", "chey", "cheyi", "cheyandi", "చెయ్యి", "చేయి", "చేయండి", "చెయ్యండి", "బుక్", "బుక్‌",
 		"kavali", "kaavali", "kaavaali", "కావాలి", "vellali", "vellaali", "veltanu", "వెళ్ళాలి", "వెళ్లాలి", "వెళ్తాను",
-		"lo", "లో", "naaku", "naku", "నాకు", "oka", "ఒక", "okati", "ఒకటి", "teppinchu", "teppinchandi", "తెప్పించు",
+		"lo", "లో", "naaku", "naku", "నాకు", "maaku", "maku", "మాకు", "maa", "మా", "naa", "నా", "oka", "ఒక", "okati", "ఒకటి", "teppinchu", "teppinchandi", "తెప్పించు",
 		"తెప్పించండి", "konu", "konandi", "కొను", "కొనండి", "pampu", "పంపు", "ippudu", "ఇప్పుడు", "vehicle", "ride",
 	}
 	teluguMarkers = []string{"cheyyi", "cheyyandi", "kavali", "kaavali", "nunchi", "nundi", "vellali", "teppinchu", "konu",
@@ -159,9 +159,10 @@ func tokens(text string) []token {
 }
 
 // splitPost cuts కి, కు or నుంచి off the end of a Telugu word. A saved
-// place's word that ends so stays whole (ఇంటికి is home).
+// place's word that ends so stays whole (ఇంటికి is home), and so does a
+// word that says nothing of places: నాకు is "for me", not a drop at నా.
 func splitPost(w string) (string, string) {
-	if !HasTelugu(w) || savedKind(w) != "" {
+	if !HasTelugu(w) || savedKind(w) != "" || isAny(token{w, Norm(w)}, filler) {
 		return w, ""
 	}
 	for _, p := range []string{"నుంచి", "నుండి", "కి", "కు", "కీ"} {

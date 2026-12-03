@@ -1,7 +1,6 @@
 package pilot
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -35,82 +34,6 @@ func usesResponses(cfg Config) bool {
 		return false
 	}
 	return strings.HasPrefix(strings.ToLower(cfg.Model), "gpt-6")
-}
-
-// newOpenAIModel starts a conversation with an OpenAI-compatible service:
-// on the Responses API for the models usesResponses names and for a
-// service and model apis remembers, else on Chat Completions, which moves
-// to Responses as the comment above says.
-func newOpenAIModel(cfg Config, key string, hc *http.Client, system string, tools []tool, apis *APIs) model {
-	if usesResponses(cfg) || apis.responses(cfg) {
-		return newResponses(cfg, key, hc, system, tools)
-	}
-	return &chatFirst{m: newOpenAI(cfg, key, hc, system, tools), chat: true,
-		cfg: cfg, key: key, hc: hc, system: system, tools: tools, apis: apis}
-}
-
-// chatFirst is a conversation on Chat Completions that moves to the
-// Responses API when Chat Completions refuses the model's tools and
-// points there, before any turn was answered.
-type chatFirst struct {
-	m    model
-	chat bool // m is Chat Completions and has answered no turn yet
-	cfg  Config
-	key  string
-	hc   *http.Client
-	// system and tools start the Responses conversation.
-	system string
-	tools  []tool
-	apis   *APIs
-	// texts and images are the person's turn the model has not answered,
-	// which Responses gets whole.
-	texts  []string
-	images []image
-}
-
-func (c *chatFirst) setKey(key string) {
-	c.key = key
-	c.m.setKey(key)
-}
-
-func (c *chatFirst) attach(images []image) {
-	if a, ok := c.m.(attacher); ok {
-		a.attach(images)
-	}
-	if c.chat {
-		c.images = append(c.images, images...)
-	}
-}
-
-func (c *chatFirst) send(ctx context.Context, results []result, text string) (*turn, error) {
-	if !c.chat {
-		return c.m.send(ctx, results, text)
-	}
-	if text != "" {
-		c.texts = append(c.texts, text)
-	}
-	t, err := c.m.send(ctx, results, text)
-	if err == nil {
-		c.chat, c.texts, c.images = false, nil, nil
-		return t, nil
-	}
-	if !needsResponses(err) || len(results) > 0 {
-		return nil, err
-	}
-	r := newResponses(c.cfg, c.key, c.hc, c.system, c.tools)
-	r.attach(c.images)
-	t, rerr := r.send(ctx, nil, strings.Join(c.texts, "\n\n"))
-	switch {
-	case rerr == nil:
-		c.m, c.chat, c.texts, c.images = r, false, nil, nil
-		c.apis.setResponses(c.cfg)
-		return t, nil
-	case noEndpoint(rerr):
-		// No Responses API at this address: what Chat Completions said
-		// is what the person can act on.
-		return nil, err
-	}
-	return nil, rerr
 }
 
 // needsResponses reports whether Chat Completions refused a request

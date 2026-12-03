@@ -8,7 +8,7 @@ import android.provider.Settings
 import java.io.File
 
 /**
- * The Play build's prominent disclosure (Google Play's policy on the
+ * Guide's prominent disclosure (Google Play's policy on the
  * Accessibility API): before Android's accessibility settings open, it
  * says in plain words what Guide's service reads, what it does with it and
  * that nothing leaves the phone, and asks the person to agree. Only "I

@@ -1,19 +1,18 @@
 name: Android
 run-name: Android app ${{ github.ref_name }}
 
-# Builds Guide's Android app in its two builds: sideload (tasks with the AI
-# model the person chooses) and play (for Google Play: tasks by fixed
-# steps, no AI model, docs/PLAY_COMPLIANCE.md). For each: the Go core
+# Builds Guide's Android app: one build, which does every task by fixed
+# steps (internal/flow), with no AI model and no API key. The Go core
 # (libpinkycore.so, with the runner's Android NDK, scripts/androidcore.sh)
 # and the debug APK, after the Go tests of the ride-booking rules and the
-# step flows, and the app's JVM unit tests. The APKs are kept as this run's
-# artifact.
+# step flows (and the check that nothing in the app asks for a key), and
+# the app's JVM unit tests. The APKs are kept as this run's artifact.
 #
 # With the secrets COMPANION_KEYSTORE (the release keystore, PKCS12,
 # base64) and COMPANION_KEYSTORE_PASSWORD, it also builds the signed
-# release APK. A release tag given when it is run (like v1.0.0) attaches the
-# APK to that tag's GitHub release: the signed one when the secrets are set,
-# otherwise the debug one.
+# release APK. A release tag given when it is run (like v1.0.0) attaches
+# guide.apk to that tag's GitHub release: the signed one when the secrets
+# are set, otherwise the debug one.
 #
 # It runs only by hand, never on a push: from the Actions tab, Android, then
 # Run workflow. Tick
@@ -63,10 +62,12 @@ jobs:
         run: |
           go vet ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/... ./internal/flow/... ./internal/driver/android/...
           go test -count=1 ./internal/policy/... ./internal/gateway/... ./internal/pilot/... ./internal/mcp/... ./internal/standalone/... ./internal/flow/...
-          # Every application id Gradle builds is one the core starts for.
-          go test -count=1 -run TestEveryGradleBuildIsKnown ./internal/driver/android/companion/
-          # The Play build's core: it must build, and its flows and step
-          # model must pass with the play tag too.
+          # Every application id Gradle builds is one the core starts for;
+          # nothing in the app asks for, keeps or sends an API key; the
+          # phone's core is built with no AI model's client.
+          go test -count=1 ./internal/driver/android/companion/
+          # The phone's core (-tags play): it must build, and its flows and
+          # step model must pass with the tag too.
           go vet -tags play ./internal/flow/... ./internal/pilot/... ./internal/standalone/...
           go test -count=1 -tags play ./internal/flow/...
           go test -count=1 -tags play -run '^Test(FlowModel|SaidIn|FlowConfig)' ./internal/pilot/...
@@ -107,15 +108,14 @@ jobs:
 
       - name: Test the app (JVM unit tests)
         working-directory: android/companion
-        run: ./gradlew --no-daemon testSideloadDebugUnitTest testPlayDebugUnitTest
+        run: ./gradlew --no-daemon testDebugUnitTest
 
-      - name: Build the cores and the debug APKs
+      - name: Build the core and the debug APK
         run: |
           echo "NDK: ${ANDROID_NDK_HOME:-latest under $ANDROID_HOME/ndk}"
           scripts/androidcore.sh
           mkdir -p "$RUNNER_TEMP/apk"
-          cp android/companion/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk "$RUNNER_TEMP/apk/guide-debug.apk"
-          cp android/companion/app/build/outputs/apk/play/debug/app-play-debug.apk "$RUNNER_TEMP/apk/guide-play-debug.apk"
+          cp android/companion/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/guide-debug.apk"
 
       - name: Build the signed release APK
         id: release
@@ -135,10 +135,10 @@ jobs:
           export PINKY_COMPANION_KEYSTORE="$RUNNER_TEMP/release.p12"
           trap 'rm -f "$PINKY_COMPANION_KEYSTORE"' EXIT
           (umask 077 && printf '%s' "$COMPANION_KEYSTORE" | base64 --decode > "$PINKY_COMPANION_KEYSTORE")
-          (cd android/companion && ./gradlew --no-daemon --quiet assembleSideloadRelease bundlePlayRelease)
-          cp android/companion/app/build/outputs/apk/sideload/release/app-sideload-release.apk "$RUNNER_TEMP/apk/guide-release.apk"
+          (cd android/companion && ./gradlew --no-daemon --quiet assembleRelease bundleRelease)
+          cp android/companion/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apk/guide-release.apk"
           # Google Play takes an app bundle (.aab), not an APK.
-          cp android/companion/app/build/outputs/bundle/playRelease/app-play-release.aab "$RUNNER_TEMP/apk/guide-play-release.aab"
+          cp android/companion/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/apk/guide-release.aab"
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$bt/apksigner" verify --print-certs "$RUNNER_TEMP/apk/guide-release.apk" | grep -E 'DN|SHA-256' || true
           echo "signed=true" >> "$GITHUB_OUTPUT"
@@ -178,18 +178,16 @@ jobs:
             v[0-9]*) ;;
             *) echo "The release tag must look like v1.0.0, not '$TAG'." >&2; exit 1 ;;
           esac
-          # guide-sideload.apk: the build with the AI model; guide-play.apk:
-          # the Play build, no AI model, tasks by fixed steps. The Play build
-          # is signed only as an app bundle (.aab), so its APK is the debug one.
+          # guide.apk: the one build, tasks by fixed steps, no AI model and
+          # no API key. Signed when the secrets are set, else the debug one.
           mkdir -p out
-          cp apk/guide-play-debug.apk out/guide-play.apk
           if [ "$SIGNED" = true ]; then
-            cp apk/guide-release.apk out/guide-sideload.apk
-            cp apk/guide-play-release.aab out/guide-play-release.aab
-            notes="Guide for Android. guide-sideload.apk: signed, with the AI model. guide-play.apk: debug, no AI model (the Play build). guide-play-release.aab: the signed Play build for Google Play."
+            cp apk/guide-release.apk out/guide.apk
+            cp apk/guide-release.aab out/guide-release.aab
+            notes="Guide for Android. guide.apk: install this one. It books rides and fills carts by fixed steps, with no AI model and no API key. guide-release.aab: the same build for Google Play."
           else
-            cp apk/guide-debug.apk out/guide-sideload.apk
-            notes="Guide for Android, debug builds (no release signing secrets were set). guide-sideload.apk: with the AI model. guide-play.apk: no AI model (the Play build)."
+            cp apk/guide-debug.apk out/guide.apk
+            notes="Guide for Android, debug build (no release signing secrets were set). guide.apk: install this one. It books rides and fills carts by fixed steps, with no AI model and no API key."
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber

@@ -29,7 +29,6 @@ class ScheduleEditActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var look: Look
     private lateinit var settings: TaskSettings
-    private lateinit var secrets: Secrets
     private lateinit var form: LinearLayout
     private lateinit var error: TextView
     private lateinit var nextGroup: LinearLayout
@@ -63,7 +62,6 @@ class ScheduleEditActivity : Activity() {
         super.onCreate(savedInstanceState)
         look = Look(this)
         settings = TaskSettings(this)
-        secrets = Secrets(this)
         id = intent.getStringExtra(EXTRA_ID).orEmpty()
         val col = look.column()
         col.addView(
@@ -425,20 +423,10 @@ class ScheduleEditActivity : Activity() {
         save(then = {
             busy = true
             renderButtons()
-            val service = settings.service
-            val name = settings.keyName(service)
-            val optional = settings.keyOptional(service)
             CoreClient.background {
                 val why = try {
-                    val key = secrets.load(name)
-                    when {
-                        key != null || optional && !secrets.has(name) -> {
-                            CoreClient.call(settings.modelRequest("schedule_run", key.orEmpty(), service).put("id", id).put("zone", Schedules.zone()))
-                            null
-                        }
-                        secrets.has(name) -> getString(R.string.phone_err_key_lost)
-                        else -> getString(R.string.phone_no_key)
-                    }
+                    CoreClient.call(settings.taskRequest("schedule_run").put("id", id).put("zone", Schedules.zone()))
+                    null
                 } catch (e: Exception) {
                     why(e)
                 }
@@ -510,8 +498,6 @@ class ScheduleEditActivity : Activity() {
             "sched_not_found" -> getString(R.string.phone_sched_err_not_found)
             "sched_running", "busy" -> getString(R.string.phone_err_busy)
             "no_device" -> getString(R.string.phone_err_no_device)
-            "no_key" -> getString(R.string.phone_no_key)
-            "no_model" -> getString(R.string.phone_err_no_model)
             "computer" -> getString(R.string.phone_err_computer)
             else -> {
                 Log.w(TAG, "the core refused [${e.code}]: ${e.message}")

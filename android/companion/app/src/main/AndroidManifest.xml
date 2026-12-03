@@ -2,13 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Pinky on the phone itself talks to the AI model the person chose,
-         and fetches its updates from Pinky's releases. -->
+    <!-- Only for adb on this phone itself, over the loopback address
+         (Settings › Background screen). Guide calls no AI service and
+         fetches no updates. -->
     <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- Installing an update from Pinky's releases (UpdateInstall), after
-         Android asks the person. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- How a scheduled task went, and an approval one waits for
          (ScheduleNotices), asked for once the person has a schedule
@@ -24,14 +21,6 @@
          after the phone restarts. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-    <!-- Android's own dialog to lift Pinky's battery limits (Battery), so
-         that a long task on the phone is not stopped in the background.
-         Only Pinky's screens for tasks on the phone (on_phone_ui) ask.
-         Pinky is not in Google Play, whose policy limits this. -->
-    <uses-permission
-        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-        tools:ignore="BatteryLife" />
 
     <!-- Lets the service resolve the display name of launchable apps, and
          Pinky on the phone list and open them. -->
@@ -273,11 +262,13 @@
             </intent-filter>
         </receiver>
 
-        <!-- Hears how an update from Pinky's releases went (UpdateInstall). -->
-        <receiver
-            android:name=".UpdateStatusReceiver"
-            android:enabled="@bool/on_phone_ui"
-            android:exported="false" />
+        <!-- What the accessibility service reads and does, shown before
+             it is turned on (Google Play's prominent disclosure). -->
+        <activity
+            android:name=".ConsentActivity"
+            android:exported="false"
+            android:process=":ui"
+            android:theme="@style/Theme.Pinky.Screen" />
 
         <service
             android:name=".PinkyAccessibilityService"

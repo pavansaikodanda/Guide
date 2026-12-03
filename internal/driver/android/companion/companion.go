@@ -45,17 +45,12 @@ type App struct {
 var (
 	Release = App{Package: "app.pinky.companion", Socket: "pinky_companion", Label: "Guide", OldLabel: "Pinky Companion"}
 	Dev     = App{Package: "app.pinky.companion.dev", Socket: "pinky_companion_dev", Label: "Guide (dev)", OldLabel: "Pinky Companion (dev)"}
-	// The Google Play app (flavor play), which does tasks by fixed steps
-	// and never calls a model; its own ids and sockets, so it installs
-	// beside the others.
-	Play    = App{Package: "app.pinky.companion.play", Socket: "pinky_companion_play", Label: "Guide"}
-	PlayDev = App{Package: "app.pinky.companion.play.dev", Socket: "pinky_companion_play_dev", Label: "Guide (dev)"}
 )
 
 // Builds are every build of the app, by application id: what
-// android/companion/app/build.gradle.kts makes of its flavors and build
-// types. The core on the phone refuses to start in any other.
-var Builds = []App{Release, Dev, Play, PlayDev}
+// android/companion/app/build.gradle.kts makes of its build types. The
+// core on the phone refuses to start in any other.
+var Builds = []App{Release, Dev}
 
 // Own reports whether pkg is one of the app's own builds.
 func Own(pkg string) bool {

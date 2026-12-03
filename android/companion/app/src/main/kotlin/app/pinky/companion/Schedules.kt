@@ -91,12 +91,8 @@ object Schedules {
     fun due(context: Context) {
         val app = context.applicationContext
         val settings = TaskSettings(app)
-        val id = settings.service
-        // No key: the core skips the time and says so (no_key), unless the
-        // service needs none.
-        val key = Secrets(app).load(settings.keyName(id)).orEmpty()
         val now = phoneNow(app)
-        val req = settings.modelRequest("schedule_due", key, id)
+        val req = settings.taskRequest("schedule_due")
             .put("zone", zone())
             .put("locked", now.locked)
             .put("in_use", now.inUse)

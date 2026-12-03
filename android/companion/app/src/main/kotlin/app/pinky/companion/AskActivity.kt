@@ -69,7 +69,6 @@ class AskActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var look: Look
     private lateinit var settings: TaskSettings
-    private lateinit var secrets: Secrets
     private lateinit var mode: Mode
     private var sub: Closeable? = null
 
@@ -95,7 +94,6 @@ class AskActivity : Activity() {
         super.onCreate(savedInstanceState)
         look = Look(this)
         settings = TaskSettings(this)
-        secrets = Secrets(this)
         // Only Pinky itself opens the panel by its own name, with extras;
         // other apps reach it through the share alias, whose intents carry
         // what they share, and Android through the assistant alias.
@@ -257,8 +255,6 @@ class AskActivity : Activity() {
     /** Why a task cannot start from here now, or null when it can. */
     private fun whyNot(): String? {
         if (!Core.available(this) || !look.serviceOn()) return getString(R.string.phone_err_no_device)
-        if (!settings.keyOptional() && !secrets.has(settings.keyName())) return getString(R.string.phone_no_key)
-        if (settings.model().isEmpty()) return getString(R.string.phone_err_no_model)
         val st = state
         if (st == null) {
             // The core may still be starting.
@@ -393,25 +389,11 @@ class AskActivity : Activity() {
         }
         starting = true
         render()
-        val id = settings.service
-        val name = settings.keyName(id)
-        val optional = settings.keyOptional(id)
         val app = applicationContext
         val sharedNow = shared
         val imagesNow = images.toList()
         CoreClient.background {
-            // As TaskActivity: a service that needs no key starts without
-            // one, unless a saved key can no longer be read.
-            val key = secrets.load(name)
-            if (key == null && !(optional && !secrets.has(name))) {
-                main.post {
-                    starting = false
-                    note.say(getString(R.string.phone_err_key_lost))
-                    render()
-                }
-                return@background
-            }
-            val req = settings.startRequest(task, key.orEmpty(), id)
+            val req = settings.startRequest(task)
             if (mode == Mode.SCREEN) req.put("screen", true)
             if (sharedNow.isNotEmpty()) req.put("shared", sharedNow)
             if (imagesNow.isNotEmpty()) {
@@ -466,7 +448,7 @@ class AskActivity : Activity() {
         private const val LEAVE_MS = 400L // after it, for the accessibility service to see the app's window
         private const val MAX_SHARED = 20_000 // pilot.MaxSharedChars
         private const val MAX_IMAGES = 4 // pilot.MaxImages
-        private const val MAX_SIDE = 1568 // Claude's recommended longest side
+        private const val MAX_SIDE = 1568 // a shared picture's longest side
         private const val JPEG_QUALITY = 85
     }
 }

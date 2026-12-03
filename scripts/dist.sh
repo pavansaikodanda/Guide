@@ -153,13 +153,13 @@ companion() {
 		[ -f "$PINKY_COMPANION_KEYSTORE" ] || die "PINKY_COMPANION_KEYSTORE names no file"
 		[ -n "${PINKY_COMPANION_KEYSTORE_PASSWORD:-}" ] || die "PINKY_COMPANION_KEYSTORE_PASSWORD is not set"
 		make companion-release
-		apk=$root/android/companion/app/build/outputs/apk/sideload/release/app-sideload-release.apk
+		apk=$root/android/companion/app/build/outputs/apk/release/app-release.apk
 		pkg=app.pinky.companion
 	else
 		lacking "no release key for the companion (PINKY_COMPANION_KEYSTORE): the apps carry its development build, app.pinky.companion.dev, signed with this machine's key, which must never be published"
 		say "the companion APK (Pinky $version), the development build"
 		make companion
-		apk=$root/android/companion/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk
+		apk=$root/android/companion/app/build/outputs/apk/debug/app-debug.apk
 		pkg=app.pinky.companion.dev
 	fi
 	# The build and version Pinky reads from the APK it carries.

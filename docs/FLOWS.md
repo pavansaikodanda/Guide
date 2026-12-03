@@ -1,10 +1,10 @@
 # Flows: booking without an AI model
 
-Guide's **play** build books rides and shops with no AI model at all. It
+Guide books rides and shops with no AI model and no API key. It
 follows written steps instead: "on this screen, tap that; then on the next
 screen, type the drop". Each app's steps are a JSON file in
-[internal/flow/flows](../internal/flow/flows). The **sideload** build keeps
-the AI model and can use the flows too (provider `flow` in its settings).
+[internal/flow/flows](../internal/flow/flows). The phone's core is built
+with the `play` Go build tag, which leaves every AI model's client out.
 
 This page says how the flows work, how to write or fix one, and how to
 check one on a phone.
@@ -32,7 +32,7 @@ check one on a phone.
    step, taps Resume, and Guide reads the screen again and carries on. The
    screen is also saved for whoever fixes the flow (below). Guide never taps
    something it can't name.
-4. **The decisions stay with the person**, as in the AI build: which ride
+4. **The decisions stay with the person**, as they always were: which ride
    (from the fare card, cheapest first), every booking, booking on more apps
    under a fare cap, a new fare, a cancel with a fee. Paying, adding money
    and banking apps stay refused by the same rules.

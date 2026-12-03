@@ -47,12 +47,31 @@ func HasTelugu(s string) bool {
 	return false
 }
 
+// spelt are words that Latin would write as they sound, but that people,
+// and the ride apps' place search, spell another way: English words of
+// place names (రెసిడెన్సీ is Residency, not Residensee) and common names.
+var spelt = map[string]string{
+	"రెసిడెన్సీ": "Residency", "రెసిడెన్సి": "Residency", "అపార్ట్మెంట్స్": "Apartments", "అపార్ట్మెంట్": "Apartment",
+	"కాలనీ": "Colony", "నగర్": "Nagar", "ఎన్క్లేవ్": "Enclave", "టవర్స్": "Towers", "టవర్": "Tower", "హైట్స్": "Heights",
+	"హోమ్స్": "Homes", "విల్లాస్": "Villas", "సిటీ": "City", "ఫేజ్": "Phase", "రోడ్": "Road", "రోడ్డు": "Road",
+	"స్ట్రీట్": "Street", "హాస్పిటల్": "Hospital", "హాస్పిటల్స్": "Hospitals", "స్టేషన్": "Station",
+	"ఎయిర్పోర్ట్": "Airport", "మాల్": "Mall", "ప్లాజా": "Plaza", "స్కూల్": "School", "కాలేజ్": "College",
+	"కాలేజీ": "College", "టెంపుల్": "Temple", "పార్క్": "Park", "మార్కెట్": "Market", "బస్": "Bus", "స్టాండ్": "Stand",
+	"సాయి": "Sai", "సూర్య": "Surya", "శ్రీ": "Sri", "లక్ష్మి": "Lakshmi", "లక్ష్మీ": "Lakshmi", "వెంకటేశ్వర": "Venkateswara",
+	"కృష్ణ": "Krishna", "రామ": "Rama", "బాలాజీ": "Balaji", "గణేష్": "Ganesh", "శివ": "Siva", "విజయ": "Vijaya",
+}
+
 // Latin writes Telugu text in English letters; other text stays as it is.
 // A word spelt with the names of English letters, as people write
-// acronyms (కేపీహెచ్‌బీ), comes out as the acronym (KPHB).
+// acronyms (కేపీహెచ్‌బీ), comes out as the acronym (KPHB), and a word of
+// spelt as people spell it.
 func Latin(s string) string {
 	var out []string
 	for _, w := range strings.Fields(s) {
+		if sp, ok := spelt[strings.NewReplacer(string(zwnj), "", string(zwj), "").Replace(w)]; ok {
+			out = append(out, sp)
+			continue
+		}
 		if a, ok := acronym(w); ok {
 			out = append(out, a)
 			continue

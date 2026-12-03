@@ -268,9 +268,9 @@ func host(base string) string {
 //go:generate go run ./genservices
 
 // ServicesFiles are the files, from the repository's root, that hold
-// ServicesJSON for the phone apps.
+// ServicesJSON for the phone apps. Guide's Android app has none: it does
+// tasks by fixed steps and lists no AI service.
 var ServicesFiles = []string{
-	"android/companion/app/src/main/assets/model_services.json",
 	"ios/app/App/ModelServices.json",
 }
 
