@@ -38,9 +38,11 @@ the app starting on an emulator (**guide-emulator-recording**). The emulator is
 x86_64, so the app runs there without its arm64 core.
 
 Fill in **Attach the APK to this GitHub release tag** (like `v1.0.0`) to also
-attach the APK to that release, creating the tag on the commit you built when it
-does not exist yet: the signed APK when signing is set up, otherwise the debug
-one. Leave it empty for no release.
+attach the APKs to that release, creating the tag on the commit you built when it
+does not exist yet: `guide-sideload.apk` (with the AI model; signed when signing
+is set up, otherwise debug) and `guide-play.apk` (the Play build, no AI model;
+debug), plus `guide-play-release.aab` when signing is set up. Leave it empty for
+no release.
 
 To sign release builds, add these repository secrets (Settings › Secrets and
 variables › Actions). Never commit the keystore.

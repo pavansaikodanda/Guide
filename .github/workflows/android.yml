@@ -175,17 +175,23 @@ jobs:
             v[0-9]*) ;;
             *) echo "The release tag must look like v1.0.0, not '$TAG'." >&2; exit 1 ;;
           esac
+          # guide-sideload.apk: the build with the AI model; guide-play.apk:
+          # the Play build, no AI model, tasks by fixed steps. The Play build
+          # is signed only as an app bundle (.aab), so its APK is the debug one.
+          mkdir -p out
+          cp apk/guide-play-debug.apk out/guide-play.apk
           if [ "$SIGNED" = true ]; then
-            file=apk/guide-release.apk
-            notes="Guide for Android, signed release build."
+            cp apk/guide-release.apk out/guide-sideload.apk
+            cp apk/guide-play-release.aab out/guide-play-release.aab
+            notes="Guide for Android. guide-sideload.apk: signed, with the AI model. guide-play.apk: debug, no AI model (the Play build). guide-play-release.aab: the signed Play build for Google Play."
           else
-            file=apk/guide-debug.apk
-            notes="Guide for Android, debug build (no release signing secrets were set)."
+            cp apk/guide-debug.apk out/guide-sideload.apk
+            notes="Guide for Android, debug builds (no release signing secrets were set). guide-sideload.apk: with the AI model. guide-play.apk: no AI model (the Play build)."
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Guide $TAG" --notes "$notes"
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Guide $TAG" --notes "$notes"
           fi
 
   emulator:
