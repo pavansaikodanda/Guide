@@ -14,6 +14,10 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 - Reads back the trip's OTP or PIN, the vehicle, its number plate and the driver's name once a driver accepts.
 - Understands buttons in Hindi and Telugu as well as English.
 
+## Demo
+
+A 90-second [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4), drawn from Guide's own wording and rules. It's a mockup, not a recording from a phone. See [docs/demo](docs/demo/README.md) and [docs/TESTING.md](docs/TESTING.md).
+
 ## Building
 
 Guide is Go (the core, `internal/`) and Kotlin (the Android app, `android/companion`). `make check` builds, vets and tests the Go code. The Android app needs the Android SDK; see `android/companion`.

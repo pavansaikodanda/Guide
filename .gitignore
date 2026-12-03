@@ -17,6 +17,8 @@
 *.h264
 *.h265
 *.hevc
+# The drawn walkthrough in docs/demo is not a device capture.
+!docs/demo/*.mp4
 
 # Android
 android/companion/.gradle/

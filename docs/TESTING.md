@@ -16,6 +16,9 @@ ride by mistake.
 - Emulator and screen recordings: none. That computer has no KVM, so an
   Android emulator can't start, and there is nothing to record. No
   recording was made.
+- Walkthrough video: [docs/demo/guide-ride-walkthrough.mp4](demo/guide-ride-walkthrough.mp4)
+  shows these scenarios as a drawn mockup, made from Guide's own card
+  wording and rules with sample fares. It is not a recording of the app.
 
 "Automated" below means a Go test checks it on every run. "Phone" means it
 depends on the ride apps' real screens, the speech engines or the model's
