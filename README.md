@@ -17,7 +17,7 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 
 ## Demo
 
-A 90-second [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4), drawn from Guide's own wording and rules. It's a mockup, not a recording from a phone. See [docs/demo](docs/demo/README.md) and [docs/TESTING.md](docs/TESTING.md).
+A 2-minute [walkthrough of ride booking](docs/demo/guide-ride-walkthrough.mp4) with a voiceover in English and Telugu, drawn from Guide's own wording and rules. It's a mockup, not a recording from a phone. See [docs/demo](docs/demo/README.md) and [docs/TESTING.md](docs/TESTING.md).
 
 ## Building
 
