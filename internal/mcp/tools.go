@@ -295,7 +295,15 @@ type requestApprovalIn struct {
 	Details    string      `json:"details,omitempty" jsonschema:"More context for the person."`
 	Options    []string    `json:"options,omitempty" jsonschema:"2 to 6 answers for the person to pick one of, each on its own button, e.g. Rapido Bike ₹45 3 min. The result's note is the picked option, word for word. Leave out for a yes-or-no question."`
 	RidePlan   *ridePlanIn `json:"ride_plan,omitempty" jsonschema:"Ask the person once to allow booking on several ride apps and booking again after a driver cancels. Guide writes the card's question from the plan. On yes, for the rest of the task a booking in these apps at or under max_fare goes through without another card, up to max_bookings, and cancelling goes through while the screen shows no fare or fee."`
+	Rides      []rideIn    `json:"rides,omitempty" jsonschema:"1 to 6 rides read from the ride apps, for the person to pick the one to book, or with one ride to say yes to it. Guide writes each button and the one-ride question. Picking one lets that booking in its app go through without another card while the screen shows that ride at its fare or less. Pass on its own, without options or ride_plan."`
 	ApprovalID string      `json:"approval_id,omitempty" jsonschema:"From an approval_pending result: repeat the call with this id to keep waiting."`
+}
+
+type rideIn struct {
+	App  string `json:"app" jsonschema:"The ride app, e.g. Ola."`
+	Ride string `json:"ride" jsonschema:"The ride as the app names it, e.g. Mini."`
+	Fare int    `json:"fare" jsonschema:"The fare in rupees, as the app shows it."`
+	Min  int    `json:"min,omitempty" jsonschema:"Minutes away, when the app shows it."`
 }
 
 type ridePlanIn struct {
@@ -746,13 +754,13 @@ func (s *Server) addTools(srv *sdk.Server, remote bool) {
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_request_approval", Title: "Ask the person",
-		Description: "Ask the person a yes-or-no question in Guide, or with options a question they answer by picking one, and return their answer and note. It grants nothing, except a ride_plan: a later Pay still asks. " +
+		Description: "Ask the person a yes-or-no question in Guide, or with options a question they answer by picking one, and return their answer and note. It grants nothing, except a ride_plan or a pick from rides: a later Pay still asks. " +
 			"Blocks up to 45 s, then returns approval_pending with an approval_id to repeat the call with.",
 		InputSchema: schema[requestApprovalIn](nil), Annotations: &sdk.ToolAnnotations{OpenWorldHint: boolp(false)}},
 		func(ctx context.Context, req *sdk.CallToolRequest, in requestApprovalIn) (*sdk.CallToolResult, any, error) {
 			return render(s.session(req, remote).RequestApproval(ctx, gateway.ApprovalRequest{
 				Call:    gateway.Call{Device: strings.TrimSpace(in.Device), ApprovalID: strings.TrimSpace(in.ApprovalID), Progress: progress(ctx, req)},
-				Summary: in.Summary, Details: in.Details, Options: in.Options, Ride: in.RidePlan.plan()})), nil, nil
+				Summary: in.Summary, Details: in.Details, Options: in.Options, Ride: in.RidePlan.plan(), Rides: rideOptions(in.Rides)})), nil, nil
 		})
 
 	sdk.AddTool(srv, &sdk.Tool{Name: "phone_handoff", Title: "Hand over to the person",
@@ -779,6 +787,15 @@ func pointArg(x, y *int, out **screen.Point) *sdk.CallToolResult {
 	}
 	*out = &screen.Point{X: *x, Y: *y}
 	return nil
+}
+
+// rideOptions turns rides into the gateway's.
+func rideOptions(in []rideIn) []gateway.RideOption {
+	var out []gateway.RideOption
+	for _, r := range in {
+		out = append(out, gateway.RideOption{App: r.App, Ride: r.Ride, Fare: r.Fare, Min: r.Min})
+	}
+	return out
 }
 
 // plan turns ride_plan into the gateway's; nil without one.

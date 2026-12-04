@@ -135,3 +135,55 @@ func TestRidePlanRebookCap(t *testing.T) {
 		t.Errorf("counted %d bookings, want 4", plan.booked)
 	}
 }
+
+// A picked ride (rides) lets that one booking through, checked against
+// that ride's own fare on a screen that shows several.
+func TestPickedRide(t *testing.T) {
+	ola := screen.App{Name: "Ola", ID: "com.olacabs.customer"}
+	g := &Gateway{policy: policy.Default()}
+	rides, msg := cleanRides([]RideOption{{App: "Ola", Ride: "Mini", Fare: 246}, {App: "Ola", Ride: "Auto", Fare: 148, Min: 3}})
+	if msg != "" || rides[0].label() != "Ola Mini ₹246" || rides[1].label() != "Ola Auto ₹148 · 3 min" {
+		t.Fatalf("rides %+v %q", rides, msg)
+	}
+	one := rides[0].plan()
+	if got := one.title(); got != "Book Ola Mini for ₹246?" {
+		t.Errorf("title %q", got)
+	}
+	fares := screen.Screen{App: ola, Elements: []screen.Element{
+		{Label: "Bike", Bounds: screen.Rect{X: 100, Y: 1470, W: 300, H: 60}}, {Label: "₹92", Bounds: screen.Rect{X: 820, Y: 1470, W: 160, H: 60}},
+		{Label: "Auto", Bounds: screen.Rect{X: 100, Y: 1620, W: 300, H: 60}}, {Label: "₹148", Bounds: screen.Rect{X: 820, Y: 1620, W: 160, H: 60}},
+		{Label: "Mini", Bounds: screen.Rect{X: 100, Y: 1770, W: 300, H: 60}}, {Label: "₹246", Bounds: screen.Rect{X: 820, Y: 1770, W: 160, H: 60}},
+	}}
+	if f := rowFare(&fares, "Mini"); f != "₹246" {
+		t.Errorf("Mini's fare %q", f)
+	}
+	if f := rowFare(&fares, "Mini Cab"); f != "" {
+		t.Errorf("a ride not shown has fare %q", f)
+	}
+	book := func(l *lease, cur screen.Screen, label string) bool {
+		target := screen.Element{Role: screen.RoleButton, Label: label, Bounds: screen.Rect{X: 48, Y: 2200, W: 984, H: 120}}
+		cur.Elements = append(append([]screen.Element(nil), cur.Elements...), target)
+		p := &prep{target: &target, input: policy.Input{Op: policy.OpTap, App: ola, Target: &target, Screen: &cur}}
+		v := g.policy.Evaluate(p.input)
+		return v.Decision == policy.Ask && g.planCovers(l, v, p, &cur)
+	}
+	l := &lease{ride: &one}
+	if !book(l, fares, "Book Mini") {
+		t.Fatal("the picked ride at its fare still asks")
+	}
+	if book(l, fares, "Book Mini") {
+		t.Error("a second booking went through")
+	}
+	dearer := fares
+	dearer.Elements = append([]screen.Element(nil), fares.Elements...)
+	dearer.Elements[5].Label = "₹290"
+	l = &lease{ride: &one}
+	if book(l, dearer, "Book Mini") {
+		t.Error("a dearer fare went through")
+	}
+	l = &lease{ride: &one}
+	other := screen.Screen{App: screen.App{Name: "Uber", ID: "com.ubercab"}, Elements: fares.Elements}
+	if book(l, other, "Book Mini") {
+		t.Error("another app went through")
+	}
+}

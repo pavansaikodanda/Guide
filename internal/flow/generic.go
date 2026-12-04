@@ -5,8 +5,8 @@ package flow
 // and its booking button, the wait for a driver, the driver on the way and
 // cancelling. An app's own file (flows/<app>.json) only overrides these, so
 // a ride app Guide has no file for, or a screen its file does not know,
-// still goes on by these words. When none fits, Guide hands the phone over
-// as before: it never guesses.
+// still goes on by these words. When none fits while reading fares, that
+// app is left out; it never guesses.
 
 // genericVehicles are the words ride apps commonly name each kind of ride
 // with, for fare labels an app's own words miss.

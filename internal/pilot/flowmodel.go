@@ -37,6 +37,7 @@ type flowModel struct {
 	task   string
 	device string
 	saved  []flow.Saved
+	dumps  string // Options.FlowDumps
 
 	mu      sync.Mutex
 	eng     *engineRun // the flow now, nil before the first send
@@ -144,7 +145,11 @@ func (m *flowModel) start(task string) *engineRun {
 	ctx, cancel := context.WithCancel(context.Background())
 	r := &engineRun{cancel: cancel, calls: make(chan call), replies: make(chan string), said: make(chan string, 8), done: make(chan flow.Outcome, 1)}
 	m.eng = r
-	e := &flow.Engine{T: flowTools{m: m, r: r}, Device: m.device, Lib: flowLibrary(), Said: r.said, DumpDir: os.Getenv("GUIDE_FLOW_DUMPS")}
+	dumps := os.Getenv("GUIDE_FLOW_DUMPS")
+	if dumps == "" {
+		dumps = m.dumps
+	}
+	e := &flow.Engine{T: flowTools{m: m, r: r}, Device: m.device, Lib: flowLibrary(), Said: r.said, DumpDir: dumps}
 	go func() {
 		defer cancel()
 		r.done <- e.Run(ctx, task, m.saved)

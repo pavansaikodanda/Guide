@@ -2,6 +2,7 @@ package flow
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 )
@@ -46,6 +47,79 @@ func TestOlaMindspaceFromTheRecentPlace(t *testing.T) {
 		if strings.HasPrefix(c, "type ") {
 			t.Errorf("typed although the recent place was on the screen: %v", p.calls)
 		}
+	}
+}
+
+// TestOlaRowThatDoesNothingIsSearched is Pavan's second report, with his
+// exact words "నాకు mindspace కి cab book chey" on Ola's home screen: the
+// Mindspace row was tapped, Ola stayed where it was, and Guide tapped it
+// again until it gave the phone back to him. Now a tap that changes
+// nothing makes Guide take the search bar instead.
+func TestOlaRowThatDoesNothingIsSearched(t *testing.T) {
+	in := ParseIntent("నాకు mindspace కి cab book chey", nil)
+	if in.Kind != "ride" || in.Vehicle != "cab" || in.To != "Mindspace" || in.From != "" {
+		t.Fatalf("got %+v, want a cab to Mindspace from here", in)
+	}
+	p := newFakePhone(t)
+	olaHome(p)
+	// The row takes no tap; the search bar does.
+	p.next["ola home|tap|Where are you going?"] = "ola search"
+	p.addKB("ola search", ola, el("input", "Current location", 540, 200, "editable"), el("input", "Enter drop location", 540, 300, "editable", "focused"))
+	p.next["ola search|type|Mindspace"] = "ola suggestions"
+	p.addKB("ola suggestions", ola, el("input", "Current location", 540, 200, "editable"), el("input", "Mindspace", 540, 300, "editable", "focused"),
+		el("text", "Raheja Mindspace, HITEC City, Hyderabad", 540, 500), el("text", "Madhapur Metro Station, Hyderabad", 540, 620))
+	p.next["ola suggestions|tap|Raheja Mindspace, HITEC City, Hyderabad"] = "ola fares"
+	e := testEngine(t, p)
+	fs, err := e.fares(context.Background(), e.Lib.App("Ola"), map[string]string{"drop": in.To})
+	if err != nil {
+		t.Fatalf("%v\ncalls: %v", err, p.calls)
+	}
+	if len(fs) != 3 || len(p.handoffs) != 0 {
+		t.Errorf("fares %v, handoffs %v", fs, p.handoffs)
+	}
+	row := `tap ola home "Building 3A And 3B Raheja Mindspace Huda Techno Enclave, HITEC City"`
+	n := 0
+	for _, c := range p.calls {
+		if c == row {
+			n++
+		}
+	}
+	if n != 1 || !p.did(`type ola search "Mindspace"`) {
+		t.Errorf("tapped the row %d times; calls: %v", n, p.calls)
+	}
+}
+
+// TestAppThatTakesNoTapIsLeftOut: an app where nothing Guide taps does
+// anything is left out with a word on why; the phone is not handed over.
+func TestAppThatTakesNoTapIsLeftOut(t *testing.T) {
+	p := newFakePhone(t)
+	olaHome(p)
+	e := testEngine(t, p)
+	_, err := e.fares(context.Background(), e.Lib.App("Ola"), map[string]string{"drop": "Mindspace"})
+	var cd *CantDrive
+	if !errors.As(err, &cd) || !cd.Stuck || len(p.handoffs) != 0 {
+		t.Fatalf("err %v, handoffs %v; calls %v", err, p.handoffs, p.calls)
+	}
+	out := e.Run(context.Background(), "నాకు mindspace కి cab book chey", nil)
+	if out.Done || !strings.Contains(out.Summary, "Ola లో నేను నొక్కినా స్క్రీన్ మారలేదు") || len(p.handoffs) != 0 {
+		t.Fatalf("summary %q, handoffs %v", out.Summary, p.handoffs)
+	}
+}
+
+// TestStaleTapIsTappedAgainWhereItWas: Ola's home moves by itself (the
+// map, the cars, the offers), so the gateway may find it changed since it
+// was read and not tap. The place is where it was: Guide taps it there.
+func TestStaleTapIsTappedAgainWhereItWas(t *testing.T) {
+	p := newFakePhone(t)
+	olaHome(p)
+	p.next["ola home|tap|Building 3A And 3B Raheja Mindspace Huda Techno Enclave, HITEC City"] = "ola fares"
+	p.staleTaps = 1
+	e := testEngine(t, p)
+	if _, err := e.fares(context.Background(), e.Lib.App("Ola"), map[string]string{"drop": "Mindspace"}); err != nil {
+		t.Fatalf("%v\ncalls: %v", err, p.calls)
+	}
+	if !p.did("stale tap ola home") || len(p.handoffs) != 0 {
+		t.Errorf("calls: %v", p.calls)
 	}
 }
 

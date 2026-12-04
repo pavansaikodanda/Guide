@@ -51,6 +51,10 @@ type RidePlan struct {
 	Apps        []string // "Rapido", "Uber", "Ola"
 	MaxFare     int      // in rupees, per booking
 	MaxBookings int      // bookings in all, rebookings included
+	// Ride, when set, is the one ride the person picked ("Mini"): a
+	// booking tap whose screen shows several fares is checked against that
+	// ride's fare.
+	Ride string
 
 	booked    int
 	cancelled int
@@ -59,7 +63,7 @@ type RidePlan struct {
 
 // clean checks a plan from the agent and tidies it.
 func (r RidePlan) clean() (RidePlan, string) {
-	out := RidePlan{MaxFare: r.MaxFare, MaxBookings: r.MaxBookings}
+	out := RidePlan{MaxFare: r.MaxFare, MaxBookings: r.MaxBookings, Ride: clip(strings.Join(strings.Fields(r.Ride), " "), 40)}
 	seen := map[string]bool{}
 	for _, a := range r.Apps {
 		a = strings.TrimSpace(a)
@@ -87,12 +91,15 @@ func (r *RidePlan) key() string {
 	if r == nil {
 		return ""
 	}
-	return fmt.Sprintf("%s|%d|%d", strings.Join(r.Apps, ","), r.MaxFare, r.MaxBookings)
+	return fmt.Sprintf("%s|%d|%d|%s", strings.Join(r.Apps, ","), r.MaxFare, r.MaxBookings, r.Ride)
 }
 
 // title is the card's question.
 func (r *RidePlan) title() string {
 	apps := joinApps(r.Apps, "or")
+	if r.MaxBookings == 1 && r.Ride != "" && len(r.Apps) == 1 {
+		return fmt.Sprintf("Book %s %s for ₹%d?", r.Apps[0], r.Ride, r.MaxFare)
+	}
 	if r.MaxBookings == 1 {
 		return fmt.Sprintf("Book one ride in %s for ₹%d or less?", apps, r.MaxFare)
 	}
@@ -161,6 +168,9 @@ func (g *Gateway) planCovers(l *lease, v policy.Verdict, p *prep, cur *screen.Sc
 		return true
 	}
 	_, fare := rideChoice(cur, label)
+	if fare == "" && plan.Ride != "" {
+		fare = rowFare(cur, plan.Ride)
+	}
 	if fare == "" {
 		at, ok := plan.lastBook[cur.App.ID]
 		return ok && time.Since(at) < planRideOn
@@ -175,6 +185,115 @@ func (g *Gateway) planCovers(l *lease, v policy.Verdict, p *prep, cur *screen.Sc
 	}
 	plan.lastBook[cur.App.ID] = time.Now()
 	return true
+}
+
+// RideOption is one ride the person may pick to book, from
+// phone_request_approval's rides: Guide writes its button from it, and the
+// pick allows that one booking (a ride plan of one booking in that app, at
+// that fare or less, for that ride).
+type RideOption struct {
+	App  string
+	Ride string
+	Fare int // rupees, as the app shows it
+	Min  int // minutes away; 0 when not shown
+}
+
+// label is the option's button: "Ola Mini ₹246 · 4 min".
+func (o RideOption) label() string {
+	s := o.App + " " + o.Ride + " ₹" + strconv.Itoa(o.Fare)
+	if o.Min > 0 {
+		s += " · " + strconv.Itoa(o.Min) + " min"
+	}
+	return s
+}
+
+// plan is what picking the option allows.
+func (o RideOption) plan() RidePlan {
+	return RidePlan{Apps: []string{o.App}, MaxFare: o.Fare, MaxBookings: 1, Ride: o.Ride}
+}
+
+// cleanRides checks the rides of a pick: 1 to 6, each with its app, ride
+// and fare, no two alike.
+func cleanRides(in []RideOption) ([]RideOption, string) {
+	if len(in) > maxPlanBookings {
+		return nil, fmt.Sprintf("rides takes at most %d rides.", maxPlanBookings)
+	}
+	var out []RideOption
+	seen := map[string]bool{}
+	for _, o := range in {
+		o.App = clip(strings.Join(strings.Fields(o.App), " "), 40)
+		o.Ride = clip(strings.Join(strings.Fields(o.Ride), " "), 40)
+		switch {
+		case o.App == "" || o.Ride == "":
+			return nil, "Each ride needs its app and its ride, e.g. Ola and Mini."
+		case o.Fare < 1 || o.Fare > maxPlanFare:
+			return nil, fmt.Sprintf("Each ride's fare is 1 to %d rupees, as the app shows it.", maxPlanFare)
+		case o.Min < 0 || o.Min > 600:
+			return nil, "A ride's min is minutes away, 0 to 600."
+		}
+		if seen[strings.ToLower(o.label())] {
+			continue
+		}
+		seen[strings.ToLower(o.label())] = true
+		out = append(out, o)
+	}
+	return out, ""
+}
+
+// rowFare is the fare the screen shows beside a ride ("Mini" … "₹246"):
+// on the ride's own element, or on one level with it. "" when no fare is
+// there, or when the ride's rows show more than one.
+func rowFare(cur *screen.Screen, ride string) string {
+	fares := map[string]bool{}
+	for i := range cur.Elements {
+		e := &cur.Elements[i]
+		if !namesRide(e.Label, ride) {
+			continue
+		}
+		if f := fareRe.FindString(e.Label); f != "" {
+			fares[tidyFare(f)] = true
+			continue
+		}
+		top, bottom := e.Bounds.Y, e.Bounds.Y+e.Bounds.H
+		for j := range cur.Elements {
+			o := &cur.Elements[j]
+			c := o.Bounds.Y + o.Bounds.H/2
+			if j == i || c < top || c > bottom {
+				continue
+			}
+			for _, f := range fareRe.FindAllString(o.Label, -1) {
+				fares[tidyFare(f)] = true
+			}
+		}
+	}
+	if len(fares) != 1 {
+		return ""
+	}
+	for f := range fares {
+		return f
+	}
+	return ""
+}
+
+// namesRide reports whether a label names the ride as a whole word.
+func namesRide(label, ride string) bool {
+	l, r := strings.ToLower(label), strings.ToLower(ride)
+	for from := 0; ; {
+		i := strings.Index(l[from:], r)
+		if i < 0 {
+			return false
+		}
+		i += from
+		end := i + len(r)
+		if (i == 0 || !isWordByte(l[i-1])) && (end == len(l) || !isWordByte(l[end])) {
+			return true
+		}
+		from = i + 1
+	}
+}
+
+func isWordByte(b byte) bool {
+	return b >= 'a' && b <= 'z' || b >= '0' && b <= '9' || b >= 0x80
 }
 
 // chargeWords say a cancellation costs something.

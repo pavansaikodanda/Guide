@@ -156,6 +156,9 @@ func New(o Options) (*Core, error) {
 	}
 	popt := o.Pilot
 	popt.Server, popt.Version, popt.Notify = c.MCP, o.Version, c.changed
+	if popt.FlowDumps == "" && o.DataDir != "" {
+		popt.FlowDumps = filepath.Join(o.DataDir, "flow-dumps")
+	}
 	if popt.Usage == nil {
 		path := ""
 		if o.DataDir != "" {

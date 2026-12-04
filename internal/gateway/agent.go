@@ -267,6 +267,10 @@ type ApprovalRequest struct {
 	// the task (rideplan.go). The card's title is the gateway's, not
 	// Summary.
 	Ride *RidePlan
+	// Rides, when set, asks the person to pick one ride to book (or, with
+	// one ride, to say yes to it). Guide writes each button, and the pick
+	// lets that one booking through (RideOption).
+	Rides []RideOption
 }
 
 // HandoffRequest is phone_handoff.
@@ -1961,6 +1965,26 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 		return errResult(ErrInvalidArgument, "%s", msg)
 	}
 	var plan *RidePlan
+	var rides []RideOption
+	if len(req.Rides) > 0 {
+		if len(options) > 0 || req.Ride != nil {
+			return errResult(ErrInvalidArgument, "Pass rides on their own, without options or ride_plan.")
+		}
+		rides, msg = cleanRides(req.Rides)
+		if msg != "" {
+			return errResult(ErrInvalidArgument, "%s", msg)
+		}
+		if len(rides) == 1 {
+			// One ride: a yes or no on it, worded by Guide.
+			p := rides[0].plan()
+			plan = &p
+			rides = nil
+		} else {
+			for _, o := range rides {
+				options = append(options, o.label())
+			}
+		}
+	}
 	if req.Ride != nil {
 		if len(options) > 0 {
 			return errResult(ErrInvalidArgument, "Pass options or ride_plan, not both.")
@@ -2047,6 +2071,17 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 				Message: "The person answered without picking one of the options. Ask again, or ask a yes-or-no question."})
 		}
 		g.closeStep(info.ID, string(StatusSettled), out.Waited)
+		for _, o := range rides {
+			if o.label() != picked {
+				continue
+			}
+			p := o.plan()
+			g.mu.Lock()
+			l.ride = &p
+			g.mu.Unlock()
+			return g.finish(l, &Result{Status: StatusSettled, Decision: "allow", Note: picked,
+				Message: fmt.Sprintf("The person picked “%s” (the note): %s", picked, p.allowedMessage())})
+		}
 		return g.finish(l, &Result{Status: StatusSettled, Decision: "allow", Note: picked,
 			Message: fmt.Sprintf("The person picked “%s” (the note). This grants nothing by itself: a later step their rules ask about, such as booking, still asks.", picked)})
 	}

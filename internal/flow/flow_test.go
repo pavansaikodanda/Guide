@@ -62,8 +62,10 @@ func TestRideCompareBookAndReadBack(t *testing.T) {
 			t.Errorf("summary %q lacks %q", out.Summary, want)
 		}
 	}
-	if opts, _ := p.asked[0]["options"].([]string); len(opts) != 1 || opts[0] != "Rapido Auto ₹95 · 3 min" {
-		t.Errorf("choice card: %v (only autos were asked for)", p.asked[0]["options"])
+	// Only autos were asked for: one ride, a yes or no on it, through
+	// rides so that the yes books it.
+	if rides, _ := p.asked[0]["rides"].([]map[string]any); len(rides) != 1 || rides[0]["ride"] != "Auto" || rides[0]["fare"] != 95 {
+		t.Errorf("ride card: %v", p.asked[0])
 	}
 	for _, c := range []string{`tap rapido rate "Skip"`, `type rapido drop "Ameerpet"`, `tap rapido fares "Auto"`, `tap rapido fares auto "Book Auto"`} {
 		if !p.did(c) {
@@ -75,21 +77,20 @@ func TestRideCompareBookAndReadBack(t *testing.T) {
 	}
 }
 
-func TestRideTeluguUnknownScreenHandsOverAndResumes(t *testing.T) {
+// TestRideUnknownScreenLeavesTheAppOut: while Guide reads the fares, a
+// screen no flow knows leaves that app out, with a word on why, and the
+// phone is never handed over: the person only says where to and picks.
+func TestRideUnknownScreenLeavesTheAppOut(t *testing.T) {
 	p := newFakePhone(t)
 	rapidoTrip(p)
-	// A screen no flow knows comes up in place of the fare list; the person
-	// gets past it and hands back on the fare list.
 	p.next["rapido suggestions|tap|Ameerpet Metro Station, Ameerpet, Hyderabad"] = "rapido new"
 	p.add("rapido new", rapido, el("text", "Introducing Rapido Parcel", 540, 800), el("text", "Send anything across town", 540, 900))
-	p.onHandoff = "rapido fares"
-	p.answers = []string{"Rapido Auto ₹95 · 3 min"}
 	e := testEngine(t, p)
 	out := e.Run(context.Background(), "అమీర్‌పేట్‌కి ఆటో బుక్ చెయ్యి", nil)
-	if len(p.handoffs) != 1 || !strings.Contains(p.handoffs[0], "మీరు ఇక్కడి నుంచి కానివ్వండి") {
-		t.Fatalf("handoffs: %q", p.handoffs)
+	if len(p.handoffs) != 0 {
+		t.Fatalf("handed over: %q", p.handoffs)
 	}
-	if !out.Done || !strings.Contains(out.Summary, "4 8 2 1") || !HasTelugu(out.Summary) {
+	if out.Done || !strings.Contains(out.Summary, "Rapido") || !strings.Contains(out.Summary, "వదిలేశాను") {
 		t.Fatalf("summary: %q", out.Summary)
 	}
 	for _, c := range p.calls {

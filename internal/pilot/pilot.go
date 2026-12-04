@@ -363,6 +363,10 @@ type Options struct {
 	// tools only through the Responses API; nil remembers them while the
 	// Runner runs.
 	APIs *APIs
+	// FlowDumps is where a flow task saves each screen it could not get
+	// past, for fixing its flows (Guide's data folder on the phone); ""
+	// saves none, unless GUIDE_FLOW_DUMPS names a folder.
+	FlowDumps string
 }
 
 // Runner runs Pinky's own agent, one task a phone at a time.
@@ -1057,7 +1061,9 @@ func (ru *run) work(ctx context.Context) (End, string) {
 					lines = append(lines, n.Text)
 				}
 			}
-			m = newFlowModel(task, device, lines)
+			fm := newFlowModel(task, device, lines)
+			fm.dumps = ru.r.opt.FlowDumps
+			m = fm
 		} else {
 			m, err = newModel(cfg, key, ru.r.opt.HTTPClient, systemPrompt(cfg, memory)+scheduledPrompt(sch), tools, ru.r.opt.APIs)
 		}

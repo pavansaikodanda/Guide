@@ -54,7 +54,36 @@ type Engine struct {
 	handoffs int
 	offline  int
 	steps    []string // what was done, for the summary when it fails
+
+	// collecting: the flow is reading the fares of each app before the
+	// person picks, so an app it cannot get through is left out (CantDrive)
+	// rather than handed to the person: the other apps go on.
+	collecting bool
+	// tries is how many times in a row the screen being acted on came back
+	// as it was: the second try takes another way where a screen has one.
+	tries int
+	// lastTap says why the last tap was not done, for the dump.
+	lastTap string
 }
+
+// CantDrive: while reading fares, a screen of an app that Guide could not
+// get past. The app is left out and the others go on. Nothing is the
+// person's to do.
+type CantDrive struct {
+	App   string
+	Why   string
+	Stuck bool // the screen was known, but nothing Guide did changed it
+}
+
+func (c *CantDrive) Error() string { return c.App + ": " + c.Why }
+
+// errTapNotDone: the gateway did not do a tap (the element was gone, or
+// the point was refused), so the screen stays as it was.
+var errTapNotDone = errors.New("the tap was not done")
+
+// maxTries is how many times in a row Guide acts on a screen that stays
+// as it was before it gives the screen up.
+const maxTries = 3
 
 // maxHandoffs is how often the person may be handed a screen Guide does
 // not know in one task before it ends.
@@ -151,13 +180,36 @@ func (e *Engine) Tap(ctx context.Context, el Element, why string) (*Screen, erro
 	}
 	e.note("tap %q", el.Label)
 	s, err := e.call(ctx, "phone_tap", args)
-	if err == nil && s.Status == "approval_denied" {
+	if err == nil && el.Ref != 0 && (el.X != 0 || el.Y != 0) && (s.Status == "stale" || s.Error == "not_found") {
+		// The screen moved on since it was read (a live map, a carousel):
+		// the element is where it was, so tap there.
+		e.log().Info("flow: tap again by point", "label", el.Label, "status", s.Status, "message", firstLine(s.Message))
+		pt := map[string]any{"intent": why, "x": el.X, "y": el.Y}
+		s, err = e.call(ctx, "phone_tap", pt)
+	}
+	if err != nil {
+		return s, err
+	}
+	switch {
+	case s.Status == "approval_denied":
 		return s, ErrDeclined
-	}
-	if err == nil && s.Status == "blocked_by_policy" {
+	case s.Status == "blocked_by_policy":
 		return s, fmt.Errorf("%w: %s", ErrDeclined, s.Message)
+	case s.Error != "" || s.Status == "stale":
+		code := s.Error
+		if code == "" {
+			code = s.Status
+		}
+		e.lastTap = fmt.Sprintf("tap %q: %s: %s", el.Label, code, firstLine(s.Message))
+		e.log().Warn("flow: tap not done", "label", el.Label, "code", code, "message", s.Message)
+		return s, fmt.Errorf("%w: %s", errTapNotDone, e.lastTap)
 	}
-	return s, err
+	return s, nil
+}
+
+func firstLine(s string) string {
+	l, _, _ := strings.Cut(strings.TrimSpace(s), "\n")
+	return l
 }
 
 // Type types text into a field (ref 0: the focused one).
@@ -215,6 +267,13 @@ func (e *Engine) WaitFor(ctx context.Context, texts []string, timeout time.Durat
 // Ask puts a choice card to the person: their pick's index, or -1 when
 // they said no to all.
 func (e *Engine) Ask(ctx context.Context, summary, details string, options []string) (int, error) {
+	if len(options) == 1 {
+		// A choice card takes two answers or more: one is a yes or no on
+		// it, the question kept as its detail.
+		details = strings.TrimSpace(summary + "\n" + details)
+		summary = e.Lang.sayf(sayThisOne, options[0])
+		options = nil
+	}
 	args := map[string]any{"summary": summary}
 	if details != "" {
 		args["details"] = details
@@ -242,6 +301,43 @@ func (e *Engine) Ask(ctx context.Context, summary, details string, options []str
 	}
 	// The card answered yes without an option: the first.
 	return 0, nil
+}
+
+// AskRides asks the person which ride to book, or with one ride whether
+// to book it: the pick's index, or -1 when they said no. Guide's gateway
+// writes the buttons, and the pick lets that one booking through without
+// another card.
+func (e *Engine) AskRides(ctx context.Context, summary, details string, fares []Fare) (int, error) {
+	rides := make([]map[string]any, len(fares))
+	for i, f := range fares {
+		rides[i] = map[string]any{"app": f.App, "ride": f.Label, "fare": f.Rupee}
+		if f.Min > 0 {
+			rides[i]["min"] = f.Min
+		}
+	}
+	args := map[string]any{"summary": summary, "rides": rides}
+	if details != "" {
+		args["details"] = details
+	}
+	s, err := e.call(ctx, "phone_request_approval", args)
+	if err != nil {
+		return -1, err
+	}
+	if s.Error != "" {
+		return -1, fmt.Errorf("phone_request_approval: %s: %s", s.Error, s.Message)
+	}
+	if s.Status == "approval_denied" || s.Decision == "deny" {
+		return -1, nil
+	}
+	if len(fares) == 1 {
+		return 0, nil
+	}
+	for i, f := range fares {
+		if strings.TrimSpace(f.Option()) == strings.TrimSpace(s.Note) {
+			return i, nil
+		}
+	}
+	return -1, fmt.Errorf("phone_request_approval: the pick %q is none of the rides", s.Note)
 }
 
 // AskPlan asks the person once to allow booking on several apps (the
@@ -277,6 +373,8 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 	deadline := time.Now().Add(timeout)
 	visits := map[string]int{}
 	unknown := 0
+	last := "" // the screen acted on last
+	e.tries = 0
 	for {
 		if time.Now().After(deadline) {
 			s, _ := e.Observe(ctx, 0)
@@ -285,7 +383,7 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 		}
 		s, err := e.Observe(ctx, 0)
 		if r := (*Resumed)(nil); errors.As(err, &r) {
-			visits, unknown = map[string]int{}, 0
+			visits, unknown, last, e.tries = map[string]int{}, 0, "", 0
 			continue
 		}
 		if err != nil {
@@ -308,7 +406,7 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 			if err := e.unknownScreen(ctx, a, s, "a screen the flow does not know"); err != nil {
 				return s, nil, err
 			}
-			visits, unknown = map[string]int{}, 0
+			visits, unknown, last, e.tries = map[string]int{}, 0, "", 0
 			continue
 		}
 		unknown = 0
@@ -327,25 +425,42 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 		}
 		waiting := len(acts) == 1 && acts[0].Wait > 0
 		visits[def.Name]++
-		if !waiting && visits[def.Name] > 4 {
-			if err := e.unknownScreen(ctx, a, s, "stuck on screen "+def.Name); err != nil {
+		// The same screen again right after acting on it: what was done
+		// changed nothing (a tap the app ignored, or not done). Try another
+		// way (do reads e.tries) before giving the screen up.
+		if !waiting && def.Name == last {
+			e.tries++
+		} else {
+			e.tries = 0
+		}
+		last = def.Name
+		if !waiting && (e.tries >= maxTries || visits[def.Name] > 6) {
+			why := fmt.Sprintf("stuck on screen %s: it stayed the same after %d tries", def.Name, e.tries+1)
+			if e.lastTap != "" {
+				why += "; last tap not done: " + e.lastTap
+			}
+			if err := e.stuck(ctx, a, s, why); err != nil {
 				return s, def, err
 			}
-			visits = map[string]int{}
+			visits, last, e.tries = map[string]int{}, "", 0
 			continue
 		}
-		e.log().Debug("flow step", "app", a.Name, "screen", def.Name, "goal", goals[0])
+		e.log().Info("flow step", "app", a.Name, "screen", def.Name, "goal", goals[0], "try", e.tries+1)
 		if err := e.do(ctx, a, s, def, acts, vars); err != nil {
 			var r *Resumed
 			if errors.As(err, &r) {
-				visits = map[string]int{}
+				visits, last, e.tries = map[string]int{}, "", 0
+				continue
+			}
+			if errors.Is(err, errTapNotDone) {
+				// Read the screen again and try again, another way.
 				continue
 			}
 			if errors.Is(err, errNotThere) {
 				if err := e.unknownScreen(ctx, a, s, err.Error()); err != nil {
 					return s, def, err
 				}
-				visits = map[string]int{}
+				visits, last, e.tries = map[string]int{}, "", 0
 				continue
 			}
 			return s, def, err
@@ -397,6 +512,10 @@ func (e *Engine) do(ctx context.Context, a *App, s *Screen, def *ScreenDef, acts
 			_, err = e.Type(ctx, ref, fill(act.Type, vars), act.Submit)
 		case act.Key != "":
 			err = e.Key(ctx, act.Key)
+		case act.Pick != "" && act.Sure && e.tries > 0:
+			// Tapping the place itself changed nothing: take the next way
+			// (the search).
+			e.log().Info("flow: the place's row changed nothing; searching instead", "screen", def.Name)
 		case act.Pick != "" && act.Sure:
 			var tapped bool
 			if tapped, err = e.surePick(ctx, s, act, vars[act.Pick]); err == nil && tapped {
@@ -555,11 +674,24 @@ func (e *Engine) tapVehicle(ctx context.Context, a *App, s *Screen, vehicle stri
 	return fmt.Errorf("%w: no %s in the fare list", errNotThere, vehicle)
 }
 
+// stuck gives up a known screen that nothing Guide did changed: as
+// unknownScreen, but the app is left out as stuck while reading fares.
+func (e *Engine) stuck(ctx context.Context, a *App, s *Screen, why string) error {
+	if e.collecting {
+		e.dump(s, a, why)
+		return &CantDrive{App: a.Name, Why: why, Stuck: true}
+	}
+	return e.unknownScreen(ctx, a, s, why)
+}
+
 // unknownScreen hands the person a screen the flow does not know: it never
 // guesses. They carry on themselves and hand it back (Resume), and the flow
 // reads the screen again.
 func (e *Engine) unknownScreen(ctx context.Context, a *App, s *Screen, why string) error {
 	e.dump(s, a, why)
+	if e.collecting {
+		return &CantDrive{App: a.Name, Why: why}
+	}
 	e.handoffs++
 	if e.handoffs > maxHandoffs {
 		return ErrGaveUp

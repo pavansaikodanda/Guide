@@ -25,17 +25,22 @@ check one on a phone.
    screens it is, and does that screen's steps toward the goal. Then it
    looks again. It doesn't assume a tap worked: it goes by what the screen
    shows next.
-3. **A screen it doesn't know is handed over.** After three looks at a
-   screen no flow describes, Guide says "ఈ స్క్రీన్ నాకు తెలియదు. మీరు
-   ఇక్కడి నుంచి కానివ్వండి" ("I don't know this screen. Please carry on
-   from here") and shows Resume. The person does that
-   step, taps Resume, and Guide reads the screen again and carries on. The
-   screen is also saved for whoever fixes the flow (below). Guide never taps
-   something it can't name.
-4. **The decisions stay with the person**, as they always were: which ride
-   (from the fare card, cheapest first), every booking, booking on more apps
-   under a fare cap, a new fare, a cancel with a fee. Paying, adding money
-   and banking apps stay refused by the same rules.
+3. **It never hands the phone over while reading fares.** A tap that
+   leaves the screen as it was is tried again a different way: a recent
+   place under the search bar that does nothing sends Guide to the search
+   bar to type the drop, and a tap the app answers as stale is made again
+   at the same point. An app whose screens Guide can't get past (stuck
+   after three tries, or a screen no flow describes) is left out of the
+   comparison, and the summary says which and why ("Ola didn't respond to
+   my taps, so I left it out"). The screen is saved for whoever fixes the
+   flow (below). Guide never taps something it can't name.
+4. **The person decides once.** They say where to; Guide reads every
+   app's fares and asks one question: which ride (cheapest first), or with
+   one ride, "Book Ola Mini for ₹246?". That pick is the booking's yes:
+   Guide's gateway writes the buttons and lets that one booking through
+   while the app shows that ride at that fare or less. A dearer fare, a
+   cancel with a fee, or booking on more apps asks again. Paying, adding
+   money and banking apps stay refused by the same rules.
 
 A ride: open each ride app installed, reach its fare list, read every fare,
 ask which to book, book it, wait for a driver, read back the OTP, vehicle,
@@ -145,8 +150,10 @@ goals Guide asks for:
 | `results` | a shop's search results | `results` |
 | `cart` | a shop's cart | `cart` |
 
-A screen with no steps toward the goal, or one Guide has been on five
-times, is handed over like an unknown screen. A waiting screen (a search
+A screen with no steps toward the goal, one that stays the same after
+three tries, or one Guide has been on six times, counts as stuck: while
+reading fares the app is left out; after the person's pick it is handed
+over. A waiting screen (a search
 for drivers) has one step, `{"wait": 3000}`, and is never counted as stuck.
 
 ### When
@@ -222,8 +229,8 @@ words like "Close" that the app's own screens also have.
 1. **Get the real screens.** Run Guide on the phone with the app. Each
    screen Guide hands over or gets stuck on is written to the log as
    `flow: screen dump`, with every element's role, label, id and position.
-   On a computer, set `GUIDE_FLOW_DUMPS=/some/folder` and each dump is also
-   saved there as a text file.
+   On the phone each dump is also saved as a text file in the app's
+   `flow-dumps` folder; on a computer, set `GUIDE_FLOW_DUMPS=/some/folder`.
 2. **Write the `when` from what's always there** on that screen: an id if
    the app has one, otherwise a heading. Avoid prices, names and times.
 3. **Write the steps.** Prefer ids, then exact words, then role and area.

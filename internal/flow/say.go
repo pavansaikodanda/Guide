@@ -37,6 +37,10 @@ const (
 	sayDriverCancelled
 	sayCancelFee
 	sayCancelledExtra
+	sayAppStuck
+	sayAppUnknown
+	sayBookOne
+	sayThisOne
 )
 
 // sayings: Telugu, then English. %s and %d are filled in order.
@@ -55,6 +59,10 @@ var sayings = map[saying][2]string{
 	sayBookedNoDriver: {"%s %s బుక్ చేశాను, కానీ ఇంకా డ్రైవర్ దొరకలేదు. యాప్‌లో చూడండి.",
 		"I booked %s %s, but no driver has accepted yet. Keep an eye on the app."},
 	sayNoRides:         {"ఏ యాప్‌లోనూ రైడ్ ధరలు దొరకలేదు. %s", "I couldn't get fares from any ride app. %s"},
+	sayThisOne:         {"%s సరేనా?", "%s: is this the one?"},
+	sayBookOne:         {"%s బుక్ చేయనా?", "Book %s?"},
+	sayAppStuck:        {"%s లో నేను నొక్కినా స్క్రీన్ మారలేదు; దాన్ని వదిలేశాను.", "%s didn't respond to my taps, so I left it out."},
+	sayAppUnknown:      {"%s లో ఒక స్క్రీన్ నాకు తెలియలేదు; దాన్ని వదిలేశాను.", "%s showed a screen I don't know, so I left it out."},
 	sayNeedSignIn:      {"%s లో సైన్ ఇన్ కావాలి; దాన్ని వదిలేశాను.", "%s needs you to sign in, so I left it out."},
 	sayOffline:         {"ఫోన్‌కి ఇంటర్నెట్ లేదు. తర్వాత మళ్ళీ అడగండి.", "The phone has no internet. Ask me again later."},
 	sayGaveUp:          {"ఈ యాప్ స్క్రీన్లు నాకు తెలియనివి వచ్చాయి, అందుకే ఆపేశాను.", "The app showed screens I don't know, so I stopped."},

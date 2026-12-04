@@ -38,6 +38,9 @@ type fakePhone struct {
 	keep map[string]bool
 	// last is the state each app was left in, for launching it again.
 	last map[string]string
+	// staleTaps: how many taps by ref, from now, the phone answers stale
+	// (the screen moved on since it was read) without tapping.
+	staleTaps int
 }
 
 type fakeScreen struct {
@@ -94,6 +97,17 @@ func (p *fakePhone) label(ref int) string {
 	return sc.els[ref-1].Label
 }
 
+// labelAt is the label of the element whose centre a tap by point hits.
+func (p *fakePhone) labelAt(x, y int) string {
+	for _, e := range p.screens[p.state].els {
+		if c := e.Bounds.Center(); c.X == x && c.Y == y {
+			return e.Label
+		}
+	}
+	p.t.Fatalf("fake phone: tap at %d,%d on %s hits nothing", x, y, p.state)
+	return ""
+}
+
 func (p *fakePhone) move(tool, what string) {
 	if n, ok := p.next[p.state+"|"+tool+"|"+what]; ok {
 		p.state = n
@@ -119,7 +133,17 @@ func (p *fakePhone) Call(ctx context.Context, name string, args map[string]any) 
 		return out, nil
 	case "phone_tap":
 		ref, _ := args["ref"].(int)
-		l := p.label(ref)
+		if ref != 0 && p.staleTaps > 0 {
+			p.staleTaps--
+			p.calls = append(p.calls, fmt.Sprintf("stale tap %s", p.state))
+			return "stale\nThe screen changed since you read it. Nothing was done.", nil
+		}
+		var l string
+		if ref == 0 {
+			l = p.labelAt(args["x"].(int), args["y"].(int))
+		} else {
+			l = p.label(ref)
+		}
 		p.calls = append(p.calls, fmt.Sprintf("tap %s %q", p.state, l))
 		p.move("tap", l)
 		return "settled", nil

@@ -208,6 +208,15 @@ Guide reads the request by rules and follows the written steps in
   screen; drivers' offers handed to the person) book through the common
   screens. A sign-in OTP is not taken for a driver's. Automated:
   `generic_test.go`.
+- **A tap the app ignores (Pavan's report, 2026-12-04).** Ola's home with
+  "నాకు mindspace కి cab book chey", through the phone's own core: when the
+  recent Mindspace row takes the tap, Guide reads the fares; when it
+  doesn't, Guide types "Mindspace" in the search bar and picks the
+  suggestion. Only Mini is a cab, so the one question is "Book Ola Mini for
+  ₹246?", and a yes taps Book Mini with no second card and no handover. An
+  app that takes no tap at all is left out with a line in the summary.
+  Automated: `internal/standalone/ola_play_test.go` (`-tags play`),
+  `generic_test.go`, and `TestPickedRide` in the gateway.
 - Automated: these run against a fake phone in `internal/flow` and
   `internal/pilot` (flow_test.go, generic_test.go, flowmodel_test.go), in
   both builds: pass.
@@ -219,12 +228,14 @@ Guide reads the request by rules and follows the written steps in
 
 1. Install the APK. Turn on Guide's accessibility service.
 2. Ask for a ride, by voice.
-3. Check the comparison card. Pick one.
-4. When the booking card shows the ride and fare, tap **Deny**. Nothing is
-   booked.
-5. To test the full flow, pick the cheapest short trip and let it book. If
+3. Check the ride card. Your pick, or your yes to the one ride, books it:
+   Guide asks nothing more unless the fare went up. To try it without
+   booking, answer **No**.
+4. To test the full flow, pick the cheapest short trip and let it book. If
    you don't want the ride, cancel while it is still looking for a driver.
    Check the app's cancel screen for a fee first.
+5. If an app was left out, its screens are in the app's `flow-dumps`
+   folder: send them over to fix its flow.
 
 Record your screen with Android's own screen recorder (Quick Settings ›
 Screen record) to keep a video of each run.

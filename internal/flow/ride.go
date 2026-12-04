@@ -150,6 +150,15 @@ func (e *Engine) Ride(ctx context.Context, in Intent) (Outcome, error) {
 		case errors.Is(err, ErrMissing):
 		case errors.Is(err, ErrSignIn):
 			left = append(left, e.Lang.sayf(sayNeedSignIn, a.Name))
+		case errors.As(err, new(*CantDrive)):
+			var cd *CantDrive
+			errors.As(err, &cd)
+			e.log().Warn("flow: app left out", "app", a.Name, "why", cd.Why)
+			if cd.Stuck {
+				left = append(left, e.Lang.sayf(sayAppStuck, a.Name))
+			} else {
+				left = append(left, e.Lang.sayf(sayAppUnknown, a.Name))
+			}
 		case errors.Is(err, ErrStopped), errors.Is(err, ErrOffline):
 			return Outcome{}, err
 		default:
@@ -166,11 +175,14 @@ func (e *Engine) Ride(ctx context.Context, in Intent) (Outcome, error) {
 	if len(opts) > 6 {
 		opts = opts[:6]
 	}
-	labels := make([]string, len(opts))
-	for i, f := range opts {
-		labels[i] = f.Option()
+	// The one question: which ride (or, with one, whether to book it).
+	// The person's pick is the booking's yes too: Guide books it without
+	// asking again while the app shows that ride at that fare.
+	summary := e.Lang.say(sayPickRide)
+	if len(opts) == 1 {
+		summary = e.Lang.sayf(sayBookOne, opts[0].Option())
 	}
-	i, err := e.Ask(ctx, e.Lang.say(sayPickRide), e.Lang.sayf(sayPickRideDetails, in.To), labels)
+	i, err := e.AskRides(ctx, summary, e.Lang.sayf(sayPickRideDetails, in.To), opts)
 	if err != nil {
 		return Outcome{}, err
 	}
@@ -266,7 +278,9 @@ func (e *Engine) fares(ctx context.Context, a *App, vars map[string]string) ([]F
 	if err := e.Launch(ctx, a); err != nil {
 		return nil, err
 	}
+	e.collecting = true
 	s, _, err := e.Reach(ctx, a, []string{"fares"}, vars, reachFares)
+	e.collecting = false
 	if err != nil {
 		return nil, err
 	}

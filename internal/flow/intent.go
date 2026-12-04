@@ -37,7 +37,8 @@ var (
 	filler = []string{
 		"book", "booking", "please", "pls", "a", "an", "the", "me", "for", "ride", "get", "call", "need", "want", "i",
 		"now", "immediately", "quick", "by", "on", "in", "via", "using", "with", "go", "going", "take", "order", "buy",
-		"cheyyi", "cheyyandi", "chey", "cheyi", "cheyandi", "చెయ్యి", "చేయి", "చేయండి", "చెయ్యండి", "బుక్", "బుక్‌",
+		"cheyyi", "cheyyandi", "chey", "cheyi", "cheyandi", "చెయ్యి", "చేయి", "చేయండి", "చెయ్యండి",
+		"cheyyu", "cheyu", "cheyy", "చెయ్", "చేయ్", "చెయ్యు", "చేయు", "చెయ్యవా", "చేయవా", "cheyyava", "cheyava", "బుక్", "బుక్‌",
 		"kavali", "kaavali", "kaavaali", "కావాలి", "vellali", "vellaali", "veltanu", "వెళ్ళాలి", "వెళ్లాలి", "వెళ్తాను",
 		"lo", "లో", "naaku", "naku", "నాకు", "maaku", "maku", "మాకు", "maa", "మా", "naa", "నా", "oka", "ఒక", "okati", "ఒకటి", "teppinchu", "teppinchandi", "తెప్పించు",
 		"తెప్పించండి", "konu", "konandi", "కొను", "కొనండి", "pampu", "పంపు", "ippudu", "ఇప్పుడు", "vehicle", "ride",
