@@ -230,7 +230,11 @@ words like "Close" that the app's own screens also have.
    screen Guide hands over or gets stuck on is written to the log as
    `flow: screen dump`, with every element's role, label, id and position.
    On the phone each dump is also saved as a text file in the app's
-   `flow-dumps` folder; on a computer, set `GUIDE_FLOW_DUMPS=/some/folder`.
+   `flow-dumps` folder, with a trace of every run (each screen Guide read,
+   which of the app's screens it took it for, and every tap and typing
+   with the phone's answer). **Settings › Send app screens** puts the
+   newest of them in one file in Downloads and opens the share sheet. On
+   a computer, set `GUIDE_FLOW_DUMPS=/some/folder`.
 2. **Write the `when` from what's always there** on that screen: an id if
    the app has one, otherwise a heading. Avoid prices, names and times.
 3. **Write the steps.** Prefer ids, then exact words, then role and area.

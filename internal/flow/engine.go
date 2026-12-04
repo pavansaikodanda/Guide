@@ -64,6 +64,10 @@ type Engine struct {
 	tries int
 	// lastTap says why the last tap was not done, for the dump.
 	lastTap string
+	// trace is this run's record, saved to DumpDir at the end: every
+	// screen the flow told apart and every action with its answer, so a
+	// run that went wrong on a phone can be fixed from it (trace.go).
+	trace *tracer
 }
 
 // CantDrive: while reading fares, a screen of an app that Guide could not
@@ -119,12 +123,14 @@ func (e *Engine) call(ctx context.Context, name string, args map[string]any) (*S
 		}
 		text, err := e.T.Call(ctx, name, args)
 		if err != nil {
+			e.traceCall(name, args, nil, err)
 			if ctx.Err() != nil {
 				return nil, ErrStopped
 			}
 			return nil, err
 		}
 		s := Parse(text)
+		e.traceCall(name, args, s, nil)
 		switch s.Status {
 		case "approval_pending":
 			if s.Approval == "" {
@@ -390,6 +396,7 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 			return s, nil, err
 		}
 		def := a.Identify(s)
+		e.traceScreen(a, s, def, goals)
 		if done, err := e.interrupt(ctx, a, s, def); err != nil {
 			return s, def, err
 		} else if done {

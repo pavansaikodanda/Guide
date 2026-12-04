@@ -163,6 +163,12 @@
     <string name="phone_autostart_desc">Lets Guide start again when this phone stops it.</string>
     <string name="phone_section_about">About</string>
     <string name="phone_version">Version</string>
+    <string name="phone_dumps">Send app screens</string>
+    <string name="phone_dumps_desc">The screens Guide saw in the apps on its last tasks, to fix an app it couldn\'t get through. Saved to Downloads, then you choose where to send it.</string>
+    <string name="phone_dumps_subject">Guide: app screens</string>
+    <string name="phone_dumps_none">No screens saved yet. Run a task first.</string>
+    <string name="phone_dumps_failed">Couldn\'t save the screens.</string>
+    <string name="phone_dumps_saved">Saved in Downloads.</string>
     <string name="phone_later">Later</string>
 
     <!-- A task's steps in Activity, worded as desktop Pinky words them

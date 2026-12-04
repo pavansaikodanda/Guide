@@ -94,7 +94,10 @@ class SettingsActivity : Activity() {
         addGroup(col, R.string.phone_section_phone, *phoneRows.toTypedArray())
 
         val version = look.row(getString(R.string.phone_version), "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-        addGroup(col, R.string.phone_section_about, version.view)
+        val dumps = look.row(getString(R.string.phone_dumps), desc = getString(R.string.phone_dumps_desc)) {
+            DumpShare.share(this)
+        }
+        addGroup(col, R.string.phone_section_about, version.view, dumps.view)
 
         look.setScreen(col)
     }

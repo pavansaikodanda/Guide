@@ -24,7 +24,8 @@ var (
 		"Where to", "Where are you going", "Where do you want to go", "Where would you like to go",
 		"Search destination", "Search for a destination", "Search drop", "Enter destination", "Enter drop",
 		"Drop location", "Drop point", "Your destination", "Going to", "Choose destination", "Set destination",
-		"Add destination",
+		"Add destination", "Search location", "Search for a location", "Search for a place", "Search places",
+		"Enter location", "Enter a location", "Drop off", "Dropoff", "Drop-off", "Where to go",
 		"ఎక్కడికి", "గమ్యస్థానం", "డ్రాప్",
 		"कहाँ जाना है", "कहां जाना है", "मंज़िल", "गंतव्य", "ड्रॉप",
 	}
@@ -154,12 +155,12 @@ var genericRide = func() []ScreenDef {
 		},
 		{
 			// The search opened with its field already focused, and no word
-			// on it: the drop goes there.
+			// on it: the drop goes there. The keyboard may or may not be
+			// reported: some phones don't.
 			Name: "focused field",
 			When: When{
-				Keyboard: "shown",
-				All:      []Target{{Role: "input", State: "focused"}},
-				None:     []Target{{Role: "input", State: "focused", Text: pickupWords, Loose: true}},
+				All:  []Target{{Role: "input", State: "focused"}},
+				None: []Target{{Role: "input", State: "focused", Text: pickupWords, Loose: true}},
 			},
 			Do: map[string][]Action{"*": {
 				{Type: "${drop}", Into: &Target{Role: "input", State: "focused"}},

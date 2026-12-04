@@ -34,6 +34,13 @@ const (
 // Run does what the person asked: a ride or shopping, by rules and the
 // app flows. saved are their own places, from their notes.
 func (e *Engine) Run(ctx context.Context, task string, saved []Saved) Outcome {
+	e.startTrace(task)
+	out := e.run(ctx, task, saved)
+	e.endTrace(out)
+	return out
+}
+
+func (e *Engine) run(ctx context.Context, task string, saved []Saved) Outcome {
 	e.saved = saved
 	in := ParseIntent(task, saved)
 	e.Lang = in.Lang

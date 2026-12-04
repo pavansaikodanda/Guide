@@ -3,6 +3,8 @@ package flow
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -330,6 +332,27 @@ func TestPlaceCovers(t *testing.T) {
 	} {
 		if got := placeCovers(c.place, c.label); got != c.want {
 			t.Errorf("placeCovers(%q, %q) = %v", c.place, c.label, got)
+		}
+	}
+}
+
+// A run with DumpDir set leaves its trace there: each screen and each
+// action with the phone's answer.
+func TestRunLeavesATrace(t *testing.T) {
+	p := newFakePhone(t)
+	rapidoTrip(p)
+	p.answers = []string{"Rapido Auto ₹95 · 3 min"}
+	e := testEngine(t, p)
+	e.DumpDir = t.TempDir()
+	e.Run(context.Background(), "Book an auto to Ameerpet", nil)
+	files, _ := filepath.Glob(filepath.Join(e.DumpDir, "*-trace.txt"))
+	if len(files) != 1 {
+		t.Fatalf("traces: %v", files)
+	}
+	b, _ := os.ReadFile(files[0])
+	for _, want := range []string{`task "Book an auto to Ameerpet"`, "Rapido: screen", `phone_type`, `"Ameerpet"`, "end: done=true"} {
+		if !strings.Contains(string(b), want) {
+			t.Errorf("trace lacks %q:\n%s", want, b)
 		}
 	}
 }

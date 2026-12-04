@@ -10,4 +10,9 @@
     <string name="consent_off">ఏ పనినైనా ఎప్పుడైనా ఆపవచ్చు, Android సెట్టింగ్స్‌లో ఈ సర్వీస్‌ను ఎప్పుడైనా ఆపేయవచ్చు.</string>
     <string name="consent_accept">ఒప్పుకుంటున్నాను, ఆన్ చేయండి</string>
     <string name="consent_decline">ఇప్పుడు కాదు</string>
+    <string name="phone_dumps">యాప్ స్క్రీన్లు పంపండి</string>
+    <string name="phone_dumps_desc">గత పనుల్లో యాప్‌లలో గైడ్ చూసిన స్క్రీన్లు, అది దాటలేని యాప్‌ను సరిచేయడానికి. Downloads లో సేవ్ అవుతాయి, తర్వాత ఎవరికి పంపాలో మీరే ఎంచుకుంటారు.</string>
+    <string name="phone_dumps_none">ఇంకా స్క్రీన్లు ఏవీ లేవు. ముందు ఒక పని చేయించండి.</string>
+    <string name="phone_dumps_failed">స్క్రీన్లు సేవ్ చేయలేకపోయాను.</string>
+    <string name="phone_dumps_saved">Downloads లో సేవ్ చేశాను.</string>
 </resources>
