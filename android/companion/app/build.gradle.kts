@@ -5,7 +5,8 @@ plugins {
     id("com.android.application")
 }
 
-// versionName is Pinky's version (cmd/pinky/mygo.json). versionCode is the
+// versionName is Pinky's version (cmd/pinky/mygo.json), or for a dev build
+// the git tag (below). versionCode is the
 // number of commits up to the latest one that changed the companion (this
 // Gradle project, android/companion), so it moves only when the app does:
 // a Pinky release that leaves the companion alone bundles the same build,
@@ -25,12 +26,6 @@ plugins {
 // count of all commits (git rev-list --count HEAD); the commit that made the
 // change is itself a companion change, so it, and every build after it,
 // counts above every build of before.
-val companionVersionName: String = providers
-    .fileContents(rootProject.layout.projectDirectory.file("../../cmd/pinky/mygo.json"))
-    .asText
-    .map { (JsonSlurper().parseText(it) as Map<*, *>)["version"] as String }
-    .get()
-
 fun git(vararg args: String): String? = try {
     val out = providers.exec {
         commandLine("git", *args)
@@ -40,6 +35,20 @@ fun git(vararg args: String): String? = try {
 } catch (_: Exception) {
     null
 }
+
+// Guide's releases are tags (v0.5.1) while mygo.json stays at 0.0.0-dev:
+// a build of a tag is named after it, a build after one after the tag and
+// the commits since ("0.5.1-2-gabc1234"), so the app and the screens it
+// sends say which build it is.
+val companionVersionName: String = providers
+    .fileContents(rootProject.layout.projectDirectory.file("../../cmd/pinky/mygo.json"))
+    .asText
+    .map { (JsonSlurper().parseText(it) as Map<*, *>)["version"] as String }
+    .get()
+    .let { v ->
+        if (v != "0.0.0-dev") v
+        else git("describe", "--tags", "--match", "v[0-9]*")?.takeIf { it.isNotEmpty() }?.removePrefix("v") ?: v
+    }
 
 val companionVersionCode: Int = providers.gradleProperty("pinky.versionCode").orNull?.toInt() ?: run {
     if (git("rev-parse", "--is-shallow-repository") == "true") {

@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pavansaikodanda/Guide/internal/policy"
 )
 
 // olaHome is Ola's first screen as it was on Pavan's phone when Guide
@@ -354,5 +356,53 @@ func TestRunLeavesATrace(t *testing.T) {
 		if !strings.Contains(string(b), want) {
 			t.Errorf("trace lacks %q:\n%s", want, b)
 		}
+	}
+}
+
+func TestElsewhere(t *testing.T) {
+	if ownScreenRule != policy.RulePinkyApps {
+		t.Fatalf("ownScreenRule %q, policy says %q", ownScreenRule, policy.RulePinkyApps)
+	}
+	ola := &App{Name: "Ola", Package: "com.olacabs.customer"}
+	hidden := func(rule string) *Screen {
+		return &Screen{App: "blocked app", Message: `The foreground app is blocked by the rule "` + rule + `"; Guide hides its screen.`}
+	}
+	for _, c := range []struct {
+		s    *Screen
+		want bool
+	}{
+		{hidden(policy.RulePinkyApps), true},
+		{hidden("Finance apps"), false},
+		{&Screen{App: "Launcher", AppID: "com.google.android.apps.nexuslauncher"}, true},
+		{&Screen{App: "Ola", AppID: "com.olacabs.customer"}, false},
+		{&Screen{App: "Google Play services", AppID: "com.google.android.gms"}, false},
+		{&Screen{}, false},
+	} {
+		if got := elsewhere(ola, c.s); got != c.want {
+			t.Errorf("elsewhere(%+v) = %v", c.s, got)
+		}
+	}
+}
+
+// The person may send the screens while the phone is handed over: the
+// trace is on disk by then.
+func TestHandoffSavesTheTrace(t *testing.T) {
+	p := newFakePhone(t)
+	e := testEngine(t, p)
+	e.DumpDir = t.TempDir()
+	e.startTrace("Book a cab to Mindspace")
+	saved := ""
+	p.handedOver = func() {
+		files, _ := filepath.Glob(filepath.Join(e.DumpDir, "*-trace.txt"))
+		if len(files) == 1 {
+			b, _ := os.ReadFile(files[0])
+			saved = string(b)
+		}
+	}
+	if _, err := e.Handoff(context.Background(), "a screen the flow does not know"); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(saved, `task "Book a cab to Mindspace"`) || !strings.Contains(saved, "hand over: a screen the flow does not know") {
+		t.Fatalf("trace at the handoff: %q", saved)
 	}
 }

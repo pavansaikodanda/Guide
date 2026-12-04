@@ -28,9 +28,11 @@ type fakePhone struct {
 	answers []string
 	// onHandoff is the state the person leaves the phone in.
 	onHandoff string
-	calls     []string
-	asked     []map[string]any
-	handoffs  []string
+	// handedOver runs at each handoff, before the person hands back.
+	handedOver func()
+	calls      []string
+	asked      []map[string]any
+	handoffs   []string
 	// afterObserve: "state" → the state the next read finds, for screens
 	// that change by themselves (a driver accepting).
 	afterObserve map[string]string
@@ -193,6 +195,9 @@ func (p *fakePhone) Call(ctx context.Context, name string, args map[string]any) 
 		reason, _ := args["reason"].(string)
 		p.handoffs = append(p.handoffs, reason)
 		p.calls = append(p.calls, "handoff")
+		if p.handedOver != nil {
+			p.handedOver()
+		}
 		if p.onHandoff != "" {
 			p.state = p.onHandoff
 		}

@@ -363,6 +363,10 @@ func (e *Engine) AskPlan(ctx context.Context, summary string, apps []string, max
 // what they said, if anything.
 func (e *Engine) Handoff(ctx context.Context, reason string) (string, error) {
 	e.note("hand over: %s", reason)
+	if e.trace != nil {
+		e.trace.add("hand over: %s", reason)
+		e.saveTrace(e.trace)
+	}
 	s, err := e.call(ctx, "phone_handoff", map[string]any{"reason": reason})
 	if err != nil {
 		return "", err
@@ -380,6 +384,7 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 	visits := map[string]int{}
 	unknown := 0
 	last := "" // the screen acted on last
+	reopened := 0
 	e.tries = 0
 	for {
 		if time.Now().After(deadline) {
@@ -400,6 +405,18 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 		if done, err := e.interrupt(ctx, a, s, def); err != nil {
 			return s, def, err
 		} else if done {
+			continue
+		}
+		if def == nil && reopened < maxReopen && elsewhere(a, s) {
+			// Guide's own screen, or another app, is in front: the app went
+			// behind it (a card or the request left in front, or the app
+			// closed). Open it again before calling the screen unknown.
+			reopened++
+			e.note("%s is not in front (%s): open it again", a.Name, s.App)
+			if err := e.Launch(ctx, a); err != nil {
+				return s, nil, err
+			}
+			e.sleep(ctx)
 			continue
 		}
 		if def == nil {
@@ -691,6 +708,35 @@ func (e *Engine) stuck(ctx context.Context, a *App, s *Screen, why string) error
 	return e.unknownScreen(ctx, a, s, why)
 }
 
+// maxReopen is how often Reach opens the app again when another screen is
+// in front of it.
+const maxReopen = 2
+
+// ownScreenRule is the gateway's rule that hides Guide's own screens
+// (policy.RulePinkyApps).
+const ownScreenRule = "Guide's own apps"
+
+// overApps sit over the app they serve (a permission or location dialog):
+// opening the app again would not move them.
+var overApps = map[string]bool{
+	"android": true, "com.android.systemui": true, "com.google.android.gms": true,
+	"com.android.permissioncontroller": true, "com.google.android.permissioncontroller": true,
+}
+
+// elsewhere reports whether the screen in front is not the app a's, in a
+// way that opening a again fixes: Guide's own screen, which the gateway
+// hides, or another app such as the home screen. A screen hidden by any
+// other rule (a payment app, an app the person blocked) is the person's.
+func elsewhere(a *App, s *Screen) bool {
+	if a == nil || s == nil || a.Package == "" {
+		return false
+	}
+	if s.AppID == "" {
+		return s.App == "blocked app" && strings.Contains(s.Message, ownScreenRule)
+	}
+	return s.AppID != a.Package && !overApps[s.AppID]
+}
+
 // unknownScreen hands the person a screen the flow does not know: it never
 // guesses. They carry on themselves and hand it back (Resume), and the flow
 // reads the screen again.
@@ -734,6 +780,9 @@ func dumpText(s *Screen) string {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "app %s (%s) %dx%d keyboard=%v\n", s.App, s.AppID, s.Width, s.Height, s.Keyboard)
+	if s.Message != "" {
+		fmt.Fprintf(&b, "note %q\n", firstLine(s.Message))
+	}
 	for _, ev := range s.Events {
 		fmt.Fprintf(&b, "event %q\n", ev)
 	}

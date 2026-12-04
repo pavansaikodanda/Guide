@@ -221,6 +221,12 @@ fare, a sign-in. Each has a `when` and a `do`:
   It never signs in.
 - `handoff`: hands the screen over.
 
+When Guide's own screen or another app is in front of the app a flow is
+driving (a card or the request left on top, or the app closed), Guide
+opens the app again, up to twice, before it calls the screen unknown. A
+permission or location dialog, or an app hidden by any other rule, such
+as a payment app, is left alone.
+
 `"unknown": true` keeps a rule to screens that aren't the app's own, for
 words like "Close" that the app's own screens also have.
 
@@ -232,9 +238,13 @@ words like "Close" that the app's own screens also have.
    On the phone each dump is also saved as a text file in the app's
    `flow-dumps` folder, with a trace of every run (each screen Guide read,
    which of the app's screens it took it for, and every tap and typing
-   with the phone's answer). **Settings › Send app screens** puts the
-   newest of them in one file in Downloads and opens the share sheet. On
-   a computer, set `GUIDE_FLOW_DUMPS=/some/folder`.
+   with the phone's answer). The trace is saved at the end of the run and
+   at each hand-over, so it is there while the person still holds the
+   phone. A screen the gateway hides (Guide's own, or an app a rule
+   blocks) shows as `app blocked app ()` with a `note` naming the rule.
+   **Settings › Send app screens** puts the newest of them in one file in
+   Downloads and opens the share sheet. On a computer, set
+   `GUIDE_FLOW_DUMPS=/some/folder`.
 2. **Write the `when` from what's always there** on that screen: an id if
    the app has one, otherwise a heading. Avoid prices, names and times.
 3. **Write the steps.** Prefer ids, then exact words, then role and area.

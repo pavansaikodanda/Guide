@@ -76,13 +76,23 @@ func on(e screen.Element, p screen.Point) bool { return e.Bounds.Contains(p) }
 // olaPhone is a phone with Ola on its home screen. rowWorks says whether
 // the Mindspace row takes a tap; barWorks whether the search bar does.
 func olaPhone(rowWorks, barWorks bool) *fake.Device {
+	return olaPhoneFrom(olaHome, rowWorks, barWorks, nil)
+}
+
+// olaPhoneFrom starts on the screen start; launch, when set, answers each
+// launch of an app with the screen it brings (nil: the screen stays).
+func olaPhoneFrom(start *screen.Screen, rowWorks, barWorks bool, launch func() *screen.Screen) *fake.Device {
 	dev := fake.NewDevice("pixel", "Pixel 9")
 	dev.AddApp(driver.App{ID: "com.olacabs.customer", Name: "Ola"})
-	dev.SetScreen(olaHome)
-	cur := olaHome
+	dev.SetScreen(start)
+	cur := start
 	dev.OnInput(func(a fake.Action) {
 		next := cur
 		switch {
+		case a.Kind == "launch" && launch != nil:
+			if s := launch(); s != nil {
+				next = s
+			}
 		case a.Kind == "tap" && cur == olaHome && rowWorks && on(olaRow, a.P):
 			next = olaFares
 		case a.Kind == "tap" && cur == olaHome && barWorks && on(olaBar, a.P):
@@ -166,5 +176,28 @@ func TestPlayCoreOlaTakesNoTap(t *testing.T) {
 	st := sub.until("the end", func(s State) bool { return len(s.Needs) > 0 || (s.Agent != nil && !s.Agent.Running) })
 	if len(st.Needs) > 0 || !strings.Contains(st.Agent.Summary, "Ola") || !strings.Contains(st.Agent.Summary, "వదిలేశాను") {
 		t.Fatalf("needs %+v, agent %+v", st.Needs, st.Agent)
+	}
+}
+
+// Pavan's file of 2026-12-04 13:12: after Guide opened Ola, the screen it
+// read was its own (the gateway hides it as "blocked app"), three times,
+// and it handed the phone over. Guide now opens the app again.
+func TestPlayCoreOlaBehindGuidesOwnScreen(t *testing.T) {
+	own := &screen.Screen{Width: 1080, Height: 2400, Orientation: "portrait",
+		App:      screen.App{ID: "app.pinky.companion", Name: "Guide"},
+		Elements: []screen.Element{olaElement("text", "నాకు mindspace కి cab book chey", 48, 600, 984, 80)}}
+	launches := 0
+	dev := olaPhoneFrom(own, false, true, func() *screen.Screen {
+		launches++
+		if launches == 2 {
+			return olaHome
+		}
+		return nil
+	})
+	_, sub := runOla(t, dev)
+	st := sub.until("a question", func(s State) bool { return len(s.Needs) > 0 || (s.Agent != nil && !s.Agent.Running) })
+	wantMini(t, st)
+	if launches < 2 {
+		t.Fatalf("launches %d", launches)
 	}
 }

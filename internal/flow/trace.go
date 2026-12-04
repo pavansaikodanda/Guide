@@ -61,6 +61,16 @@ func (e *Engine) endTrace(out Outcome) {
 	}
 	t.full = false
 	t.add("end: done=%v %q", out.Done, out.Summary)
+	e.saveTrace(t)
+}
+
+// saveTrace writes the trace so far. A run that hands the phone over
+// writes it then too, as the person may send the screens before handing
+// it back.
+func (e *Engine) saveTrace(t *tracer) {
+	if t == nil || e.DumpDir == "" {
+		return
+	}
 	if err := os.MkdirAll(e.DumpDir, 0o700); err != nil {
 		return
 	}
