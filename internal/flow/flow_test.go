@@ -135,7 +135,7 @@ func TestRideNoDriverBooksAnotherAppWithOneYes(t *testing.T) {
 	p.afterObserve["ola search"] = "ola assigned"
 	p.add("ola assigned", ola, el("text", "Your ride is confirmed", 540, 300), el("text", "OTP", 300, 600), el("text", "7310", 500, 600),
 		el("text", "Suresh Reddy", 400, 900), el("text", "TS 10 UB 4455", 400, 980))
-	p.answers = []string{"Rapido Auto ₹95 · 3 min", "yes"}
+	p.answers = []string{"Best price · Rapido Auto ₹95 · 3 min", "yes"}
 	e := testEngine(t, p)
 	out := e.Run(context.Background(), "Book an auto to Ameerpet", nil)
 	if !out.Done || !strings.Contains(out.Summary, "Ola") || !strings.Contains(out.Summary, "7 3 1 0") {

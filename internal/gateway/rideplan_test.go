@@ -187,3 +187,54 @@ func TestPickedRide(t *testing.T) {
 		t.Error("another app went through")
 	}
 }
+
+// "All of them" books one ride in each app, each at its own fare or less.
+func TestAllRides(t *testing.T) {
+	g := &Gateway{policy: policy.Default()}
+	rides, msg := cleanRides([]RideOption{
+		{App: "Rapido", Ride: "Cab Economy", Fare: 210, Min: 4, Tag: "best", All: true},
+		{App: "Uber", Ride: "Go", Fare: 232, Min: 2, Tag: "quickest", All: true},
+		{App: "Ola", Ride: "Mini", Fare: 246, All: true},
+		{App: "Ola", Ride: "Auto", Fare: 148},
+	})
+	if msg != "" || rides[0].label() != "Best price · Rapido Cab Economy ₹210 · 4 min" || rides[1].label() != "Quickest · Uber Go ₹232 · 2 min" {
+		t.Fatalf("rides %+v %q", rides, msg)
+	}
+	if _, msg := cleanRides([]RideOption{{App: "Ola", Ride: "Mini", Fare: 246, Tag: "free"}}); msg == "" {
+		t.Error("an unknown tag was taken")
+	}
+	label, plan, ok := allRides(rides)
+	if !ok || label != "All 3: Rapido, Uber, Ola · first driver wins" || plan.MaxBookings != 3 {
+		t.Fatalf("all %q %+v %v", label, plan, ok)
+	}
+	if _, _, ok := allRides(rides[2:]); ok {
+		t.Error("an all-of-them answer with one app")
+	}
+	row := func(app screen.App, ride, fare string) screen.Screen {
+		return screen.Screen{App: app, Elements: []screen.Element{
+			{Label: ride, Bounds: screen.Rect{X: 100, Y: 1770, W: 300, H: 60}}, {Label: fare, Bounds: screen.Rect{X: 820, Y: 1770, W: 160, H: 60}},
+		}}
+	}
+	book := func(l *lease, cur screen.Screen, label string) bool {
+		target := screen.Element{Role: screen.RoleButton, Label: label, Bounds: screen.Rect{X: 48, Y: 2200, W: 984, H: 120}}
+		cur.Elements = append(append([]screen.Element(nil), cur.Elements...), target)
+		p := &prep{target: &target, input: policy.Input{Op: policy.OpTap, App: cur.App, Target: &target, Screen: &cur}}
+		v := g.policy.Evaluate(p.input)
+		return v.Decision == policy.Ask && g.planCovers(l, v, p, &cur)
+	}
+	ola := screen.App{Name: "Ola", ID: "com.olacabs.customer"}
+	uber := screen.App{Name: "Uber", ID: "com.ubercab"}
+	l := &lease{ride: &plan}
+	if !book(l, row(ola, "Mini", "₹246"), "Book Mini") {
+		t.Fatal("Ola's ride at its fare still asks")
+	}
+	if book(l, row(ola, "Mini", "₹246"), "Book Mini") {
+		t.Error("a second booking in Ola went through")
+	}
+	if book(l, row(uber, "Go", "₹246"), "Confirm Go") {
+		t.Error("Uber above its own fare went through")
+	}
+	if !book(l, row(uber, "Go", "₹232"), "Confirm Go") {
+		t.Error("Uber's ride at its fare still asks")
+	}
+}

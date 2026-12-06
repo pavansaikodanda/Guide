@@ -13,9 +13,10 @@ import android.view.accessibility.AccessibilityWindowInfo
  *
  * This is one of several walls (docs/notes/standalone-phone.md, "Prototype
  * results"): the gateway refuses every action while Pinky's screen is in
- * front, and the controls are marked accessibilityDataSensitive, so they
- * are hidden from this service and, on Android 15 and later, drop the
- * touches it injects.
+ * front, and the controls are marked accessibilityDataSensitive. That
+ * hides them from this service only while it is not an accessibility tool
+ * (res/values/bools.xml, accessibility_tool); Guide's is one, so that it
+ * can work apps like Ola, which leaves the gateway and this check.
  */
 class OwnUI(private val service: PinkyAccessibilityService) {
 

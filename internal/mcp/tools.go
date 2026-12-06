@@ -304,6 +304,8 @@ type rideIn struct {
 	Ride string `json:"ride" jsonschema:"The ride as the app names it, e.g. Mini."`
 	Fare int    `json:"fare" jsonschema:"The fare in rupees, as the app shows it."`
 	Min  int    `json:"min,omitempty" jsonschema:"Minutes away, when the app shows it."`
+	Tag  string `json:"tag,omitempty" jsonschema:"best (best price) or quickest, to mark the ride on its button."`
+	All  bool   `json:"all,omitempty" jsonschema:"Put this ride in the all-of-them answer, which Guide adds when two apps or more have one: picking it books each of them, and the extras are cancelled once a driver accepts."`
 }
 
 type ridePlanIn struct {
@@ -793,7 +795,7 @@ func pointArg(x, y *int, out **screen.Point) *sdk.CallToolResult {
 func rideOptions(in []rideIn) []gateway.RideOption {
 	var out []gateway.RideOption
 	for _, r := range in {
-		out = append(out, gateway.RideOption{App: r.App, Ride: r.Ride, Fare: r.Fare, Min: r.Min})
+		out = append(out, gateway.RideOption{App: r.App, Ride: r.Ride, Fare: r.Fare, Min: r.Min, Tag: r.Tag, All: r.All})
 	}
 	return out
 }

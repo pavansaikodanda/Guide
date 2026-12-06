@@ -5,4 +5,16 @@
          since tasks on the phone shipped; a build that turns it off keeps
          only desktop mode (docs/notes/android-app.md). -->
     <bool name="on_phone_ui">true</bool>
+    <!-- Whether the accessibility service is an accessibility tool
+         (isAccessibilityTool). Guide is: it works the phone for people who
+         can't, and ride apps such as Ola set filterTouchesWhenObscured,
+         which on Android 14 and later makes every view of theirs
+         accessibilityDataSensitive. A service that is not a tool then reads
+         an empty screen there and its taps are dropped. A tool also sees
+         Guide's own approval card and screens, so the walls that keep the
+         agent off them are the gateway (it refuses every action while
+         Guide is in front) and OwnUI (it refuses gestures on Guide's
+         windows and overlays). Google Play asks apps that set this to
+         declare that they are accessibility tools. -->
+    <bool name="accessibility_tool">true</bool>
 </resources>

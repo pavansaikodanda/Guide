@@ -51,8 +51,9 @@ import kotlin.math.abs
  *
  * The agent can never press them: their rects go to OwnUI, which refuses
  * gestures on them; the local driver hides these windows from the agent's
- * screen; and the views are accessibilityDataSensitive, so on Android 15
- * and later they also drop touches an accessibility service injects.
+ * screen; and the views are accessibilityDataSensitive, which keeps them
+ * from services that are not accessibility tools (this one is:
+ * res/values/bools.xml, accessibility_tool).
  */
 class Overlays(
     private val service: PinkyAccessibilityService,
@@ -971,9 +972,9 @@ class Overlays(
         lp.gravity = gravity
         lp.x = x
         lp.y = y
-        // The driver knows Pinky's own windows by this title: their content
-        // is accessibilityDataSensitive, so not even this service reads
-        // their package (internal/driver/android/local).
+        // The driver knows Pinky's own windows by this title, which holds
+        // whether or not this service can read their content
+        // (internal/driver/android/local).
         lp.title = service.packageName
         w.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> reportRects() }
         try {

@@ -55,6 +55,10 @@ type RidePlan struct {
 	// booking tap whose screen shows several fares is checked against that
 	// ride's fare.
 	Ride string
+	// Each, when set, is the rides of an "all of them" pick: one booking
+	// in each app, of that app's ride at its fare or less. It replaces
+	// Apps, MaxFare and Ride for the booking checks.
+	Each []RideOption
 
 	booked    int
 	cancelled int
@@ -91,7 +95,11 @@ func (r *RidePlan) key() string {
 	if r == nil {
 		return ""
 	}
-	return fmt.Sprintf("%s|%d|%d|%s", strings.Join(r.Apps, ","), r.MaxFare, r.MaxBookings, r.Ride)
+	k := fmt.Sprintf("%s|%d|%d|%s", strings.Join(r.Apps, ","), r.MaxFare, r.MaxBookings, r.Ride)
+	for _, o := range r.Each {
+		k += "|" + o.label()
+	}
+	return k
 }
 
 // title is the card's question.
@@ -109,9 +117,34 @@ func (r *RidePlan) title() string {
 
 // allowedMessage tells the agent what the yes allows.
 func (r *RidePlan) allowedMessage() string {
+	if len(r.Each) > 0 {
+		var rides []string
+		for _, o := range r.Each {
+			rides = append(rides, o.App+" "+o.Ride+" ₹"+strconv.Itoa(o.Fare))
+		}
+		return fmt.Sprintf("The person allowed booking all of these at once, one booking in each app at its fare or less as the screen shows it: %s, "+
+			"and cancelling the extras while the screen shows no fare or fee. A fare above that, a second booking in an app, a fee to cancel, "+
+			"or another app still asks; paying is still refused.", strings.Join(rides, ", "))
+	}
 	return fmt.Sprintf("The person allowed the ride plan: up to %d booking(s) in %s, each ₹%d or less as the screen shows it, "+
 		"and cancelling while the screen shows no fare or fee. A fare above the cap or not on the screen, a fee to cancel, "+
 		"or another app still asks; paying is still refused.", r.MaxBookings, joinApps(r.Apps, "and"), r.MaxFare)
+}
+
+// each is the app's ride in an "all of them" pick; nil when none.
+func (r *RidePlan) each(a screen.App) *RideOption {
+	for i := range r.Each {
+		if appIs(a, r.Each[i].App) {
+			return &r.Each[i]
+		}
+	}
+	return nil
+}
+
+func appIs(a screen.App, x string) bool {
+	name, id := strings.ToLower(a.Name), strings.ToLower(a.ID)
+	x = strings.ToLower(x)
+	return x == id || x == name || (name != "" && (strings.HasPrefix(name, x) || strings.HasPrefix(x, name)))
 }
 
 // hasApp reports whether the plan names the app.
@@ -167,17 +200,28 @@ func (g *Gateway) planCovers(l *lease, v policy.Verdict, p *prep, cur *screen.Sc
 		plan.cancelled++
 		return true
 	}
+	ride, maxFare := plan.Ride, plan.MaxFare
+	if len(plan.Each) > 0 {
+		o := plan.each(cur.App)
+		if o == nil {
+			return false
+		}
+		ride, maxFare = o.Ride, o.Fare
+	}
 	_, fare := rideChoice(cur, label)
-	if fare == "" && plan.Ride != "" {
-		fare = rowFare(cur, plan.Ride)
+	if fare == "" && ride != "" {
+		fare = rowFare(cur, ride)
 	}
 	if fare == "" {
 		at, ok := plan.lastBook[cur.App.ID]
 		return ok && time.Since(at) < planRideOn
 	}
 	n, ok := rupees(fare)
-	if !ok || n > plan.MaxFare || plan.booked >= plan.MaxBookings {
+	if !ok || n > maxFare || plan.booked >= plan.MaxBookings {
 		return false
+	}
+	if _, again := plan.lastBook[cur.App.ID]; again && len(plan.Each) > 0 {
+		return false // one booking in each app
 	}
 	plan.booked++
 	if plan.lastBook == nil {
@@ -196,11 +240,20 @@ type RideOption struct {
 	Ride string
 	Fare int // rupees, as the app shows it
 	Min  int // minutes away; 0 when not shown
+	// Tag marks the ride the flow thinks best: "best" (best price) or
+	// "quickest"; Guide words it on the button.
+	Tag string
+	// All puts the ride in the "all of them" answer: Guide adds it when
+	// two apps or more have a ride marked, one each.
+	All bool
 }
 
-// label is the option's button: "Ola Mini ₹246 · 4 min".
+// Ride tags, as the buttons say them.
+var rideTags = map[string]string{"best": "Best price · ", "quickest": "Quickest · "}
+
+// label is the option's button: "Ola Mini ₹246 · 4 min", after its tag.
 func (o RideOption) label() string {
-	s := o.App + " " + o.Ride + " ₹" + strconv.Itoa(o.Fare)
+	s := rideTags[o.Tag] + o.App + " " + o.Ride + " ₹" + strconv.Itoa(o.Fare)
 	if o.Min > 0 {
 		s += " · " + strconv.Itoa(o.Min) + " min"
 	}
@@ -230,6 +283,8 @@ func cleanRides(in []RideOption) ([]RideOption, string) {
 			return nil, fmt.Sprintf("Each ride's fare is 1 to %d rupees, as the app shows it.", maxPlanFare)
 		case o.Min < 0 || o.Min > 600:
 			return nil, "A ride's min is minutes away, 0 to 600."
+		case o.Tag != "" && rideTags[o.Tag] == "":
+			return nil, `A ride's tag is "best", "quickest" or none.`
 		}
 		if seen[strings.ToLower(o.label())] {
 			continue
@@ -239,6 +294,37 @@ func cleanRides(in []RideOption) ([]RideOption, string) {
 	}
 	return out, ""
 }
+
+// allRides is the "all of them" answer: the rides marked all, one in each
+// app, with its button and what picking it allows. ok is false when fewer
+// than two apps have one.
+func allRides(rides []RideOption) (string, RidePlan, bool) {
+	var each []RideOption
+	var apps []string
+	seen := map[string]bool{}
+	for _, o := range rides {
+		if !o.All || seen[strings.ToLower(o.App)] {
+			continue
+		}
+		seen[strings.ToLower(o.App)] = true
+		o.Tag = ""
+		each = append(each, o)
+		apps = append(apps, o.App)
+	}
+	if len(each) < 2 {
+		return "", RidePlan{}, false
+	}
+	most := 0
+	for _, o := range each {
+		most = max(most, o.Fare)
+	}
+	label := fmt.Sprintf("%s%d: %s · first driver wins", AllRidesLabel, len(each), strings.Join(apps, ", "))
+	return label, RidePlan{Apps: apps, MaxFare: most, MaxBookings: len(each), Each: each}, true
+}
+
+// AllRidesLabel starts the "all of them" button ("All 3: Ola, Uber, Rapido
+// · first driver wins").
+const AllRidesLabel = "All "
 
 // rowFare is the fare the screen shows beside a ride ("Mini" … "₹246"):
 // on the ride's own element, or on one level with it. "" when no fare is

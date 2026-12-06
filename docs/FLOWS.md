@@ -35,11 +35,17 @@ check one on a phone.
    my taps, so I left it out"). The screen is saved for whoever fixes the
    flow (below). Guide never taps something it can't name.
 4. **The person decides once.** They say where to; Guide reads every
-   app's fares and asks one question: which ride (cheapest first), or with
-   one ride, "Book Ola Mini for ₹246?". That pick is the booking's yes:
-   Guide's gateway writes the buttons and lets that one booking through
-   while the app shows that ride at that fare or less. A dearer fare, a
-   cancel with a fee, or booking on more apps asks again. Paying, adding
+   app's fares and asks one question on a compare card: the best price
+   first ("Best price · Rapido Auto ₹95 · 3 min"), the quickest next when
+   it is another ride, then each other app's ride of the same kind, then
+   the rest. When two apps or more have that kind of ride, the card ends
+   with "All 3: Rapido, Uber, Ola · first driver wins": Guide books it in
+   each app, keeps the first driver who accepts and cancels the others
+   while cancelling is free. With one ride it asks "Book Ola Mini for
+   ₹246?". That pick is the booking's yes: Guide's gateway writes the
+   buttons and lets that booking through (one per app for "all") while
+   the app shows that ride at that fare or less. A dearer fare, a cancel
+   with a fee, or booking on more apps asks again. Paying, adding
    money and banking apps stay refused by the same rules.
 
 A ride: open each ride app installed, reach its fare list, read every fare,

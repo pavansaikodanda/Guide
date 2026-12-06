@@ -40,6 +40,8 @@ const (
 	sayAppStuck
 	sayAppUnknown
 	sayBookOne
+	sayPickAll
+	sayNothingBooked
 	sayThisOne
 )
 
@@ -49,7 +51,7 @@ var sayings = map[saying][2]string{
 	sayTakeItFromHere: {"ఈ స్క్రీన్ నాకు తెలియదు. మీరు ఇక్కడి నుంచి కానివ్వండి, అయ్యాక 'కొనసాగించు' నొక్కండి.", "I don't know this screen. Please carry on from here, then tap Resume."},
 	sayWhichPlace:     {"%s: వీటిలో ఏది?", "Which one is %s?"},
 	sayFareChanged:    {"%s లో ఛార్జి ఇప్పుడు ₹%d అయింది. బుక్ చేయనా?", "%s now shows ₹%d. Book it?"},
-	sayPickRide:       {"ఏది బుక్ చేయాలి? తక్కువ ధర మొదట ఉంది.", "Which ride should I book? Cheapest first."},
+	sayPickRide:       {"ఏది బుక్ చేయాలి? మొదటిది తక్కువ ధర, తర్వాత త్వరగా వచ్చేది.", "Which ride should I book? Best price first, then the quickest."},
 	sayPickRideDetails: {"%s కి. డబ్బు మీరే కడతారు; నేను కట్టను.",
 		"To %s. You pay the driver yourself; I never pay."},
 	sayRidePlan: {"%s లో ఇంకా డ్రైవర్ దొరకలేదు. %s లో కూడా బుక్ చేయనా? ఒక్కోటి ₹%d లోపు. ముందు వచ్చిన తక్కువ ధర రైడ్ ఉంచి, మిగతావి ఉచితంగా రద్దు చేస్తాను.",
@@ -75,6 +77,8 @@ var sayings = map[saying][2]string{
 	sayNoItems:         {"%s దొరకలేదు.", "I couldn't find %s."},
 	sayDriverCancelled: {"డ్రైవర్ రద్దు చేశారు; మళ్ళీ బుక్ చేస్తున్నాను.", "The driver cancelled; booking again."},
 	sayCancelFee:       {"%s రద్దు చేస్తే ఛార్జి పడుతుంది. రద్దు చేయనా?", "Cancelling %s now costs a fee. Cancel it anyway?"},
+	sayPickAll:         {"'All' నొక్కితే %d యాప్‌లలోనూ బుక్ చేసి, ముందు వచ్చిన డ్రైవర్‌ని ఉంచి మిగతావి ఉచితంగా రద్దు చేస్తాను.", "'All' books it in all %d apps, keeps the first driver who accepts and cancels the others for free."},
+	sayNothingBooked:   {"ఏ యాప్‌లోనూ బుక్ కాలేదు.", "None of the apps took the booking."},
 	sayCancelledExtra:  {"మిగతా బుకింగ్‌లు రద్దు చేశాను: %s.", "I cancelled the other bookings: %s."},
 }
 

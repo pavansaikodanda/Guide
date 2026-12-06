@@ -178,28 +178,37 @@ func (e *Engine) Ride(ctx context.Context, in Intent) (Outcome, error) {
 	if len(fares) == 0 {
 		return Outcome{Summary: e.Lang.sayf(sayNoRides, strings.Join(left, " "))}, nil
 	}
-	opts := Cheapest(fares)
-	if len(opts) > 6 {
-		opts = opts[:6]
+	// The one question: every app's fare side by side, the best price
+	// and the quickest first, and "all of them" when two apps or more
+	// have the same kind of ride. The pick is the booking's yes too: Guide
+	// books it without asking again while the app shows that ride at that
+	// fare.
+	opts := compareRides(fares, 6)
+	if len(allOf(opts)) >= 2 && len(opts) > 5 {
+		opts = compareRides(fares, 5) // the card adds "all of them"
 	}
-	// The one question: which ride (or, with one, whether to book it).
-	// The person's pick is the booking's yes too: Guide books it without
-	// asking again while the app shows that ride at that fare.
 	summary := e.Lang.say(sayPickRide)
+	details := e.Lang.sayf(sayPickRideDetails, in.To)
 	if len(opts) == 1 {
 		summary = e.Lang.sayf(sayBookOne, opts[0].Option())
+	} else if n := len(allOf(opts)); n >= 2 {
+		details += " " + e.Lang.sayf(sayPickAll, n)
 	}
-	i, err := e.AskRides(ctx, summary, e.Lang.sayf(sayPickRideDetails, in.To), opts)
+	i, all, err := e.AskRides(ctx, summary, details, opts)
 	if err != nil {
 		return Outcome{}, err
 	}
 	if err := e.heard(in); err != nil {
 		return Outcome{}, err
 	}
+	if all {
+		rides := allOf(opts)
+		return e.race(ctx, rides, 0, vars, left, func(f Fare) int { return f.Rupee + 5 })
+	}
 	if i < 0 {
 		return Outcome{Summary: e.Lang.say(sayDeclined)}, nil
 	}
-	pick := opts[i]
+	pick := opts[i].Fare
 	if err := e.book(ctx, pick, vars, pick.Rupee+5); err != nil {
 		return Outcome{}, err
 	}
@@ -219,20 +228,20 @@ func (e *Engine) Ride(ctx context.Context, in Intent) (Outcome, error) {
 	// No driver in time: with the person's one yes, book the same kind of
 	// ride in the other apps too, up to half as much again as their pick.
 	maxFare := pick.Rupee * 3 / 2
-	var others []Fare
+	rides := []Fare{pick}
 	taken := map[string]bool{pick.App: true}
 	for _, f := range Cheapest(fares) {
 		if !taken[f.App] && f.Kind == pick.Kind && f.Rupee <= maxFare {
-			others = append(others, f)
+			rides = append(rides, f)
 			taken[f.App] = true
 		}
 	}
-	if len(others) == 0 {
+	if len(rides) == 1 {
 		return Outcome{Done: true, Summary: e.Lang.sayf(sayBookedNoDriver, pick.App, pick.Label)}, nil
 	}
-	names := []string{pick.App}
-	for _, o := range others {
-		names = append(names, o.App)
+	names := make([]string, len(rides))
+	for i, r := range rides {
+		names[i] = r.App
 	}
 	ok, err := e.AskPlan(ctx, e.Lang.sayf(sayRidePlan, pick.App, strings.Join(names[1:], ", "), maxFare),
 		names, maxFare, min(len(names)+maxRebooks, 6))
@@ -242,21 +251,33 @@ func (e *Engine) Ride(ctx context.Context, in Intent) (Outcome, error) {
 	if !ok {
 		return Outcome{Done: true, Summary: e.Lang.sayf(sayBookedNoDriver, pick.App, pick.Label)}, nil
 	}
-	bookedRides := []Fare{pick}
-	for _, o := range others {
-		if err := e.book(ctx, o, vars, maxFare); err != nil {
+	return e.race(ctx, rides, 1, vars, left, func(Fare) int { return maxFare })
+}
+
+// race books the rides not booked yet (the first booked of them), waits
+// for the first driver to accept in any, keeps that ride and cancels the
+// others while cancelling is free. askAbove is the fare above which a
+// booking asks again.
+func (e *Engine) race(ctx context.Context, rides []Fare, booked int, vars map[string]string, left []string, askAbove func(Fare) int) (Outcome, error) {
+	bookedRides := append([]Fare(nil), rides[:booked]...)
+	for _, o := range rides[booked:] {
+		if err := e.book(ctx, o, vars, askAbove(o)); err != nil {
 			if errors.Is(err, ErrStopped) {
 				return Outcome{}, err
 			}
-			e.log().Warn("flow: second booking", "app", o.App, "err", err)
+			e.log().Warn("flow: booking", "app", o.App, "err", err)
 			continue
 		}
 		bookedRides = append(bookedRides, o)
 	}
+	if len(bookedRides) == 0 {
+		return Outcome{Summary: e.Lang.say(sayNothingBooked)}, nil
+	}
+	first := bookedRides[0]
 	keep, d, err := e.firstDriver(ctx, bookedRides, vars)
 	if err != nil {
 		if errors.Is(err, errNoDriver) {
-			return Outcome{Done: true, Summary: e.Lang.sayf(sayBookedNoDriver, pick.App, pick.Label)}, nil
+			return Outcome{Done: true, Summary: e.Lang.sayf(sayBookedNoDriver, first.App, first.Label)}, nil
 		}
 		return Outcome{}, err
 	}

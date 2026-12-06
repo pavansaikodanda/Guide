@@ -30,9 +30,14 @@ already does and what only you can do in the Play Console.
   has **Not now** and **I agree, turn it on**. Only the second opens Android's
   Accessibility settings. If the service is turned on some other way
   without that agreement, it shows the screen and turns itself off.
-- **`isAccessibilityTool="false"`** in the service's config. Guide isn't a
-  tool for people with disabilities in Play's sense, so it doesn't claim to
-  be one.
+- **`isAccessibilityTool`** is on (`accessibility_tool` in
+  `res/values/bools.xml`). Ola, and any app that sets
+  `filterTouchesWhenObscured`, is hidden from a service that is not an
+  accessibility tool on Android 14 and later: Guide reads an empty screen
+  and its taps are dropped. Play reserves the flag for apps built for
+  people with disabilities and may refuse it for Guide. For a Play upload
+  without that claim, set `accessibility_tool` to false; Ola, and apps like
+  it, then stop working on Android 14 and later.
 - **Permissions removed:** `REQUEST_INSTALL_PACKAGES` (no self-updates)
   and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (no battery dialog).
 - **No AI calls and no API key.** The phone's core is built with the

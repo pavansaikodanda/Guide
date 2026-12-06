@@ -46,10 +46,10 @@ import android.widget.TextView
  *
  * Each screen's content and each dialog's content is
  * accessibilityDataSensitive and drops touches that come through another
- * app's window (sensitive), so the agent can neither read nor press them.
- * Only each window's root stays visible to Pinky's service, which must see
- * that Pinky is in front to keep agents off it (policy.IsPinkyScreen,
- * OwnUI).
+ * app's window (sensitive). Pinky's service is an accessibility tool
+ * (res/values/bools.xml), so it can still read them; it sees that Pinky is
+ * in front, and the gateway and OwnUI keep the agent off it
+ * (policy.IsPinkyScreen, OwnUI).
  */
 class Look(private val activity: Activity) {
 

@@ -55,7 +55,7 @@ The Go core is loaded once per process and cannot be unloaded. Turning on-phone 
 
 `policy.IsPinkyScreen` replaces `policy.StandaloneApp` and `IsStandalone`. It covers `app.pinky.companion` and `app.pinky.companion.dev` (and their clones), and the gateway blocks every action on them for every agent, from a computer or on the phone, whatever the task allows. Before, the gateway blocked only the prototype's package, so this is a change for desktop agents too: they can no longer open Pinky Companion's debug page. Nothing an agent does needs it.
 
-The other two walls stay as the prototype built them: the service refuses gestures on Pinky's windows and overlays (`OwnUI`), and Pinky's views are `accessibilityDataSensitive` and `filterTouchesWhenObscured`.
+The other two walls stay as the prototype built them: the service refuses gestures on Pinky's windows and overlays (`OwnUI`), and Pinky's views are `accessibilityDataSensitive` and `filterTouchesWhenObscured`. Guide's service is now an accessibility tool (`accessibility_tool` in `res/values/bools.xml`) so that it can work Ola, so `accessibilityDataSensitive` no longer hides Pinky's views from it; the gateway and `OwnUI` remain.
 
 ### Checked
 

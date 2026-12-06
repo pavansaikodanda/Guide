@@ -309,16 +309,23 @@ func (e *Engine) Ask(ctx context.Context, summary, details string, options []str
 	return 0, nil
 }
 
-// AskRides asks the person which ride to book, or with one ride whether
-// to book it: the pick's index, or -1 when they said no. Guide's gateway
-// writes the buttons, and the pick lets that one booking through without
-// another card.
-func (e *Engine) AskRides(ctx context.Context, summary, details string, fares []Fare) (int, error) {
-	rides := make([]map[string]any, len(fares))
-	for i, f := range fares {
-		rides[i] = map[string]any{"app": f.App, "ride": f.Label, "fare": f.Rupee}
-		if f.Min > 0 {
-			rides[i]["min"] = f.Min
+// AskRides asks the person to pick one of the rides, or with one ride
+// whether to book it: the pick's index, -1 when they said no, or all true
+// when they picked "all of them" (the rides marked All). Guide's gateway
+// writes the buttons, and the pick lets that booking (or one in each app
+// for all of them) through without another card.
+func (e *Engine) AskRides(ctx context.Context, summary, details string, choices []rideChoice) (i int, all bool, err error) {
+	rides := make([]map[string]any, len(choices))
+	for i, c := range choices {
+		rides[i] = map[string]any{"app": c.App, "ride": c.Label, "fare": c.Rupee}
+		if c.Min > 0 {
+			rides[i]["min"] = c.Min
+		}
+		if c.Tag != "" && len(choices) > 1 {
+			rides[i]["tag"] = c.Tag
+		}
+		if c.All {
+			rides[i]["all"] = true
 		}
 	}
 	args := map[string]any{"summary": summary, "rides": rides}
@@ -327,23 +334,27 @@ func (e *Engine) AskRides(ctx context.Context, summary, details string, fares []
 	}
 	s, err := e.call(ctx, "phone_request_approval", args)
 	if err != nil {
-		return -1, err
+		return -1, false, err
 	}
 	if s.Error != "" {
-		return -1, fmt.Errorf("phone_request_approval: %s: %s", s.Error, s.Message)
+		return -1, false, fmt.Errorf("phone_request_approval: %s: %s", s.Error, s.Message)
 	}
 	if s.Status == "approval_denied" || s.Decision == "deny" {
-		return -1, nil
+		return -1, false, nil
 	}
-	if len(fares) == 1 {
-		return 0, nil
+	if len(choices) == 1 {
+		return 0, false, nil
 	}
-	for i, f := range fares {
-		if strings.TrimSpace(f.Option()) == strings.TrimSpace(s.Note) {
-			return i, nil
+	note := strings.TrimSpace(s.Note)
+	for i, c := range choices {
+		if c.label() == note {
+			return i, false, nil
 		}
 	}
-	return -1, fmt.Errorf("phone_request_approval: the pick %q is none of the rides", s.Note)
+	if strings.HasPrefix(note, allPrefix) && len(allOf(choices)) >= 2 {
+		return -1, true, nil
+	}
+	return -1, false, fmt.Errorf("phone_request_approval: the pick %q is none of the rides", s.Note)
 }
 
 // AskPlan asks the person once to allow booking on several apps (the

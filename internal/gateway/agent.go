@@ -1966,6 +1966,8 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 	}
 	var plan *RidePlan
 	var rides []RideOption
+	var all *RidePlan // the "all of them" answer's plan
+	allLabel := ""
 	if len(req.Rides) > 0 {
 		if len(options) > 0 || req.Ride != nil {
 			return errResult(ErrInvalidArgument, "Pass rides on their own, without options or ride_plan.")
@@ -1982,6 +1984,14 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 		} else {
 			for _, o := range rides {
 				options = append(options, o.label())
+			}
+			if label, p, ok := allRides(rides); ok {
+				if len(options) >= 6 {
+					return errResult(ErrInvalidArgument, "With rides marked all, pass at most 5 rides: the card adds the all-of-them answer.")
+				}
+				options = append(options, label)
+				all = &p
+				allLabel = label
 			}
 		}
 	}
@@ -2071,6 +2081,14 @@ func (s *Session) RequestApproval(ctx context.Context, req ApprovalRequest) *Res
 				Message: "The person answered without picking one of the options. Ask again, or ask a yes-or-no question."})
 		}
 		g.closeStep(info.ID, string(StatusSettled), out.Waited)
+		if all != nil && picked == allLabel {
+			p := *all
+			g.mu.Lock()
+			l.ride = &p
+			g.mu.Unlock()
+			return g.finish(l, &Result{Status: StatusSettled, Decision: "allow", Note: picked,
+				Message: fmt.Sprintf("The person picked “%s” (the note): %s", picked, p.allowedMessage())})
+		}
 		for _, o := range rides {
 			if o.label() != picked {
 				continue
