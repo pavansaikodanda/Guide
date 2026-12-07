@@ -47,21 +47,21 @@ llama_dir=android/companion/app/build/llama.cpp
 
 # llama builds llama.cpp's static libraries for arm64 Android, once per tag.
 llama() {
-	src=$llama_dir/$LLAMA_TAG
-	out=$src/build-android
-	[ -f "$out/src/libllama.a" ] && return
-	if [ ! -d "$src/.git" ]; then
-		rm -rf "$src"
-		git clone --quiet --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp "$src"
+	llama_src=$llama_dir/$LLAMA_TAG
+	llama_out=$llama_src/build-android
+	[ -f "$llama_out/src/libllama.a" ] && return
+	if [ ! -d "$llama_src/.git" ]; then
+		rm -rf "$llama_src"
+		git clone --quiet --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp "$llama_src"
 	fi
-	got=$(git -C "$src" rev-parse --short=7 HEAD)
+	got=$(git -C "$llama_src" rev-parse --short=7 HEAD)
 	[ "$got" = "$LLAMA_COMMIT" ] || { echo "androidcore: llama.cpp $LLAMA_TAG is $got, want $LLAMA_COMMIT" >&2; exit 1; }
-	cmake -S "$src" -B "$out" -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+	cmake -S "$llama_src" -B "$llama_out" -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
 		-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
 		-DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF \
 		-DLLAMA_BUILD_SERVER=OFF -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 >/dev/null
-	cmake --build "$out" --config Release --target llama -j "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" >/dev/null
+	cmake --build "$llama_out" --config Release --target llama -j "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" >/dev/null
 }
 
 # core <folder> [go build tags]: the core and the stand-ins into one
@@ -73,10 +73,10 @@ core() {
 	cflags= ldflags=
 	if [ "${GUIDE_LLAMA:-on}" != off ]; then
 		llama
-		src=$(cd "$llama_dir/$LLAMA_TAG" && pwd)
+		llama_src=$(cd "$llama_dir/$LLAMA_TAG" && pwd)
 		tags="$tags llm"
-		cflags="-I$src/include -I$src/ggml/include"
-		ldflags="-L$src/build-android/src -L$src/build-android/ggml/src -lllama -lggml -lggml-cpu -lggml-base -static-libstdc++ -lm"
+		cflags="-I$llama_src/include -I$llama_src/ggml/include"
+		ldflags="-L$llama_src/build-android/src -L$llama_src/build-android/ggml/src -lllama -lggml -lggml-cpu -lggml-base -static-libstdc++ -lm"
 	fi
 	# Android 15 and later warn about libraries not aligned to 16 KB pages.
 	CGO_CFLAGS="$cflags" CGO_LDFLAGS="$ldflags" CGO_ENABLED=1 GOOS=android GOARCH=arm64 CC="$bin/aarch64-linux-android29-clang" \

@@ -42,7 +42,7 @@ func Java_app_pinky_companion_Core_nativeStart(env *C.JNIEnv, _ C.jclass, dataDi
 // another network that costs no data.
 //
 //export Java_app_pinky_companion_Core_nativeNetwork
-func Java_app_pinky_companion_Core_nativeNetwork(_ *C.JNIEnv, _ C.jclass, free C.jboolean) {
+func Java_app_pinky_companion_Core_nativeNetwork(env *C.JNIEnv, cls C.jclass, free C.jboolean) {
 	setNetwork(free != 0)
 }
 
