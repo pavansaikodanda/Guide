@@ -5,7 +5,8 @@ Guide builds in one version:
 | | |
 |---|---|
 | App id | `app.pinky.companion` (`app.pinky.companion.dev` for debug builds) |
-| How it books | the flows only ([FLOWS.md](FLOWS.md)), no AI model and no API key |
+| How it books | the flows only ([FLOWS.md](FLOWS.md)), no AI service and no API key |
+| Reads requests | by rules, and a small open model that runs on the phone (downloaded once on Wi-Fi) |
 | Updates itself | no, Play (or a new `guide.apk`) updates it |
 | Asks to lift battery limits | no dialog; Settings opens Android's battery list |
 | Accessibility disclosure before the service starts | yes |
@@ -26,7 +27,7 @@ already does and what only you can do in the Play Console.
   Guide shows a full screen (ConsentActivity) in English or Telugu.
   It says what Guide reads (the text and buttons of the app on screen), why
   (to book the ride or order the person asked for), what leaves the phone
-  (nothing; no AI service), that it never pays, and how to turn it off. It
+  (nothing; the reading model runs on the phone), that it never pays, and how to turn it off. It
   has **Not now** and **I agree, turn it on**. Only the second opens Android's
   Accessibility settings. If the service is turned on some other way
   without that agreement, it shows the screen and turns itself off.
@@ -45,6 +46,13 @@ already does and what only you can do in the Play Console.
   no model, key, cost or update screens. A test
   (`internal/driver/android/companion/nokey_test.go`) fails if any of it
   comes back.
+- **An on-device model, downloaded once.** The core runs Qwen3 0.6B
+  (Apache 2.0) with llama.cpp (MIT) to read the request; the request stays
+  on the phone. The app downloads the model (about 640 MB) from Hugging
+  Face on Wi-Fi only, which is why it asks for `ACCESS_NETWORK_STATE`.
+  Play's Data safety form: the download sends no user data. Check whether
+  Play's AI-generated content policy asks anything of an app whose model
+  only fills in a form and writes nothing the person sees.
 - **Payment stays with the person.** Pay and add-money buttons are refused,
   and banking, UPI and wallet apps are blocked.
 - **An App Bundle.** The workflow builds `guide-release.aab` when signing is

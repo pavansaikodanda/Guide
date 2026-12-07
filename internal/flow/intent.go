@@ -4,7 +4,8 @@ import (
 	"strings"
 )
 
-// Intent is what a person asked for, read by rules: no model.
+// Intent is what a person asked for, read by rules (ParseIntent), with the
+// on-device model's places when there is one (ReadIntent).
 type Intent struct {
 	Kind    string   // ride or shop; "" when not understood
 	Vehicle string   // bike, auto or cab; "" for any

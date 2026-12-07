@@ -15,7 +15,13 @@
 # x86_64 (emulators): there Pinky works with a computer, and the core,
 # which is not there, does not load.
 #
-# Needs the Android SDK with an NDK (Android Studio's SDK Manager) and a JDK.
+# The core also carries llama.cpp (MIT), built here from a pinned tag, which
+# runs the small reading model on the phone (internal/llm). The model is not
+# in the APK: the core downloads it once, on Wi-Fi. GUIDE_LLAMA=off builds
+# the core without it.
+#
+# Needs the Android SDK with an NDK (Android Studio's SDK Manager), cmake,
+# git and a JDK.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -34,14 +40,46 @@ src=$(mktemp "${TMPDIR:-/tmp}/pinkystub.XXXXXX")
 trap 'rm -f "$src"' EXIT
 echo 'void pinky_no_core(void) {}' >"$src"
 
+# llama.cpp, pinned: the tag and its commit.
+LLAMA_TAG=b13046
+LLAMA_COMMIT=90cbf22
+llama_dir=android/companion/app/build/llama.cpp
+
+# llama builds llama.cpp's static libraries for arm64 Android, once per tag.
+llama() {
+	src=$llama_dir/$LLAMA_TAG
+	out=$src/build-android
+	[ -f "$out/src/libllama.a" ] && return
+	if [ ! -d "$src/.git" ]; then
+		rm -rf "$src"
+		git clone --quiet --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp "$src"
+	fi
+	got=$(git -C "$src" rev-parse --short=7 HEAD)
+	[ "$got" = "$LLAMA_COMMIT" ] || { echo "androidcore: llama.cpp $LLAMA_TAG is $got, want $LLAMA_COMMIT" >&2; exit 1; }
+	cmake -S "$src" -B "$out" -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+		-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
+		-DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF \
+		-DLLAMA_BUILD_SERVER=OFF -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 >/dev/null
+	cmake --build "$out" --config Release --target llama -j "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" >/dev/null
+}
+
 # core <folder> [go build tags]: the core and the stand-ins into one
 # folder of jniLibs.
 core() {
 	libs=$1
 	tags=${2:-}
 	mkdir -p "$libs/arm64-v8a"
+	cflags= ldflags=
+	if [ "${GUIDE_LLAMA:-on}" != off ]; then
+		llama
+		src=$(cd "$llama_dir/$LLAMA_TAG" && pwd)
+		tags="$tags llm"
+		cflags="-I$src/include -I$src/ggml/include"
+		ldflags="-L$src/build-android/src -L$src/build-android/ggml/src -lllama -lggml -lggml-cpu -lggml-base -static-libstdc++ -lm"
+	fi
 	# Android 15 and later warn about libraries not aligned to 16 KB pages.
-	CGO_ENABLED=1 GOOS=android GOARCH=arm64 CC="$bin/aarch64-linux-android29-clang" \
+	CGO_CFLAGS="$cflags" CGO_LDFLAGS="$ldflags" CGO_ENABLED=1 GOOS=android GOARCH=arm64 CC="$bin/aarch64-linux-android29-clang" \
 		go build -trimpath -buildmode=c-shared -tags "$tags" \
 		-ldflags "-s -w -X main.version=$version -extldflags=-Wl,-z,max-page-size=16384" \
 		-o "$libs/arm64-v8a/libpinkycore.so" ./internal/standalone/libcore

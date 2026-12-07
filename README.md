@@ -15,7 +15,7 @@ It runs on the phone itself through Android's Accessibility service. No root, no
 - Reads back the trip's OTP or PIN, the vehicle, its number plate and the driver's name once a driver accepts.
 - Understands buttons in Hindi and Telugu as well as English, and takes voice requests in Telugu or English.
 
-**No AI and no API key.** Guide follows written steps for each app and reads requests by rules, and hands the phone back in Telugu or English on any screen it doesn't know. There's nothing to sign up for and nothing to pay for: press Start and it runs. See [docs/FLOWS.md](docs/FLOWS.md) and [docs/PLAY_COMPLIANCE.md](docs/PLAY_COMPLIANCE.md). The steps for Rapido, Uber, Ola and Blinkit aren't checked on a phone yet.
+**No cloud AI and no API key.** Guide follows written steps for each app. It reads requests by rules and by a small open model that runs on the phone itself (Qwen3 0.6B, Apache 2.0, about 640 MB, downloaded once on Wi-Fi), so what the person says never leaves the phone. It hands the phone back in Telugu or English on any screen it doesn't know. There's nothing to sign up for and nothing to pay for: press Start and it runs. See [docs/FLOWS.md](docs/FLOWS.md) and [docs/PLAY_COMPLIANCE.md](docs/PLAY_COMPLIANCE.md). The steps for Rapido, Uber, Ola and Blinkit aren't checked on a phone yet.
 
 ## Demo
 

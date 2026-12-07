@@ -97,6 +97,7 @@ func start(dataDir, pkg, companionSocket, coreSocket, version string, logw io.Wr
 			log.Error("control socket stopped", "err", err)
 		}
 	}()
+	startModel(dataDir, log)
 	log.Info("core ready", "data", dataDir, "companion", companionSocket, "control", coreSocket)
 	return nil
 }

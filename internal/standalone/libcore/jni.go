@@ -37,6 +37,15 @@ func Java_app_pinky_companion_Core_nativeStart(env *C.JNIEnv, _ C.jclass, dataDi
 	return C.pinky_string(env, cs)
 }
 
+// Java_app_pinky_companion_Core_nativeNetwork is Core.nativeNetwork: the
+// phone's network changed, and unmetered says whether it is Wi-Fi or
+// another network that costs no data.
+//
+//export Java_app_pinky_companion_Core_nativeNetwork
+func Java_app_pinky_companion_Core_nativeNetwork(_ *C.JNIEnv, _ C.jclass, free C.jboolean) {
+	setNetwork(free != 0)
+}
+
 func goString(env *C.JNIEnv, s C.jstring) string {
 	c := C.pinky_chars(env, s)
 	defer C.pinky_release(env, s, c)

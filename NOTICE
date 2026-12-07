@@ -6,3 +6,10 @@ Copyright DIYgod, licensed under the Apache License, Version 2.0.
 Files changed from Pinky's carry a note in this repository's history:
 the first commit is Pinky as of release 2026.1203.3; later commits are
 Guide's changes.
+
+The Android app's core includes llama.cpp (https://github.com/ggml-org/llama.cpp),
+Copyright the ggml authors, licensed under the MIT License, to run a small
+reading model on the phone. The model, Qwen3-0.6B by the Qwen team at
+Alibaba Cloud, is licensed under the Apache License, Version 2.0. It is not
+in the app: the app downloads it from the Qwen team's own repository on
+Hugging Face the first time the phone is on Wi-Fi.

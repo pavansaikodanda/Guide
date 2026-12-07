@@ -42,7 +42,7 @@ func (e *Engine) Run(ctx context.Context, task string, saved []Saved) Outcome {
 
 func (e *Engine) run(ctx context.Context, task string, saved []Saved) Outcome {
 	e.saved = saved
-	in := ParseIntent(task, saved)
+	in := ReadIntent(ctx, task, saved)
 	e.Lang = in.Lang
 	for restart := 0; ; restart++ {
 		var out Outcome
@@ -95,7 +95,7 @@ func (e *Engine) heard(cur Intent) error {
 	for {
 		select {
 		case msg := <-e.Said:
-			in := ParseIntent(msg, e.saved)
+			in := ReadIntent(context.Background(), msg, e.saved)
 			if in.Kind == "ride" && (in.To != "" && in.To != cur.To || in.Vehicle != "" && in.Vehicle != cur.Vehicle) ||
 				in.Kind == "shop" && in.Item != "" && in.Item != cur.Item {
 				return &newIntent{in}

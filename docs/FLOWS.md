@@ -1,10 +1,11 @@
-# Flows: booking without an AI model
+# Flows: booking without a cloud AI model
 
-Guide books rides and shops with no AI model and no API key. It
+Guide books rides and shops with no cloud AI model and no API key. It
 follows written steps instead: "on this screen, tap that; then on the next
 screen, type the drop". Each app's steps are a JSON file in
 [internal/flow/flows](../internal/flow/flows). The phone's core is built
-with the `play` Go build tag, which leaves every AI model's client out.
+with the `play` Go build tag, which leaves every AI service's client out.
+The one model it has reads the request on the phone itself (below).
 
 This page says how the flows work, how to write or fix one, and how to
 check one on a phone.
@@ -20,6 +21,25 @@ check one on a phone.
    "home" mean that address (also hospital, son, daughter, office, temple).
    A request it can't read gets "I didn't understand", with an example, in
    the person's language. It never guesses a place.
+
+   For a ride, a small open model on the phone then reads the same words
+   (`ReadIntent`, internal/flow/model.go): Qwen3 0.6B (Apache 2.0) on
+   llama.cpp (MIT), in internal/llm. It finds the drop and pick-up in
+   longer sentences the rules cut wrong ("my daughter stays near Inorbit
+   mall, get me an auto there"). Its answer is held to a fixed JSON shape
+   (a grammar), and a place it gives is used only when every word of it is
+   a word the person said; a place it made up is dropped. The apps and the
+   vehicle stay as the rules read them, and shopping is rules only. With no
+   model yet, or when it fails or takes over 15 seconds, the rules answer
+   alone.
+
+   The model is not in the APK, which grows only by llama.cpp's code. The
+   core downloads it once (about 640 MB) into the app's own storage, only
+   while the phone is on Wi-Fi or another network that costs no data, picks
+   the download up where it stopped, and keeps it only when its SHA-256
+   matches the one Hugging Face gives for the file. Nothing the person says
+   is sent anywhere. `GUIDE_LLAMA=off scripts/androidcore.sh` builds a core
+   without it.
 2. **Every step looks at the screen first.** The engine reads the screen,
    clears anything in the way (rules.json), works out which of the app's
    screens it is, and does that screen's steps toward the goal. Then it

@@ -1,6 +1,9 @@
 package app.pinky.companion
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.util.Log
 import java.util.zip.ZipFile
@@ -79,10 +82,36 @@ object Core {
             Log.e(TAG, "core did not start: $err")
         } else {
             Log.i(TAG, "core started")
+            watchNetwork(context)
+        }
+    }
+
+    /**
+     * Tells the core whether the phone is on Wi-Fi (a network that costs
+     * no data), so that it downloads the reading model only then.
+     */
+    private fun watchNetwork(context: Context) {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
+        try {
+            cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+                    nativeNetwork(caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
+                }
+
+                override fun onLost(network: Network) {
+                    nativeNetwork(false)
+                }
+            })
+        } catch (e: Exception) {
+            Log.w(TAG, "could not watch the network; the reading model will not download", e)
         }
     }
 
     /** Starts the core; returns an error message, empty when it started. */
     @JvmStatic
     private external fun nativeStart(dataDir: String, pkg: String, companionSocket: String, coreSocket: String): String
+
+    /** The phone's network changed; unmetered is Wi-Fi or another network that costs no data. */
+    @JvmStatic
+    private external fun nativeNetwork(unmetered: Boolean)
 }

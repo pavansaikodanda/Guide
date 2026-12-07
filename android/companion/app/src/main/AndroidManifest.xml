@@ -3,9 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Only for adb on this phone itself, over the loopback address
-         (Settings › Background screen). Guide calls no AI service and
-         fetches no updates. -->
+         (Settings › Background screen), and to download the reading
+         model once. Guide calls no AI service and fetches no updates. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To download the on-device reading model on Wi-Fi only. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- How a scheduled task went, and an approval one waits for
          (ScheduleNotices), asked for once the person has a schedule
