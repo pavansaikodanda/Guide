@@ -64,6 +64,22 @@ llama() {
 	cmake --build "$llama_out" --config Release --target llama -j "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" >/dev/null
 }
 
+# cxx_check fails the build when the core still needs C++ runtime symbols:
+# Android has no libc++ for it to find, so the app would not start
+# ("cannot locate symbol _ZTISt13runtime_error"). Go links with the C
+# driver, which ignores -static-libstdc++, so llama.cpp's C++ runtime is
+# linked by name above (-lc++_static -lc++abi). Weak symbols and the
+# __cxa_ ones that Android's libc has are fine.
+cxx_check() {
+	missing=$("$bin/llvm-nm" -D --undefined-only "$1" | awk '$1 == "U" { sub(/@.*/, "", $2); print $2 }' |
+		grep -E '^(_Z|__cxa_|__gxx_)' | grep -vE '^__cxa_(atexit|finalize|thread_atexit_impl)$' || true)
+	if [ -n "$missing" ]; then
+		echo "androidcore: $1 needs C++ symbols that Android does not have:" >&2
+		echo "$missing" | head -20 >&2
+		exit 1
+	fi
+}
+
 # core <folder> [go build tags]: the core and the stand-ins into one
 # folder of jniLibs.
 core() {
@@ -76,7 +92,7 @@ core() {
 		llama_src=$(cd "$llama_dir/$LLAMA_TAG" && pwd)
 		tags="$tags llm"
 		cflags="-I$llama_src/include -I$llama_src/ggml/include"
-		ldflags="-L$llama_src/build-android/src -L$llama_src/build-android/ggml/src -lllama -lggml -lggml-cpu -lggml-base -static-libstdc++ -lm"
+		ldflags="-L$llama_src/build-android/src -L$llama_src/build-android/ggml/src -lllama -lggml -lggml-cpu -lggml-base -lc++_static -lc++abi -lm"
 	fi
 	# Android 15 and later warn about libraries not aligned to 16 KB pages.
 	CGO_CFLAGS="$cflags" CGO_LDFLAGS="$ldflags" CGO_ENABLED=1 GOOS=android GOARCH=arm64 CC="$bin/aarch64-linux-android29-clang" \
@@ -84,6 +100,7 @@ core() {
 		-ldflags "-s -w -X main.version=$version -extldflags=-Wl,-z,max-page-size=16384" \
 		-o "$libs/arm64-v8a/libpinkycore.so" ./internal/standalone/libcore
 	rm -f "$libs/arm64-v8a/libpinkycore.h"
+	cxx_check "$libs/arm64-v8a/libpinkycore.so"
 	for t in armeabi-v7a:armv7a-linux-androideabi29 x86_64:x86_64-linux-android29; do
 		abi=${t%%:*}
 		mkdir -p "$libs/$abi"
