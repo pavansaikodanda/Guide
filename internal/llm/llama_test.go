@@ -64,3 +64,43 @@ func TestCompleteStopsWhenCancelled(t *testing.T) {
 		t.Fatal("a cancelled request ran")
 	}
 }
+
+// One file serves two contexts, each with its own prompt: the request
+// reader and the step picker. Whatever the model, a step is one the
+// grammar allows.
+func TestOneModelReadsAndSteps(t *testing.T) {
+	path := os.Getenv("GUIDE_TEST_MODEL")
+	if path == "" {
+		t.Skip("GUIDE_TEST_MODEL not set")
+	}
+	w, err := Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer w.Close()
+	reader, err := w.Open(Prefix(), 1280, runtime.NumCPU())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	stepper, err := w.Open(StepPrefix(), 2048, runtime.NumCPU())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stepper.Close()
+	screen := "App: Uber\nGoal: show the ride fares from where the person is now to \"Ameerpet\".\nOn the screen:\n1 button \"Where to?\"\n2 button \"Ride\"\n"
+	for i := 0; i < 3; i++ {
+		out, err := Step(context.Background(), stepper, screen)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f := strings.Fields(out)
+		if len(f) == 0 || !strings.Contains(" tap type back wait stuck ", " "+f[0]+" ") {
+			t.Fatalf("step %q", out)
+		}
+		t.Logf("step %q", out)
+		if _, err := Read(context.Background(), reader, "Book an auto to Ameerpet"); err != nil && !strings.Contains(err.Error(), "the model wrote") {
+			t.Fatal(err)
+		}
+	}
+}

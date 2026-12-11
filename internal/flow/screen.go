@@ -4,13 +4,16 @@
 // same rules and cards. A step finds its button by resource id first,
 // then by its words in English or Telugu, then by its role and place on
 // the screen; it waits, retries, and clears the screens that get in the
-// way (popups, rating screens, update prompts) by shared rules. A screen
-// it does not know is never guessed at: Guide stops, says so in Telugu,
-// and hands the phone to the person, who carries on and taps Resume.
+// way (popups, rating screens, update prompts) by shared rules.
 //
-// Nothing here talks to a model or to the network: the requests are read
-// by rules (intent.go), the places by a list and the person's own saved
-// places (places.go).
+// When the phone has its own small language model (model.go, step.go), it
+// reads the request beside the rules (intent.go), and, on the way to the
+// fare list only, takes a step where the fixed steps run out: it picks
+// from a short list of the screen's buttons and fields that leaves out
+// booking, paying, cancelling and signing in. Otherwise, and when the
+// model is stuck, a screen Guide does not know is never guessed at: Guide
+// stops, says so in Telugu, and hands the phone to the person, who carries
+// on and taps Resume. Nothing here talks to the network.
 package flow
 
 import (

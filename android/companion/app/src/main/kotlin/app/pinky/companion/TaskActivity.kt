@@ -735,7 +735,7 @@ class TaskActivity : Activity() {
             ReadingModel.Net.FREE -> ModelService.start(this, metered = false)
             ReadingModel.Net.METERED -> look.confirm(
                 getString(R.string.phone_reader_metered_title),
-                getString(R.string.phone_reader_metered_message, ReadingModel.ABOUT_MB),
+                getString(R.string.phone_reader_metered_message, ReadingModel.aboutMb(this)),
                 getString(R.string.phone_reader_metered_ok),
             ) { ModelService.start(this, metered = true) }
         }
@@ -748,17 +748,20 @@ class TaskActivity : Activity() {
         if (!hasCore) return
         val st = ReadingModel.read(this)
         val mb = ReadingModel.mb(st.have)
-        val total = if (st.total > 0) ReadingModel.mb(st.total) else ReadingModel.ABOUT_MB.toLong()
+        val about = ReadingModel.aboutMb(this)
+        val total = if (st.total > 0) ReadingModel.mb(st.total) else about.toLong()
         val (title, detail) = when (st.kind) {
             ReadingModel.Kind.NONE ->
-                R.string.phone_reader_none to getString(R.string.phone_reader_none_body, ReadingModel.ABOUT_MB)
+                R.string.phone_reader_none to getString(R.string.phone_reader_none_body, about)
             ReadingModel.Kind.WAITING ->
-                R.string.phone_reader_waiting to getString(R.string.phone_reader_waiting_body, ReadingModel.ABOUT_MB)
+                R.string.phone_reader_waiting to getString(R.string.phone_reader_waiting_body, about)
             ReadingModel.Kind.DOWNLOADING ->
                 R.string.phone_reader_downloading to getString(R.string.phone_reader_progress, mb, total)
             ReadingModel.Kind.CHECKING -> R.string.phone_reader_checking to ""
             ReadingModel.Kind.LOADING -> R.string.phone_reader_loading to ""
-            ReadingModel.Kind.READY -> R.string.phone_reader_ready to getString(R.string.phone_reader_ready_body)
+            ReadingModel.Kind.READY -> R.string.phone_reader_ready to getString(
+                if (ReadingModel.takesSteps(this)) R.string.phone_reader_ready_steps_body else R.string.phone_reader_ready_body,
+            )
             ReadingModel.Kind.PAUSED ->
                 R.string.phone_reader_paused to getString(R.string.phone_reader_progress, mb, total)
             ReadingModel.Kind.FAILED ->

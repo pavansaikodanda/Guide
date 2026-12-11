@@ -439,6 +439,7 @@
     <string name="phone_reader_loading">Loading the reading model</string>
     <string name="phone_reader_ready">Reading model ready</string>
     <string name="phone_reader_ready_body">Guide reads your requests with it, on this phone.</string>
+    <string name="phone_reader_ready_steps_body">Guide reads your requests with it, and uses it in the ride apps where its own steps stop, to get to the fares. It never books or pays with it.</string>
     <string name="phone_reader_paused">Reading model download paused</string>
     <string name="phone_reader_failed">Reading model download stopped</string>
     <string name="phone_reader_failed_body">%1$s. Guide tries again by itself, or tap Download now.</string>

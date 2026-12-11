@@ -22,19 +22,37 @@ check one on a phone.
    A request it can't read gets "I didn't understand", with an example, in
    the person's language. It never guesses a place.
 
-   For a ride, a small open model on the phone then reads the same words
-   (`ReadIntent`, internal/flow/model.go): Qwen3 0.6B (Apache 2.0) on
-   llama.cpp (MIT), in internal/llm. It finds the drop and pick-up in
-   longer sentences the rules cut wrong ("my daughter stays near Inorbit
-   mall, get me an auto there"). Its answer is held to a fixed JSON shape
-   (a grammar), and a place it gives is used only when every word of it is
-   a word the person said; a place it made up is dropped. The apps and the
-   vehicle stay as the rules read them, and shopping is rules only. With no
-   model yet, or when it fails or takes over 15 seconds, the rules answer
-   alone.
+   For a ride, an open model on the phone then reads the same words
+   (`ReadIntent`, internal/flow/model.go): Qwen3 (Apache 2.0) on llama.cpp
+   (MIT), in internal/llm. A phone with about 6 GB of memory or more gets
+   Qwen3 4B in 4-bit (about 2.5 GB); a smaller one gets Qwen3 0.6B (about
+   640 MB), which only reads requests (libcore `pickModel`). It finds the
+   drop and pick-up in longer sentences the rules cut wrong ("my daughter
+   stays near Inorbit mall, get me an auto there"). Its answer is held to a
+   fixed JSON shape (a grammar), and a place it gives is used only when
+   every word of it is a word the person said; a place it made up is
+   dropped. The apps and the vehicle stay as the rules read them, and
+   shopping is rules only. With no model yet, or when it fails or takes
+   over 15 seconds, the rules answer alone.
+
+   With the 4B model, the same model also takes steps in a ride app where
+   the fixed steps run out on the way to the fare list (internal/flow,
+   step.go): on a screen no flow knows, a screen that has no step toward
+   the fares, or one that stays the same after the steps were tried. It
+   gets a short numbered list of the screen's buttons and fields, at most
+   30, and answers one of tap N, type N drop, type N pickup, back, wait or
+   stuck (a grammar again). The list leaves out anything that books,
+   confirms, requests, cancels, pays or signs in, and the model types only
+   the drop or the pick-up the person said. It works toward the fare list
+   only: booking, paying and cancelling stay on the fixed steps and the
+   person's yes. It takes at most 8 steps an app, stops when it repeats a
+   step three times, and its thinking time does not count against the
+   flow's own time limit. When it says stuck, the app is left out (or
+   handed over) as before. Each step is in the trace that Send app screens
+   shares.
 
    The model is not in the APK, which grows only by llama.cpp's code. The
-   core downloads it once (about 640 MB) into the app's own storage, by
+   core downloads it once (about 2.5 GB, or 640 MB) into the app's own storage, by
    itself only while the phone is on Wi-Fi or another network that costs no
    data, picks the download up where it stopped, and keeps it only when its
    SHA-256 matches the one Hugging Face gives for the file. Opening Guide

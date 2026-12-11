@@ -25,6 +25,7 @@
     <string name="phone_reader_loading">చదివే మోడల్‌ను తెరుస్తోంది</string>
     <string name="phone_reader_ready">చదివే మోడల్ సిద్ధం</string>
     <string name="phone_reader_ready_body">మీరు చెప్పింది గైడ్ దీనితో, ఈ ఫోన్‌లోనే చదువుతుంది.</string>
+    <string name="phone_reader_ready_steps_body">మీరు చెప్పింది గైడ్ దీనితో చదువుతుంది. రైడ్ యాప్‌లలో తన స్థిర దశలు ఆగిన చోట, ధరల దాకా దీనితో వెళ్తుంది. దీనితో ఎప్పుడూ బుక్ చేయదు, డబ్బు కట్టదు.</string>
     <string name="phone_reader_paused">చదివే మోడల్ డౌన్‌లోడ్ ఆగింది</string>
     <string name="phone_reader_failed">చదివే మోడల్ డౌన్‌లోడ్ ఆగిపోయింది</string>
     <string name="phone_reader_failed_body">%1$s. గైడ్ మళ్ళీ తనంతట తానే ప్రయత్నిస్తుంది, లేదా ఇప్పుడే డౌన్‌లోడ్ చేయి నొక్కండి.</string>

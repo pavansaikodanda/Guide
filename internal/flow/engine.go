@@ -397,6 +397,15 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 	last := "" // the screen acted on last
 	reopened := 0
 	e.tries = 0
+	// model: where the fixed steps run out, the model on the phone, if
+	// there is one, takes a step (step.go) before the screen is given up.
+	// Its thinking time does not count against timeout.
+	var ms modelSteps
+	model := func(s *Screen) (bool, error) {
+		acted, took, err := e.modelStep(ctx, a, s, goals[0], vars, &ms)
+		deadline = deadline.Add(took)
+		return acted, err
+	}
 	for {
 		if time.Now().After(deadline) {
 			s, _ := e.Observe(ctx, 0)
@@ -438,6 +447,13 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 				e.sleep(ctx)
 				continue
 			}
+			if acted, err := model(s); err != nil {
+				return s, nil, err
+			} else if acted {
+				unknown = 2 // the next unknown screen goes to the model at once
+				e.sleep(ctx)
+				continue
+			}
 			if err := e.unknownScreen(ctx, a, s, "a screen the flow does not know"); err != nil {
 				return s, nil, err
 			}
@@ -452,6 +468,12 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 		}
 		acts, ok := def.actions(goals[0])
 		if !ok {
+			if acted, err := model(s); err != nil {
+				return s, def, err
+			} else if acted {
+				e.sleep(ctx)
+				continue
+			}
 			if err := e.unknownScreen(ctx, a, s, "screen "+def.Name+" has no step toward "+goals[0]); err != nil {
 				return s, def, err
 			}
@@ -474,6 +496,13 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 			if e.lastTap != "" {
 				why += "; last tap not done: " + e.lastTap
 			}
+			if acted, err := model(s); err != nil {
+				return s, def, err
+			} else if acted {
+				visits, last, e.tries = map[string]int{}, "", 0
+				e.sleep(ctx)
+				continue
+			}
 			if err := e.stuck(ctx, a, s, why); err != nil {
 				return s, def, err
 			}
@@ -492,6 +521,13 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 				continue
 			}
 			if errors.Is(err, errNotThere) {
+				if acted, err := model(s); err != nil {
+					return s, def, err
+				} else if acted {
+					visits, last, e.tries = map[string]int{}, "", 0
+					e.sleep(ctx)
+					continue
+				}
 				if err := e.unknownScreen(ctx, a, s, err.Error()); err != nil {
 					return s, def, err
 				}

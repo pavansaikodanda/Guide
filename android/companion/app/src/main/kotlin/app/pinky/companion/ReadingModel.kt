@@ -1,5 +1,6 @@
 package app.pinky.companion
 
+import android.app.ActivityManager
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -20,8 +21,24 @@ object ReadingModel {
     // than this is a core that stopped.
     private const val FRESH_MS = 10_000L
 
-    /** About the model's size, for the screens before the download says. */
-    const val ABOUT_MB = 640
+    // The core picks the 4B model (about 2500 MB), which also works the
+    // ride apps, on a phone with this much memory or more, and the 0.6B
+    // (about 640 MB), which only reads requests, on a smaller one
+    // (libcore bigPhone and pickModel).
+    private const val BIG_PHONE = 5_000_000L * 1024
+    private const val BIG_MB = 2500
+    private const val SMALL_MB = 640
+    private const val STEPS_FILE = "Qwen3-4B-Q4_K_M.gguf"
+
+    /** About the model's size on this phone, for the screens before the download says. */
+    fun aboutMb(context: Context): Int {
+        val am = context.getSystemService(ActivityManager::class.java) ?: return BIG_MB
+        val info = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+        return if (info.totalMem in 1 until BIG_PHONE) SMALL_MB else BIG_MB
+    }
+
+    /** Whether the model on the phone also works the ride apps. */
+    fun takesSteps(context: Context): Boolean = File(File(context.filesDir, DIR), STEPS_FILE).exists()
 
     enum class Kind { NONE, WAITING, DOWNLOADING, CHECKING, LOADING, READY, FAILED, PAUSED }
 

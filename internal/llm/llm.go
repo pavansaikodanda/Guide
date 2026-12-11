@@ -1,7 +1,9 @@
-// Package llm runs a small open language model on the phone itself, with
+// Package llm runs an open language model on the phone itself, with
 // llama.cpp, to read what a person asked for when Guide's rules can't
-// (internal/flow, ReadIntent). Nothing leaves the phone: the model file is
-// downloaded once (Fetch) and runs on the phone's CPU.
+// (internal/flow, ReadIntent), and to pick a step in a ride app where the
+// fixed steps run out on the way to the fares (Step; internal/flow,
+// step.go). Nothing leaves the phone: the model file is downloaded once
+// (Fetch) and runs on the phone's CPU.
 //
 // The model runs only in a core built with the llm build tag and linked
 // against llama.cpp (scripts/androidcore.sh). Without it, Open says

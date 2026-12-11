@@ -25,12 +25,22 @@ type File struct {
 	SHA256 string
 }
 
-// Qwen3 is Qwen3 0.6B (Apache 2.0, Alibaba's Qwen team), in 8-bit, from the
-// Qwen team's own repository: about 640 MB, and it reads Telugu.
-var Qwen3 = File{
-	Name: "Qwen3-0.6B-Q8_0.gguf",
-	URL:  "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
-}
+// The models, both Apache 2.0 (Alibaba's Qwen team), from the Qwen team's
+// own repositories; both read Telugu.
+var (
+	// Qwen3x4B is Qwen3 4B in 4-bit: about 2.5 GB. It reads requests and
+	// takes steps in the ride apps (Step).
+	Qwen3x4B = File{
+		Name: "Qwen3-4B-Q4_K_M.gguf",
+		URL:  "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+	}
+	// Qwen3x06B is Qwen3 0.6B in 8-bit: about 640 MB. It only reads
+	// requests, on a phone with too little memory for the 4B.
+	Qwen3x06B = File{
+		Name: "Qwen3-0.6B-Q8_0.gguf",
+		URL:  "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
+	}
+)
 
 var hexHash = regexp.MustCompile(`^[0-9a-f]{64}$`)
 

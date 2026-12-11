@@ -19,10 +19,10 @@ static struct llama_model * guide_load(const char * path) {
 	return llama_model_load_from_file(path, p);
 }
 
-static struct llama_context * guide_context(struct llama_model * m, int threads) {
+static struct llama_context * guide_context(struct llama_model * m, int threads, int n_ctx) {
 	struct llama_context_params p = llama_context_default_params();
-	p.n_ctx = 2048;
-	p.n_batch = 2048;
+	p.n_ctx = n_ctx;
+	p.n_batch = n_ctx;
 	p.n_threads = threads;
 	p.n_threads_batch = threads;
 	p.no_perf = true;
@@ -75,35 +75,58 @@ import (
 	"unsafe"
 )
 
+// Weights is a model file loaded once; each Open on it is a context of
+// its own (its own prompt and cache) that shares the weights.
+type Weights struct {
+	model *C.struct_llama_model
+}
+
 type llama struct {
 	mu     sync.Mutex
+	w      *Weights
 	model  *C.struct_llama_model
 	ctx    *C.struct_llama_context
-	prefix int // tokens of the system prompt, kept in the cache
+	prefix int  // tokens of the system prompt, kept in the cache
+	owns   bool // Close frees the weights too (Open)
 }
 
 // Available says whether this build runs a model.
 const Available = true
 
-// Open loads the model at path and evaluates prefix (the system prompt and
-// examples, the same for every request) once, so that each request only
-// evaluates its own words.
-func Open(path, prefix string, threads int) (Model, error) {
+// Load loads the model file at path.
+func Load(path string) (*Weights, error) {
 	cp := C.CString(path)
 	defer C.free(unsafe.Pointer(cp))
 	m := C.guide_load(cp)
 	if m == nil {
 		return nil, fmt.Errorf("llm: could not load %s", path)
 	}
-	c := C.guide_context(m, C.int(threads))
+	return &Weights{model: m}, nil
+}
+
+// Close frees the weights; close their contexts first.
+func (w *Weights) Close() {
+	if w != nil && w.model != nil {
+		C.llama_model_free(w.model)
+		w.model = nil
+	}
+}
+
+// Open makes a context of nctx tokens on the weights and evaluates prefix
+// (the system prompt and examples, the same for every request) once, so
+// that each request only evaluates its own words.
+func (w *Weights) Open(prefix string, nctx, threads int) (Model, error) {
+	if w == nil || w.model == nil {
+		return nil, errors.New("llm: no weights")
+	}
+	c := C.guide_context(w.model, C.int(threads), C.int(nctx))
 	if c == nil {
-		C.llama_model_free(m)
 		return nil, errors.New("llm: could not make a context")
 	}
-	l := &llama{model: m, ctx: c}
+	l := &llama{w: w, model: w.model, ctx: c}
 	toks, err := l.tokens(prefix)
 	if err == nil && len(toks) > 0 {
-		if C.guide_decode(c, 0, &toks[0], C.int(len(toks))) != 0 {
+		if len(toks) >= nctx || C.guide_decode(c, 0, &toks[0], C.int(len(toks))) != 0 {
 			err = errors.New("llm: could not evaluate the system prompt")
 		}
 	}
@@ -113,6 +136,22 @@ func Open(path, prefix string, threads int) (Model, error) {
 	}
 	l.prefix = len(toks)
 	return l, nil
+}
+
+// Open loads the model at path with one context of 2048 tokens, whose
+// Close frees the model too.
+func Open(path, prefix string, threads int) (Model, error) {
+	w, err := Load(path)
+	if err != nil {
+		return nil, err
+	}
+	m, err := w.Open(prefix, 2048, threads)
+	if err != nil {
+		w.Close()
+		return nil, err
+	}
+	m.(*llama).owns = true
+	return m, nil
 }
 
 func (l *llama) tokens(text string) ([]C.llama_token, error) {
@@ -175,8 +214,8 @@ func (l *llama) Close() {
 		C.llama_free(l.ctx)
 		l.ctx = nil
 	}
-	if l.model != nil {
-		C.llama_model_free(l.model)
-		l.model = nil
+	if l.owns {
+		l.w.Close()
+		l.owns = false
 	}
 }

@@ -4,8 +4,11 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
+
+	"github.com/pavansaikodanda/Guide/internal/llm"
 )
 
 func readState(t *testing.T, path string) modelState {
@@ -63,5 +66,43 @@ func TestDownloadNowAllowsMobileData(t *testing.T) {
 	downloadNow(true)
 	if !allowMetered.Load() {
 		t.Fatal("the yes to mobile data was lost")
+	}
+}
+
+func TestPickModelByMemory(t *testing.T) {
+	for _, c := range []struct {
+		kb   int64
+		want string
+	}{
+		{3_700_000, llm.Qwen3x06B.Name}, // sold as 4 GB
+		{5_600_000, llm.Qwen3x4B.Name},  // sold as 6 GB
+		{7_600_000, llm.Qwen3x4B.Name},
+		{0, llm.Qwen3x4B.Name}, // unknown
+	} {
+		if got := pickModel(c.kb).Name; got != c.want {
+			t.Errorf("%d kB: %s, want %s", c.kb, got, c.want)
+		}
+	}
+	if !takesSteps("/x/models/"+llm.Qwen3x4B.Name) || takesSteps("/x/models/"+llm.Qwen3x06B.Name) {
+		t.Error("only the 4B takes steps")
+	}
+	if n := parseMemTotal("MemTotal:        5735092 kB\nMemFree:          219876 kB\n"); n != 5735092 {
+		t.Errorf("MemTotal %d", n)
+	}
+}
+
+func TestDropOthersKeepsOnlyThisPhonesModel(t *testing.T) {
+	dir := t.TempDir()
+	for _, n := range []string{llm.Qwen3x06B.Name, llm.Qwen3x06B.Name + ".sha256", llm.Qwen3x4B.Name + ".part", statusName} {
+		os.WriteFile(filepath.Join(dir, n), []byte("x"), 0o600)
+	}
+	dropOthers(dir, llm.Qwen3x4B)
+	var left []string
+	es, _ := os.ReadDir(dir)
+	for _, e := range es {
+		left = append(left, e.Name())
+	}
+	if want := llm.Qwen3x4B.Name + ".part " + statusName; strings.Join(left, " ") != want {
+		t.Errorf("left %v, want %s", left, want)
 	}
 }

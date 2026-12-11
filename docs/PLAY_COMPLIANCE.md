@@ -46,9 +46,11 @@ already does and what only you can do in the Play Console.
   no model, key, cost or update screens. A test
   (`internal/driver/android/companion/nokey_test.go`) fails if any of it
   comes back.
-- **An on-device model, downloaded once.** The core runs Qwen3 0.6B
-  (Apache 2.0) with llama.cpp (MIT) to read the request; the request stays
-  on the phone. The app downloads the model (about 640 MB) from Hugging
+- **An on-device model, downloaded once.** The core runs Qwen3 4B, or
+  Qwen3 0.6B on a phone with less memory (Apache 2.0), with llama.cpp
+  (MIT) to read the request and, with the 4B, to take steps toward a ride
+  app's fare list; the request and the screens stay on the phone. The app
+  downloads the model (about 2.5 GB, or 640 MB) from Hugging
   Face on Wi-Fi, or on mobile data once the person says yes, which is why it
   asks for `ACCESS_NETWORK_STATE`. While Guide's screen is open the
   download runs in a `dataSync` foreground service (ModelService) with a
