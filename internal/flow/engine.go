@@ -64,6 +64,10 @@ type Engine struct {
 	tries int
 	// lastTap says why the last tap was not done, for the dump.
 	lastTap string
+	// picked: the places (drop, pickup) whose suggestion was tapped in this
+	// Reach. A field that shows one again is not typed into again: the
+	// app is still on its way to the next screen.
+	picked map[string]bool
 	// trace is this run's record, saved to DumpDir at the end: every
 	// screen the flow told apart and every action with its answer, so a
 	// run that went wrong on a phone can be fixed from it (trace.go).
@@ -397,6 +401,7 @@ func (e *Engine) Reach(ctx context.Context, a *App, goals []string, vars map[str
 	last := "" // the screen acted on last
 	reopened := 0
 	e.tries = 0
+	e.picked = map[string]bool{}
 	// model: where the fixed steps run out, the model on the phone, if
 	// there is one, takes a step (step.go) before the screen is given up.
 	// Its thinking time does not count against timeout.
@@ -579,6 +584,13 @@ func (e *Engine) do(ctx context.Context, a *App, s *Screen, def *ScreenDef, acts
 					return fmt.Errorf("%s: %w: field %s", def.Name, errNotThere, targetText(*act.Into))
 				}
 				ref, last = el.Ref, el
+				if v := varName(act.Type); e.picked[v] && holdsPlace(el.Label, vars[v]) {
+					// The suggestion was tapped and the field now says the
+					// place (Uber): typing it again only starts over.
+					e.log().Info("flow: the field already says the place; waiting for the next screen", "screen", def.Name, "field", el.Label)
+					_, err := e.Observe(ctx, 2500)
+					return err
+				}
 			}
 			_, err = e.Type(ctx, ref, fill(act.Type, vars), act.Submit)
 		case act.Key != "":
@@ -590,10 +602,13 @@ func (e *Engine) do(ctx context.Context, a *App, s *Screen, def *ScreenDef, acts
 		case act.Pick != "" && act.Sure:
 			var tapped bool
 			if tapped, err = e.surePick(ctx, s, act, vars[act.Pick]); err == nil && tapped {
+				e.markPicked(act.Pick)
 				return nil
 			}
 		case act.Pick != "":
-			err = e.pickPlace(ctx, act, vars[act.Pick], last)
+			if err = e.pickPlace(ctx, act, vars[act.Pick], last); err == nil {
+				e.markPicked(act.Pick)
+			}
 		case act.Vehicle:
 			err = e.tapVehicle(ctx, a, s, vars["vehicle"])
 		}
@@ -615,6 +630,32 @@ func (e *Engine) do(ctx context.Context, a *App, s *Screen, def *ScreenDef, acts
 		}
 	}
 	return nil
+}
+
+func (e *Engine) markPicked(v string) {
+	if e.picked == nil {
+		e.picked = map[string]bool{}
+	}
+	e.picked[v] = true
+}
+
+// varName is the var a text names when it is only that var: "${drop}" is
+// drop.
+func varName(text string) string {
+	if strings.HasPrefix(text, "${") && strings.HasSuffix(text, "}") {
+		return text[2 : len(text)-1]
+	}
+	return ""
+}
+
+// holdsPlace reports whether a field's text is the place: every word of a
+// one-word place, two or more words of a longer one.
+func holdsPlace(label, place string) bool {
+	if place == "" {
+		return false
+	}
+	sc := PlaceScore(place, label)
+	return sc >= 2 || sc == 1 && len(strings.Fields(Norm(Latin(place)))) == 1
 }
 
 // pickPlace taps the suggestion that is the place, below the field typed

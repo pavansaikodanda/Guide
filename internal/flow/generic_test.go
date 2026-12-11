@@ -406,3 +406,67 @@ func TestHandoffSavesTheTrace(t *testing.T) {
 		t.Fatalf("trace at the handoff: %q", saved)
 	}
 }
+
+// TestUberFieldThatSaysThePlaceIsNotTypedAgain: after the suggestion is
+// tapped, Uber shows the drop in its field, still focused, before the fares
+// come. Typing the place again would start the search over.
+func TestUberFieldThatSaysThePlaceIsNotTypedAgain(t *testing.T) {
+	const uber = "com.ubercab"
+	p := newFakePhone(t)
+	p.apps[uber] = "uber home"
+	p.add("uber home", uber, el("button", "Where to?", 540, 500))
+	p.next["uber home|tap|Where to?"] = "uber search"
+	p.addKB("uber search", uber, el("input", "Current location", 540, 200, "editable"), el("input", "", 540, 300, "editable", "focused"))
+	p.next["uber search|type|KPHB Colony"] = "uber suggestions"
+	p.addKB("uber suggestions", uber, el("input", "Current location", 540, 200, "editable"), el("input", "KPHB Colony", 540, 300, "editable", "focused"),
+		el("text", "KPHB Colony, Bhagya Nagar Colony, Kukatpally, Hyderabad, Telangana", 540, 500))
+	p.next["uber suggestions|tap|KPHB Colony, Bhagya Nagar Colony, Kukatpally, Hyderabad, Telangana"] = "uber set"
+	p.add("uber set", uber, el("input", "Current location", 540, 200, "editable"), el("input", "KPHB Colony", 540, 300, "editable", "focused"))
+	p.afterObserve["uber set"] = "uber set again"
+	p.add("uber set again", uber, el("input", "Current location", 540, 200, "editable"), el("input", "KPHB Colony", 540, 300, "editable", "focused"))
+	p.afterObserve["uber set again"] = "uber fares"
+	p.add("uber fares", uber,
+		el("text", "Choose a ride", 540, 1300),
+		el("text", "Uber Go", 250, 1500), el("text", "₹212", 900, 1500),
+		el("text", "Moto", 250, 1650), el("text", "₹84", 900, 1650),
+		el("button", "Choose Uber Go", 540, 2250))
+	e := testEngine(t, p)
+	fs, err := e.fares(context.Background(), e.Lib.App("Uber"), map[string]string{"drop": "KPHB Colony"})
+	if err != nil || len(fs) != 2 {
+		t.Fatalf("fares %v %v\ncalls: %v", fs, err, p.calls)
+	}
+	for _, c := range p.calls {
+		if strings.HasPrefix(c, "type uber set") {
+			t.Errorf("typed the place again: %v", p.calls)
+		}
+	}
+}
+
+// TestRapidoDropFieldIsTyped: Rapido's drop field is a view that names
+// itself an input field; it is typed into, not tapped over and over.
+func TestRapidoDropFieldIsTyped(t *testing.T) {
+	const rapido = "com.rapido.passenger"
+	p := newFakePhone(t)
+	p.apps[rapido] = "rapido home"
+	p.add("rapido home", rapido, el("button", "Where do you want to go?", 540, 500), el("text", "Bike", 300, 900))
+	p.next["rapido home|tap|Where do you want to go?"] = "rapido drop"
+	p.add("rapido drop", rapido, el("input", "Current location", 540, 200),
+		el("input", "Enter Drop location Input Field. Enter at least 4 characters", 540, 300))
+	p.next["rapido drop|type|KPHB Phase 2 Colony"] = "rapido suggestions"
+	p.addKB("rapido suggestions", rapido, el("input", "Current location", 540, 200),
+		el("input", "KPHB Phase 2 Colony", 540, 300, "focused"),
+		el("text", "KPHB Colony Phase 2, Kukatpally, Hyderabad", 540, 500))
+	p.next["rapido suggestions|tap|KPHB Colony Phase 2, Kukatpally, Hyderabad"] = "rapido fares"
+	p.add("rapido fares", rapido,
+		el("text", "Bike", 250, 1500), el("text", "₹64", 900, 1500),
+		el("text", "Auto", 250, 1650), el("text", "₹121", 900, 1650),
+		el("button", "Book Bike", 540, 2250))
+	e := testEngine(t, p)
+	fs, err := e.fares(context.Background(), e.Lib.App("Rapido"), map[string]string{"drop": "KPHB Phase 2 Colony"})
+	if err != nil || len(fs) == 0 {
+		t.Fatalf("fares %v %v\ncalls: %v", fs, err, p.calls)
+	}
+	if !p.did(`type rapido drop "KPHB Phase 2 Colony"`) {
+		t.Errorf("calls: %v", p.calls)
+	}
+}

@@ -419,6 +419,11 @@ func roleOf(n *Node, check *Node) string {
 	switch {
 	case n.Editable || strings.Contains(cls, "EditText") || strings.HasSuffix(cls, "AutoCompleteTextView"):
 		return screen.RoleInput
+	case saysField(n.Desc):
+		// A view an app draws over its own text field, which names itself
+		// one ("Enter Drop location Input Field", Rapido): tapping it
+		// focuses the field, and typing goes there.
+		return screen.RoleInput
 	case role == "switch" || role == "toggle":
 		return screen.RoleSwitch
 	case role == "checkbox" || role == "check box" || role == "radio button":
@@ -453,6 +458,20 @@ func roleOf(n *Node, check *Node) string {
 		return screen.RoleOther
 	}
 	return screen.RoleText
+}
+
+// fieldWords are what a description says to name a view as a text field.
+var fieldWords = []string{"input field", "text field", "edit text", "edit box", "text box", "textbox"}
+
+// saysField reports whether a description names its view a text field.
+func saysField(desc string) bool {
+	d := strings.ToLower(desc)
+	for _, w := range fieldWords {
+		if strings.Contains(d, w) {
+			return true
+		}
+	}
+	return false
 }
 
 func isListClass(cls string) bool {

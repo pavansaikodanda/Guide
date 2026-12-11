@@ -420,6 +420,9 @@ func TestRoleOf(t *testing.T) {
 		{Node{Class: "android.widget.Button", Disabled: true}, screen.RoleButton},
 		{Node{Class: "android.widget.SeekBar"}, screen.RoleOther},
 		{Node{Class: "android.widget.TextView"}, screen.RoleText},
+		// Rapido draws its drop field under a view that names itself one.
+		{Node{Class: "android.view.ViewGroup", Clickable: true, Desc: "Enter Drop location Input Field. Enter at least 4 characters"}, screen.RoleInput},
+		{Node{Class: "android.widget.Button", Clickable: true, Desc: "Search places"}, screen.RoleButton},
 	}
 	for _, tt := range tests {
 		var check *Node
