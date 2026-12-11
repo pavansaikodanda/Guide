@@ -712,7 +712,7 @@ class TaskActivity : Activity() {
     private fun modelCard(): View {
         modelTitle = look.text("", Look.BODY, look.ink, 600)
         modelDetail = look.text("", Look.SMALL, look.ink3).apply { setPadding(0, look.dp(6), 0, 0) }
-        modelDownload = look.button(getString(R.string.phone_model_download), Look.Kind.PRIMARY) { downloadModel() }
+        modelDownload = look.button(getString(R.string.phone_reader_download), Look.Kind.PRIMARY) { downloadModel() }
         val c = look.card()
         c.addView(modelTitle)
         c.addView(modelDetail)
@@ -731,12 +731,12 @@ class TaskActivity : Activity() {
 
     private fun downloadModel() {
         when (ReadingModel.network(this)) {
-            ReadingModel.Net.NONE -> modelDetail.say(getString(R.string.phone_model_no_internet))
+            ReadingModel.Net.NONE -> modelDetail.say(getString(R.string.phone_reader_no_internet))
             ReadingModel.Net.FREE -> ModelService.start(this, metered = false)
             ReadingModel.Net.METERED -> look.confirm(
-                getString(R.string.phone_model_metered_title),
-                getString(R.string.phone_model_metered_message, ReadingModel.ABOUT_MB),
-                getString(R.string.phone_model_metered_ok),
+                getString(R.string.phone_reader_metered_title),
+                getString(R.string.phone_reader_metered_message, ReadingModel.ABOUT_MB),
+                getString(R.string.phone_reader_metered_ok),
             ) { ModelService.start(this, metered = true) }
         }
     }
@@ -751,18 +751,18 @@ class TaskActivity : Activity() {
         val total = if (st.total > 0) ReadingModel.mb(st.total) else ReadingModel.ABOUT_MB.toLong()
         val (title, detail) = when (st.kind) {
             ReadingModel.Kind.NONE ->
-                R.string.phone_model_none to getString(R.string.phone_model_none_body, ReadingModel.ABOUT_MB)
+                R.string.phone_reader_none to getString(R.string.phone_reader_none_body, ReadingModel.ABOUT_MB)
             ReadingModel.Kind.WAITING ->
-                R.string.phone_model_waiting to getString(R.string.phone_model_waiting_body, ReadingModel.ABOUT_MB)
+                R.string.phone_reader_waiting to getString(R.string.phone_reader_waiting_body, ReadingModel.ABOUT_MB)
             ReadingModel.Kind.DOWNLOADING ->
-                R.string.phone_model_downloading to getString(R.string.phone_model_progress, mb, total)
-            ReadingModel.Kind.CHECKING -> R.string.phone_model_checking to ""
-            ReadingModel.Kind.LOADING -> R.string.phone_model_loading to ""
-            ReadingModel.Kind.READY -> R.string.phone_model_ready to getString(R.string.phone_model_ready_body)
+                R.string.phone_reader_downloading to getString(R.string.phone_reader_progress, mb, total)
+            ReadingModel.Kind.CHECKING -> R.string.phone_reader_checking to ""
+            ReadingModel.Kind.LOADING -> R.string.phone_reader_loading to ""
+            ReadingModel.Kind.READY -> R.string.phone_reader_ready to getString(R.string.phone_reader_ready_body)
             ReadingModel.Kind.PAUSED ->
-                R.string.phone_model_paused to getString(R.string.phone_model_progress, mb, total)
+                R.string.phone_reader_paused to getString(R.string.phone_reader_progress, mb, total)
             ReadingModel.Kind.FAILED ->
-                R.string.phone_model_failed to getString(R.string.phone_model_failed_body, st.error)
+                R.string.phone_reader_failed to getString(R.string.phone_reader_failed_body, st.error)
         }
         modelTitle.say(getString(title))
         modelDetail.say(detail)

@@ -88,11 +88,11 @@ class ModelService : Service() {
     private fun notification(st: ReadingModel.State?): Notification {
         val nm = getSystemService(NotificationManager::class.java)
         nm?.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.phone_model_channel), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, getString(R.string.phone_reader_channel), NotificationManager.IMPORTANCE_LOW),
         )
         val b = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_pinky)
-            .setContentTitle(getString(R.string.phone_model_notify_title))
+            .setContentTitle(getString(R.string.phone_reader_notify_title))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(Notification.CATEGORY_PROGRESS)
@@ -105,7 +105,7 @@ class ModelService : Service() {
         val have = st?.have ?: 0
         val total = st?.total ?: 0
         if (st?.kind == ReadingModel.Kind.DOWNLOADING && total > 0) {
-            b.setContentText(getString(R.string.phone_model_progress, ReadingModel.mb(have), ReadingModel.mb(total)))
+            b.setContentText(getString(R.string.phone_reader_progress, ReadingModel.mb(have), ReadingModel.mb(total)))
             b.setProgress(1000, (have * 1000 / total).toInt(), false)
         } else {
             b.setProgress(0, 0, true)
