@@ -47,15 +47,25 @@ func TestFetchChecksTheHashAndResumes(t *testing.T) {
 	srv := hub(t, body, 4000)
 	dir := t.TempDir()
 	f := File{Name: "model.gguf", URL: srv.URL + "/resolve/model.gguf"}
-	if _, err := Fetch(context.Background(), srv.Client(), dir, f); err == nil {
+	if _, err := Fetch(context.Background(), srv.Client(), dir, f, nil); err == nil {
 		t.Fatal("a cut-off download was kept")
 	}
 	if st, err := os.Stat(filepath.Join(dir, "model.gguf.part")); err != nil || st.Size() != 4000 {
 		t.Fatalf("part: %v %v", st, err)
 	}
-	path, err := Fetch(context.Background(), srv.Client(), dir, f)
+	var first, last [2]int64
+	path, err := Fetch(context.Background(), srv.Client(), dir, f, func(have, total int64) {
+		if first == ([2]int64{}) {
+			first = [2]int64{have, total}
+		}
+		last = [2]int64{have, total}
+	})
 	if err != nil {
 		t.Fatal(err)
+	}
+	n := int64(len(body))
+	if first != [2]int64{4000, n} || last != [2]int64{n, n} {
+		t.Errorf("progress: first %v, last %v; want [4000 %d], [%d %d]", first, last, n, n, n)
 	}
 	got, _ := os.ReadFile(path)
 	if string(got) != string(body) {
@@ -70,7 +80,7 @@ func TestFetchRefusesAWrongFile(t *testing.T) {
 	srv := hub(t, []byte("not the model"), 0)
 	f := File{Name: "model.gguf", URL: srv.URL + "/resolve/model.gguf", SHA256: strings.Repeat("ab", 32)}
 	dir := t.TempDir()
-	if _, err := Fetch(context.Background(), srv.Client(), dir, f); err == nil || !strings.Contains(err.Error(), "changed upstream") {
+	if _, err := Fetch(context.Background(), srv.Client(), dir, f, nil); err == nil || !strings.Contains(err.Error(), "changed upstream") {
 		t.Fatalf("err: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "model.gguf")); !os.IsNotExist(err) {

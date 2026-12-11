@@ -46,6 +46,15 @@ func Java_app_pinky_companion_Core_nativeNetwork(env *C.JNIEnv, cls C.jclass, fr
 	setNetwork(free != 0)
 }
 
+// Java_app_pinky_companion_Core_nativeModelDownload is
+// Core.nativeModelDownload, the app's Download now: metered is the
+// person's yes to using mobile data.
+//
+//export Java_app_pinky_companion_Core_nativeModelDownload
+func Java_app_pinky_companion_Core_nativeModelDownload(env *C.JNIEnv, cls C.jclass, metered C.jboolean) {
+	downloadNow(metered != 0)
+}
+
 func goString(env *C.JNIEnv, s C.jstring) string {
 	c := C.pinky_chars(env, s)
 	defer C.pinky_release(env, s, c)

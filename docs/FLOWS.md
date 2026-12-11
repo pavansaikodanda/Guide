@@ -34,11 +34,13 @@ check one on a phone.
    alone.
 
    The model is not in the APK, which grows only by llama.cpp's code. The
-   core downloads it once (about 640 MB) into the app's own storage, only
-   while the phone is on Wi-Fi or another network that costs no data, picks
-   the download up where it stopped, and keeps it only when its SHA-256
-   matches the one Hugging Face gives for the file. Nothing the person says
-   is sent anywhere. `GUIDE_LLAMA=off scripts/androidcore.sh` builds a core
+   core downloads it once (about 640 MB) into the app's own storage, by
+   itself only while the phone is on Wi-Fi or another network that costs no
+   data, picks the download up where it stopped, and keeps it only when its
+   SHA-256 matches the one Hugging Face gives for the file. Opening Guide
+   starts the download, without waiting for the Accessibility service, and
+   Guide's screen shows how it stands, with Download now, which asks before
+   it uses mobile data. Nothing the person says is sent anywhere. `GUIDE_LLAMA=off scripts/androidcore.sh` builds a core
    without it.
 2. **Every step looks at the screen first.** The engine reads the screen,
    clears anything in the way (rules.json), works out which of the app's

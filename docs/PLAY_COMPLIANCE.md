@@ -49,7 +49,11 @@ already does and what only you can do in the Play Console.
 - **An on-device model, downloaded once.** The core runs Qwen3 0.6B
   (Apache 2.0) with llama.cpp (MIT) to read the request; the request stays
   on the phone. The app downloads the model (about 640 MB) from Hugging
-  Face on Wi-Fi only, which is why it asks for `ACCESS_NETWORK_STATE`.
+  Face on Wi-Fi, or on mobile data once the person says yes, which is why it
+  asks for `ACCESS_NETWORK_STATE`. While Guide's screen is open the
+  download runs in a `dataSync` foreground service (ModelService) with a
+  notification: declare that foreground service type in Play Console's App
+  content.
   Play's Data safety form: the download sends no user data. Check whether
   Play's AI-generated content policy asks anything of an app whose model
   only fills in a form and writes nothing the person sees.

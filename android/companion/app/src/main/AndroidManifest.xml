@@ -6,8 +6,13 @@
          (Settings › Background screen), and to download the reading
          model once. Guide calls no AI service and fetches no updates. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- To download the on-device reading model on Wi-Fi only. -->
+    <!-- To download the on-device reading model on Wi-Fi, or on mobile
+         data after the person says yes. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- The reading model's download while Guide's screen is open
+         (ModelService), with a notification that shows it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- How a scheduled task went, and an approval one waits for
          (ScheduleNotices), asked for once the person has a schedule
@@ -271,6 +276,12 @@
             android:exported="false"
             android:process=":ui"
             android:theme="@style/Theme.Pinky.Screen" />
+
+        <!-- Downloads the reading model, in the process the core runs in. -->
+        <service
+            android:name=".ModelService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".PinkyAccessibilityService"

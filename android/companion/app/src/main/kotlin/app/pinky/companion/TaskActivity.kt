@@ -59,6 +59,11 @@ class TaskActivity : Activity() {
     private lateinit var coreDetail: TextView
     private lateinit var setupCard: View
     private lateinit var serviceStep: Look.SetupStep
+    private lateinit var modelCard: View
+    private lateinit var modelTitle: TextView
+    private lateinit var modelDetail: TextView
+    private lateinit var modelDownload: TextView
+    private val modelPoll = Runnable { renderModel() }
     private lateinit var batteryCard: View
     private lateinit var batteryBody: TextView
     private lateinit var batteryAllow: TextView
@@ -127,6 +132,7 @@ class TaskActivity : Activity() {
         col.addView(noCoreCard(), look.below(12))
         col.addView(setupCard(), look.below(12))
         col.addView(coreCard(), look.below(12))
+        col.addView(modelCard(), look.below(12))
         col.addView(batteryCard(), look.below(12))
         col.addView(computerCard(), look.below(12))
         col.addView(runCard(), look.below(12))
@@ -165,6 +171,13 @@ class TaskActivity : Activity() {
         unrestricted = Battery.unrestricted(this)
         historyFor = null // Activity is read again.
         render()
+        if (hasCore) startModel()
+        renderModel()
+    }
+
+    override fun onPause() {
+        main.removeCallbacks(modelPoll)
+        super.onPause()
     }
 
     override fun onStop() {
@@ -695,6 +708,71 @@ class TaskActivity : Activity() {
         return c
     }
 
+    // The reading model: how its download stands, and Download now.
+    private fun modelCard(): View {
+        modelTitle = look.text("", Look.BODY, look.ink, 600)
+        modelDetail = look.text("", Look.SMALL, look.ink3).apply { setPadding(0, look.dp(6), 0, 0) }
+        modelDownload = look.button(getString(R.string.phone_model_download), Look.Kind.PRIMARY) { downloadModel() }
+        val c = look.card()
+        c.addView(modelTitle)
+        c.addView(modelDetail)
+        c.addView(look.buttons(modelDownload), look.matchWrap())
+        modelCard = c
+        return c
+    }
+
+    // On opening the screen: the download starts by itself on Wi-Fi.
+    private fun startModel() {
+        val k = ReadingModel.read(this).kind
+        val busy = k == ReadingModel.Kind.READY || k == ReadingModel.Kind.DOWNLOADING ||
+            k == ReadingModel.Kind.CHECKING || k == ReadingModel.Kind.LOADING
+        if (!busy && ReadingModel.network(this) == ReadingModel.Net.FREE) ModelService.start(this, metered = false)
+    }
+
+    private fun downloadModel() {
+        when (ReadingModel.network(this)) {
+            ReadingModel.Net.NONE -> modelDetail.say(getString(R.string.phone_model_no_internet))
+            ReadingModel.Net.FREE -> ModelService.start(this, metered = false)
+            ReadingModel.Net.METERED -> look.confirm(
+                getString(R.string.phone_model_metered_title),
+                getString(R.string.phone_model_metered_message, ReadingModel.ABOUT_MB),
+                getString(R.string.phone_model_metered_ok),
+            ) { ModelService.start(this, metered = true) }
+        }
+    }
+
+    // Every second while the screen is open.
+    private fun renderModel() {
+        main.removeCallbacks(modelPoll)
+        modelCard.shown(hasCore)
+        if (!hasCore) return
+        val st = ReadingModel.read(this)
+        val mb = ReadingModel.mb(st.have)
+        val total = if (st.total > 0) ReadingModel.mb(st.total) else ReadingModel.ABOUT_MB.toLong()
+        val (title, detail) = when (st.kind) {
+            ReadingModel.Kind.NONE ->
+                R.string.phone_model_none to getString(R.string.phone_model_none_body, ReadingModel.ABOUT_MB)
+            ReadingModel.Kind.WAITING ->
+                R.string.phone_model_waiting to getString(R.string.phone_model_waiting_body, ReadingModel.ABOUT_MB)
+            ReadingModel.Kind.DOWNLOADING ->
+                R.string.phone_model_downloading to getString(R.string.phone_model_progress, mb, total)
+            ReadingModel.Kind.CHECKING -> R.string.phone_model_checking to ""
+            ReadingModel.Kind.LOADING -> R.string.phone_model_loading to ""
+            ReadingModel.Kind.READY -> R.string.phone_model_ready to getString(R.string.phone_model_ready_body)
+            ReadingModel.Kind.PAUSED ->
+                R.string.phone_model_paused to getString(R.string.phone_model_progress, mb, total)
+            ReadingModel.Kind.FAILED ->
+                R.string.phone_model_failed to getString(R.string.phone_model_failed_body, st.error)
+        }
+        modelTitle.say(getString(title))
+        modelDetail.say(detail)
+        modelDownload.shown(
+            st.kind == ReadingModel.Kind.NONE || st.kind == ReadingModel.Kind.WAITING ||
+                st.kind == ReadingModel.Kind.PAUSED || st.kind == ReadingModel.Kind.FAILED,
+        )
+        if (st.kind != ReadingModel.Kind.READY) main.postDelayed(modelPoll, MODEL_POLL_MS)
+    }
+
     private fun batteryCard(): View {
         val c = look.card()
         c.addView(look.text(getString(R.string.phone_battery_title), Look.BODY, look.ink, 600))
@@ -912,6 +990,7 @@ class TaskActivity : Activity() {
     companion object {
         private const val TAG = "PinkyScreens"
         private const val CORE_GRACE_MS = 3_000L
+        private const val MODEL_POLL_MS = 1_000L
         private const val RECENT = 5 // the tasks Activity lists
         private const val REQ_VOICE = 1
     }

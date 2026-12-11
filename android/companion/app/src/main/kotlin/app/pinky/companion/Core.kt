@@ -107,6 +107,15 @@ object Core {
         }
     }
 
+    /**
+     * The screen's Download now for the reading model: it tries at once,
+     * and metered lets it use mobile data. Nothing while the core is not
+     * running.
+     */
+    fun downloadModel(metered: Boolean) {
+        if (started && error == null) nativeModelDownload(metered)
+    }
+
     /** Starts the core; returns an error message, empty when it started. */
     @JvmStatic
     private external fun nativeStart(dataDir: String, pkg: String, companionSocket: String, coreSocket: String): String
@@ -114,4 +123,8 @@ object Core {
     /** The phone's network changed; unmetered is Wi-Fi or another network that costs no data. */
     @JvmStatic
     private external fun nativeNetwork(unmetered: Boolean)
+
+    /** Download now; metered is the person's yes to mobile data. */
+    @JvmStatic
+    private external fun nativeModelDownload(metered: Boolean)
 }

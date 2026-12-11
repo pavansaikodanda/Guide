@@ -36,8 +36,10 @@ var hexHash = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
 // Fetch returns the model's path in dir, downloading it first when it is
 // not there. A download cut off goes on where it stopped next time. The
-// file is kept only when its hash matches.
-func Fetch(ctx context.Context, client *http.Client, dir string, f File) (string, error) {
+// file is kept only when its hash matches. progress, when not nil, hears
+// how many bytes are on the phone and the file's size (0 while unknown) as
+// the download goes; at have == total the file is being checked.
+func Fetch(ctx context.Context, client *http.Client, dir string, f File, progress func(have, total int64)) (string, error) {
 	path := filepath.Join(dir, f.Name)
 	if _, err := os.Stat(path); err == nil {
 		return path, nil
@@ -112,7 +114,13 @@ func Fetch(ctx context.Context, client *http.Client, dir string, f File) (string
 		if err != nil {
 			return "", err
 		}
-		_, err = io.Copy(out, resp.Body)
+		total := size(resp)
+		var w io.Writer = out
+		if progress != nil {
+			progress(have, total)
+			w = &counter{w: out, have: have, total: total, report: progress}
+		}
+		_, err = io.Copy(w, resp.Body)
 		if cerr := out.Close(); err == nil {
 			err = cerr
 		}
@@ -133,6 +141,36 @@ func Fetch(ctx context.Context, client *http.Client, dir string, f File) (string
 	}
 	os.Remove(hashFile)
 	return path, nil
+}
+
+// size is the whole file's size from a reply: Content-Range's total for a
+// part, else Content-Length; 0 when the reply does not say.
+func size(resp *http.Response) int64 {
+	if cr := resp.Header.Get("Content-Range"); cr != "" {
+		if i := strings.LastIndexByte(cr, '/'); i >= 0 {
+			if n, err := strconv.ParseInt(cr[i+1:], 10, 64); err == nil {
+				return n
+			}
+		}
+	}
+	if resp.StatusCode == http.StatusOK && resp.ContentLength > 0 {
+		return resp.ContentLength
+	}
+	return 0
+}
+
+// counter tells report how much is on the phone as the download writes it.
+type counter struct {
+	w           io.Writer
+	have, total int64
+	report      func(have, total int64)
+}
+
+func (c *counter) Write(p []byte) (int, error) {
+	n, err := c.w.Write(p)
+	c.have += int64(n)
+	c.report(c.have, c.total)
+	return n, err
 }
 
 func etag(s string) string {
