@@ -141,10 +141,28 @@ func Resolve(words string, saved []Saved) string {
 			}
 		}
 	}
-	if p, ok := KnownPlace(words); ok {
+	if p, ok := KnownPlace(words); ok && !saysMore(words, p) {
 		return p.Name
 	}
 	return titleCase(Latin(words))
+}
+
+// saysMore reports whether words have a word that is not of the place's
+// name or its other names: "KPHB phase 2 colony" is a part of KPHB Colony,
+// and is typed as said, not as KPHB Colony.
+func saysMore(words string, p Place) bool {
+	known := map[string]bool{}
+	for _, a := range append([]string{p.Name}, p.Aliases...) {
+		for _, w := range strings.Fields(Norm(Latin(a))) {
+			known[Key(w)] = true
+		}
+	}
+	for _, w := range strings.Fields(Norm(Latin(words))) {
+		if !known[Key(w)] {
+			return true
+		}
+	}
+	return false
 }
 
 // KnownPlace finds a place of the list in the words.

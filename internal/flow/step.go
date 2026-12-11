@@ -203,10 +203,11 @@ func parseStep(out string, n int, vars map[string]string) (step, bool) {
 
 // modelSteps is Reach's record of the model's steps.
 type modelSteps struct {
-	n    int
-	done []string
-	last string
-	same int
+	noted bool // said that there is no model
+	n     int
+	done  []string
+	last  string
+	same  int
 }
 
 // modelStep lets the model take one step on a screen the fixed steps
@@ -217,6 +218,14 @@ type modelSteps struct {
 // before.
 func (e *Engine) modelStep(ctx context.Context, a *App, s *Screen, goal string, vars map[string]string, ms *modelSteps) (acted bool, took time.Duration, err error) {
 	p := stepPicker.Load()
+	if p == nil && stepGoals[goal] && !ms.noted {
+		// Say so once, for whoever reads the trace.
+		ms.noted = true
+		e.log().Info("flow: no model on the phone for steps", "app", a.Name)
+		if e.trace != nil {
+			e.trace.add("no model for steps: it is not downloaded or not loaded, or the phone has the small one")
+		}
+	}
 	if p == nil || !stepGoals[goal] || ms.n >= maxModelSteps || s == nil || !s.Full || vars["drop"] == "" {
 		return false, 0, nil
 	}

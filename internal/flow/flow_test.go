@@ -303,3 +303,23 @@ func TestReadDriverAndFares(t *testing.T) {
 		t.Fatalf("fares: %+v", got)
 	}
 }
+
+// A known place with more words is a part of it, typed as the person said
+// it: "KPHB phase 2 colony" is not KPHB Colony.
+func TestResolveKeepsWhatThePersonAdded(t *testing.T) {
+	for words, want := range map[string]string{
+		"KPHB":                "KPHB Colony",
+		"kphb colony":         "KPHB Colony",
+		"కేపీహెచ్‌బీ":         "KPHB Colony",
+		"KPHB phase 2 colony": "KPHB Phase 2 Colony",
+		"Ameerpet":            "Ameerpet",
+	} {
+		if got := Resolve(words, nil); got != want {
+			t.Errorf("%q: %q, want %q", words, got, want)
+		}
+	}
+	in := ParseIntent("Book a Bike ride to KPHB phase 2 colony", nil)
+	if in.To != "KPHB Phase 2 Colony" || in.Vehicle != "bike" {
+		t.Errorf("intent %+v", in)
+	}
+}
